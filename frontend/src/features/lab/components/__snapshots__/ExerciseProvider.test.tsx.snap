@@ -1,0 +1,483 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`задание в реестре блоков > отдаёт снимок и исполняет команды Leo 1`] = `
+{
+  "journal": [
+    {
+      "blocks": [
+        {
+          "code": "SELECT rating
+FROM film
+",
+          "datasetId": "dvdrental",
+          "exercise": {
+            "id": "ex-1",
+            "requirements": [
+              "колонки rating и n",
+            ],
+            "statement": "Посчитайте фильмы каждого рейтинга.",
+            "title": "Каталог по рейтингам",
+          },
+          "id": "BLOCK",
+          "kind": "exercise",
+          "language": "sql",
+          "phase": "not_started",
+          "title": "Каталог по рейтингам",
+        },
+      ],
+      "step": "снимок",
+    },
+    {
+      "blocks": [
+        {
+          "code": "SELECT rating, COUNT(*) AS n
+FROM film
+GROUP BY rating",
+          "datasetId": "dvdrental",
+          "exercise": {
+            "id": "ex-1",
+            "requirements": [
+              "колонки rating и n",
+            ],
+            "statement": "Посчитайте фильмы каждого рейтинга.",
+            "title": "Каталог по рейтингам",
+          },
+          "id": "BLOCK",
+          "kind": "exercise",
+          "language": "sql",
+          "phase": "editing",
+          "title": "Каталог по рейтингам",
+        },
+      ],
+      "outcome": {
+        "note": "Код записан в «Каталог по рейтингам».",
+        "ok": true,
+      },
+      "step": "write",
+    },
+    {
+      "blocks": [
+        {
+          "code": "SELECT rating, COUNT(*) AS n
+FROM film
+GROUP BY rating",
+          "datasetId": "dvdrental",
+          "exercise": {
+            "id": "ex-1",
+            "requirements": [
+              "колонки rating и n",
+            ],
+            "statement": "Посчитайте фильмы каждого рейтинга.",
+            "title": "Каталог по рейтингам",
+          },
+          "id": "BLOCK",
+          "kind": "exercise",
+          "language": "sql",
+          "lastResult": {
+            "elapsed_ms": 5,
+            "execution_count": 1,
+            "outputs": [
+              {
+                "columns": [
+                  {
+                    "name": "rating",
+                    "type": "text",
+                  },
+                ],
+                "note": null,
+                "rows": [
+                  [
+                    "PG",
+                  ],
+                ],
+                "total_rows": 1,
+                "truncated": false,
+                "type": "table",
+              },
+            ],
+            "status": "success",
+          },
+          "phase": "executed",
+          "title": "Каталог по рейтингам",
+        },
+      ],
+      "outcome": {
+        "note": "Запустил «Каталог по рейтингам».",
+        "ok": true,
+        "result": {
+          "elapsed_ms": 5,
+          "execution_count": 1,
+          "outputs": [
+            {
+              "columns": [
+                {
+                  "name": "rating",
+                  "type": "text",
+                },
+              ],
+              "note": null,
+              "rows": [
+                [
+                  "PG",
+                ],
+              ],
+              "total_rows": 1,
+              "truncated": false,
+              "type": "table",
+            },
+          ],
+          "status": "success",
+        },
+      },
+      "step": "run",
+    },
+    {
+      "blocks": [
+        {
+          "code": "SELECT rating, COUNT(*) AS n
+FROM film
+GROUP BY rating",
+          "datasetId": "dvdrental",
+          "exercise": {
+            "id": "ex-1",
+            "requirements": [
+              "колонки rating и n",
+            ],
+            "statement": "Посчитайте фильмы каждого рейтинга.",
+            "title": "Каталог по рейтингам",
+          },
+          "id": "BLOCK",
+          "kind": "exercise",
+          "language": "sql",
+          "lastResult": {
+            "elapsed_ms": 5,
+            "execution_count": 1,
+            "outputs": [
+              {
+                "columns": [
+                  {
+                    "name": "rating",
+                    "type": "text",
+                  },
+                ],
+                "note": null,
+                "rows": [
+                  [
+                    "PG",
+                  ],
+                ],
+                "total_rows": 1,
+                "truncated": false,
+                "type": "table",
+              },
+            ],
+            "status": "success",
+          },
+          "phase": "partial",
+          "title": "Каталог по рейтингам",
+        },
+      ],
+      "outcome": {
+        "note": "Проверил решение.",
+        "ok": false,
+        "verdict": {
+          "checks": [],
+          "hint": null,
+          "message": "почти",
+          "score": 0.5,
+          "verdict": "partial",
+        },
+      },
+      "step": "check",
+    },
+    {
+      "blocks": [
+        {
+          "code": "SELECT rating, COUNT(*) AS n
+FROM film
+GROUP BY rating",
+          "datasetId": "dvdrental",
+          "exercise": {
+            "id": "ex-1",
+            "requirements": [
+              "колонки rating и n",
+            ],
+            "statement": "Посчитайте фильмы каждого рейтинга.",
+            "title": "Каталог по рейтингам",
+          },
+          "id": "BLOCK",
+          "kind": "exercise",
+          "language": "sql",
+          "lastResult": {
+            "elapsed_ms": 5,
+            "execution_count": 1,
+            "outputs": [
+              {
+                "columns": [
+                  {
+                    "name": "rating",
+                    "type": "text",
+                  },
+                ],
+                "note": null,
+                "rows": [
+                  [
+                    "PG",
+                  ],
+                ],
+                "total_rows": 1,
+                "truncated": false,
+                "type": "table",
+              },
+            ],
+            "status": "success",
+          },
+          "phase": "partial",
+          "title": "Каталог по рейтингам",
+        },
+      ],
+      "outcome": {
+        "note": "Вывод блока.",
+        "ok": true,
+        "result": {
+          "elapsed_ms": 5,
+          "execution_count": 1,
+          "outputs": [
+            {
+              "columns": [
+                {
+                  "name": "rating",
+                  "type": "text",
+                },
+              ],
+              "note": null,
+              "rows": [
+                [
+                  "PG",
+                ],
+              ],
+              "total_rows": 1,
+              "truncated": false,
+              "type": "table",
+            },
+          ],
+          "status": "success",
+        },
+      },
+      "step": "outputs",
+    },
+    {
+      "blocks": [
+        {
+          "code": "SELECT rating, COUNT(*) AS n
+FROM film
+GROUP BY rating",
+          "datasetId": "dvdrental",
+          "exercise": {
+            "id": "ex-1",
+            "requirements": [
+              "колонки rating и n",
+            ],
+            "statement": "Посчитайте фильмы каждого рейтинга.",
+            "title": "Каталог по рейтингам",
+          },
+          "id": "BLOCK",
+          "kind": "exercise",
+          "language": "sql",
+          "lastResult": {
+            "elapsed_ms": 5,
+            "execution_count": 1,
+            "outputs": [
+              {
+                "columns": [
+                  {
+                    "name": "rating",
+                    "type": "text",
+                  },
+                ],
+                "note": null,
+                "rows": [
+                  [
+                    "PG",
+                  ],
+                ],
+                "total_rows": 1,
+                "truncated": false,
+                "type": "table",
+              },
+            ],
+            "status": "success",
+          },
+          "phase": "partial",
+          "title": "Каталог по рейтингам",
+        },
+      ],
+      "outcome": {
+        "note": "Для этого блока такой осмотр не делается.",
+        "ok": false,
+      },
+      "step": "probe",
+    },
+    {
+      "blocks": [
+        {
+          "code": "SELECT rating, COUNT(*) AS n
+FROM film
+GROUP BY rating",
+          "datasetId": "dvdrental",
+          "exercise": {
+            "id": "ex-1",
+            "requirements": [
+              "колонки rating и n",
+            ],
+            "statement": "Посчитайте фильмы каждого рейтинга.",
+            "title": "Каталог по рейтингам",
+          },
+          "id": "BLOCK",
+          "kind": "exercise",
+          "language": "sql",
+          "lastResult": {
+            "elapsed_ms": 5,
+            "execution_count": 1,
+            "outputs": [
+              {
+                "columns": [
+                  {
+                    "name": "rating",
+                    "type": "text",
+                  },
+                ],
+                "note": null,
+                "rows": [
+                  [
+                    "PG",
+                  ],
+                ],
+                "total_rows": 1,
+                "truncated": false,
+                "type": "table",
+              },
+            ],
+            "status": "success",
+          },
+          "phase": "partial",
+          "title": "Каталог по рейтингам",
+        },
+      ],
+      "outcome": {
+        "note": "Остановил счёт.",
+        "ok": true,
+      },
+      "step": "stop",
+    },
+    {
+      "blocks": [
+        {
+          "code": "SELECT rating
+FROM film
+",
+          "datasetId": "dvdrental",
+          "exercise": {
+            "id": "ex-1",
+            "requirements": [
+              "колонки rating и n",
+            ],
+            "statement": "Посчитайте фильмы каждого рейтинга.",
+            "title": "Каталог по рейтингам",
+          },
+          "id": "BLOCK",
+          "kind": "exercise",
+          "language": "sql",
+          "phase": "not_started",
+          "title": "Каталог по рейтингам",
+        },
+      ],
+      "outcome": {
+        "note": "Вернул «Каталог по рейтингам» к исходному коду.",
+        "ok": true,
+      },
+      "step": "reset",
+    },
+    {
+      "blocks": [
+        {
+          "code": "SELECT rating
+FROM film
+",
+          "datasetId": "dvdrental",
+          "exercise": {
+            "id": "ex-1",
+            "requirements": [
+              "колонки rating и n",
+            ],
+            "statement": "Посчитайте фильмы каждого рейтинга.",
+            "title": "Каталог по рейтингам",
+          },
+          "id": "BLOCK",
+          "kind": "exercise",
+          "language": "sql",
+          "phase": "not_started",
+          "title": "Каталог по рейтингам",
+        },
+      ],
+      "outcome": {
+        "note": "У задания нет ячеек — этой командой им не управлять.",
+        "ok": false,
+      },
+      "step": "run_all",
+    },
+    {
+      "blocks": [],
+      "step": "после размонтирования",
+    },
+  ],
+  "seen": [
+    {
+      "method": "executeSql",
+      "request": {
+        "code": "SELECT rating, COUNT(*) AS n
+FROM film
+GROUP BY rating",
+        "dataset_id": "dvdrental",
+        "language": "sql",
+        "session_id": "exercise-ex-1",
+      },
+    },
+    {
+      "method": "checkExercise",
+      "request": {
+        "code": "SELECT rating, COUNT(*) AS n
+FROM film
+GROUP BY rating",
+        "dataset_id": "dvdrental",
+        "exercise_id": "ex-1",
+        "language": "sql",
+        "result": {
+          "elapsed_ms": 5,
+          "execution_count": 1,
+          "outputs": [
+            {
+              "columns": [
+                {
+                  "name": "rating",
+                  "type": "text",
+                },
+              ],
+              "note": null,
+              "rows": [
+                [
+                  "PG",
+                ],
+              ],
+              "total_rows": 1,
+              "truncated": false,
+              "type": "table",
+            },
+          ],
+          "status": "success",
+        },
+      },
+    },
+  ],
+}
+`;

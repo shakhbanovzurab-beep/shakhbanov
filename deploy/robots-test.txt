@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+# Это временный домен разработки. Основной сайт — https://shakhbanov.org

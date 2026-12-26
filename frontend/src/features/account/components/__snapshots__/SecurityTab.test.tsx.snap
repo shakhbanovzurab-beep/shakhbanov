@@ -1,0 +1,263 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`вкладка безопасности > завершает чужую сессию и все остальные 1`] = `
+[
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/auth/sessions",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/auth/oauth",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/auth/oauth/linked",
+  },
+  {
+    "body": null,
+    "method": "DELETE",
+    "path": "/auth/sessions/s-2",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/auth/sessions",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/auth/oauth",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/auth/oauth/linked",
+  },
+  {
+    "body": null,
+    "method": "POST",
+    "path": "/auth/sessions/revoke-others",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/auth/sessions",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/auth/oauth",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/auth/oauth/linked",
+  },
+]
+`;
+
+exports[`вкладка безопасности > одинакова у аккаунта с паролем и без, по-английски 1`] = `
+"<h2 class="m-0 mb-1.5 text-[26px] tracking-[-0.03em]">Security</h2>
+<p class="mb-7 max-w-[62ch] text-[14px] opacity-70">What protects the account and where it is signed in from.</p>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Sign-in method</h3>
+<div class="border-t border-[var(--color-divider)] py-4">
+<p class="m-0 text-[15px]">Code from a letter</p>
+<p class="m-0 mt-1 text-[13px] opacity-64">reader@example.com</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Sign in with a service</h3>
+<p class="mt-2 mb-3.5 max-w-[62ch] text-[13.5px] leading-[1.6] opacity-70">A connected service signs you in instead of a code from a letter.</p>
+<ul class="flex flex-col">
+<li class="flex flex-wrap items-center gap-3 border-t border-[var(--color-divider)] py-3.5">
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[15px] font-semibold">GitHub</p>
+<p class="m-0 mt-1 text-[13px] opacity-64">anna@github.example · connected 10 Jan 2026</p>
+</div>
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold text-[var(--color-danger)] hover:bg-[var(--color-bg)] disabled:opacity-60">Disconnect</button>
+</li>
+<li class="flex flex-wrap items-center gap-3 border-t border-[var(--color-divider)] py-3.5">
+<span class="min-w-0 flex-1 text-[15px] opacity-70">Яндекс</span>
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Connect</button>
+</li>
+</ul>
+</section>
+<section>
+<div class="mb-1 flex flex-wrap items-baseline gap-3">
+<h3 class="m-0 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Active sessions</h3>
+<span class="flex-1">
+</span>
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">End the others</button>
+</div>
+<p class="mt-2 mb-3.5 max-w-[62ch] text-[13.5px] leading-[1.6] opacity-70">Devices that can sign into the account right now. The address is approximate.</p>
+<ul class="flex flex-col">
+<li class="flex flex-wrap items-center gap-3 border-t border-[var(--color-divider)] py-3.5">
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[15px] font-semibold">Firefox 140 · Linux<span class="ml-2 rounded-full bg-[var(--color-bg)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--color-accent-700)]">this device</span>
+</p>
+<p class="m-0 mt-1 text-[13px] opacity-64">203.0.113.0/24 · active 20 Feb 2026, 10:00</p>
+</div>
+</li>
+<li class="flex flex-wrap items-center gap-3 border-t border-[var(--color-divider)] py-3.5">
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[15px] font-semibold">Safari 19 · iOS</p>
+<p class="m-0 mt-1 text-[13px] opacity-64">active 18 Feb 2026, 10:00</p>
+</div>
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold text-[var(--color-danger)] hover:bg-[var(--color-bg)] disabled:opacity-60">End</button>
+</li>
+</ul>
+</section>"
+`;
+
+exports[`вкладка безопасности > переживает отказ сервисов входа и показывает отказ сессий > без сервисов 1`] = `
+"<h2 class="m-0 mb-1.5 text-[26px] tracking-[-0.03em]">Безопасность</h2>
+<p class="mb-7 max-w-[62ch] text-[14px] opacity-70">Чем защищён аккаунт и откуда в него входят.</p>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Способ входа</h3>
+<div class="border-t border-[var(--color-divider)] py-4">
+<p class="m-0 text-[15px]">Код из письма</p>
+<p class="m-0 mt-1 text-[13px] opacity-64">reader@example.com</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Вход через сервисы</h3>
+<p class="mt-2 mb-3.5 max-w-[62ch] text-[13.5px] leading-[1.6] opacity-70">Подключённым сервисом можно входить вместо кода из письма.</p>
+<ul class="flex flex-col">
+<li class="flex flex-wrap items-center gap-3 border-t border-[var(--color-divider)] py-3.5">
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[15px] font-semibold">GitHub</p>
+<p class="m-0 mt-1 text-[13px] opacity-64">anna@github.example · подключён 10.01.26</p>
+</div>
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold text-[var(--color-danger)] hover:bg-[var(--color-bg)] disabled:opacity-60">Отключить</button>
+</li>
+</ul>
+</section>
+<section>
+<div class="mb-1 flex flex-wrap items-baseline gap-3">
+<h3 class="m-0 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Активные сессии</h3>
+<span class="flex-1">
+</span>
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Завершить остальные</button>
+</div>
+<p class="mt-2 mb-3.5 max-w-[62ch] text-[13.5px] leading-[1.6] opacity-70">Устройства, с которых в аккаунт войдут прямо сейчас. Адрес показан приблизительно.</p>
+<ul class="flex flex-col">
+<li class="flex flex-wrap items-center gap-3 border-t border-[var(--color-divider)] py-3.5">
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[15px] font-semibold">Firefox 140 · Linux<span class="ml-2 rounded-full bg-[var(--color-bg)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--color-accent-700)]">это устройство</span>
+</p>
+<p class="m-0 mt-1 text-[13px] opacity-64">203.0.113.0/24 · активность 20.02.26, 10:00</p>
+</div>
+</li>
+<li class="flex flex-wrap items-center gap-3 border-t border-[var(--color-divider)] py-3.5">
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[15px] font-semibold">Safari 19 · iOS</p>
+<p class="m-0 mt-1 text-[13px] opacity-64">активность 18.02.26, 10:00</p>
+</div>
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold text-[var(--color-danger)] hover:bg-[var(--color-bg)] disabled:opacity-60">Завершить</button>
+</li>
+</ul>
+</section>"
+`;
+
+exports[`вкладка безопасности > переживает отказ сервисов входа и показывает отказ сессий > отказ 1`] = `
+"<h2 class="m-0 mb-1.5 text-[26px] tracking-[-0.03em]">Безопасность</h2>
+<p class="mb-7 max-w-[62ch] text-[14px] opacity-70">Чем защищён аккаунт и откуда в него входят.</p>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Способ входа</h3>
+<div class="border-t border-[var(--color-divider)] py-4">
+<p class="m-0 text-[15px]">Код из письма</p>
+<p class="m-0 mt-1 text-[13px] opacity-64">reader@example.com</p>
+</div>
+</section>
+<section>
+<div class="mb-1 flex flex-wrap items-baseline gap-3">
+<h3 class="m-0 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Активные сессии</h3>
+<span class="flex-1">
+</span>
+</div>
+<p class="mt-2 mb-3.5 max-w-[62ch] text-[13.5px] leading-[1.6] opacity-70">Устройства, с которых в аккаунт войдут прямо сейчас. Адрес показан приблизительно.</p>
+<div role="alert" class="rounded-[28px] border border-[var(--color-danger)] px-5 py-10 text-center">
+<p class="m-0 text-[15px]">нет образца для GET /auth/sessions</p>
+<button type="button" class="lift mt-4 inline-flex rounded-full border border-[var(--color-divider)] px-5 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)]">Повторить</button>
+</div>
+</section>"
+`;
+
+exports[`вкладка безопасности > показывает способ входа, сервисы и сессии — без пароля и второго фактора 1`] = `
+"<h2 class="m-0 mb-1.5 text-[26px] tracking-[-0.03em]">Безопасность</h2>
+<p class="mb-7 max-w-[62ch] text-[14px] opacity-70">Чем защищён аккаунт и откуда в него входят.</p>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Способ входа</h3>
+<div class="border-t border-[var(--color-divider)] py-4">
+<p class="m-0 text-[15px]">Код из письма</p>
+<p class="m-0 mt-1 text-[13px] opacity-64">reader@example.com</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Вход через сервисы</h3>
+<p class="mt-2 mb-3.5 max-w-[62ch] text-[13.5px] leading-[1.6] opacity-70">Подключённым сервисом можно входить вместо кода из письма.</p>
+<ul class="flex flex-col">
+<li class="flex flex-wrap items-center gap-3 border-t border-[var(--color-divider)] py-3.5">
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[15px] font-semibold">GitHub</p>
+<p class="m-0 mt-1 text-[13px] opacity-64">anna@github.example · подключён 10.01.26</p>
+</div>
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold text-[var(--color-danger)] hover:bg-[var(--color-bg)] disabled:opacity-60">Отключить</button>
+</li>
+<li class="flex flex-wrap items-center gap-3 border-t border-[var(--color-divider)] py-3.5">
+<span class="min-w-0 flex-1 text-[15px] opacity-70">Яндекс</span>
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Подключить</button>
+</li>
+</ul>
+</section>
+<section>
+<div class="mb-1 flex flex-wrap items-baseline gap-3">
+<h3 class="m-0 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Активные сессии</h3>
+<span class="flex-1">
+</span>
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Завершить остальные</button>
+</div>
+<p class="mt-2 mb-3.5 max-w-[62ch] text-[13.5px] leading-[1.6] opacity-70">Устройства, с которых в аккаунт войдут прямо сейчас. Адрес показан приблизительно.</p>
+<ul class="flex flex-col">
+<li class="flex flex-wrap items-center gap-3 border-t border-[var(--color-divider)] py-3.5">
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[15px] font-semibold">Firefox 140 · Linux<span class="ml-2 rounded-full bg-[var(--color-bg)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--color-accent-700)]">это устройство</span>
+</p>
+<p class="m-0 mt-1 text-[13px] opacity-64">203.0.113.0/24 · активность 20.02.26, 10:00</p>
+</div>
+</li>
+<li class="flex flex-wrap items-center gap-3 border-t border-[var(--color-divider)] py-3.5">
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[15px] font-semibold">Safari 19 · iOS</p>
+<p class="m-0 mt-1 text-[13px] opacity-64">активность 18.02.26, 10:00</p>
+</div>
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold text-[var(--color-danger)] hover:bg-[var(--color-bg)] disabled:opacity-60">Завершить</button>
+</li>
+</ul>
+</section>"
+`;
+
+exports[`вкладка безопасности > показывает способ входа, сервисы и сессии — без пароля и второго фактора 2`] = `
+[
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/auth/sessions",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/auth/oauth",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/auth/oauth/linked",
+  },
+]
+`;

@@ -1,0 +1,238 @@
+# SEO-контракты типов страниц.
+#
+# Это исполняемый документ, а не описание намерений: check_seo.py проверяет
+# каждое правило против работающего приложения по HTTP. Юнит-тесты такого
+# класса дефектов не видят — они проверяют, что возвращает функция, а не что
+# доезжает до сети. Прод-robots.txt существовал в коде и был перехвачен
+# прокси; unit-тест на него проходил.
+
+site:
+  # Ожидания, зависящие от того, открыт ли хост для обхода.
+  indexable_host: false        # staging: true только на боевом домене
+
+pages:
+  homepage:
+    path: /
+    status: 200
+    indexable: true
+    canonical: self
+    h1: 1
+    og_image: required
+    jsonld_types: [WebSite, Organization, WebPage]
+    cacheable: true
+
+  article:
+    path: /blog/{article_slug}
+    status: 200
+    indexable: true
+    canonical: self
+    h1: 1
+    og_image: required
+    twitter_card: summary_large_image
+    jsonld_types: [BlogPosting, BreadcrumbList, Person, Organization]
+    cacheable: true
+    requires:
+      - author_link_matches_jsonld_person
+      - no_fake_modified_date
+
+  blog_index:
+    path: /blog
+    status: 200
+    indexable: true
+    canonical: self
+    h1: 1
+    og_image: required
+
+  # N-01, D-09: новость живёт в своём разделе, со своей разметкой и архивом.
+  # Оба контракта проверяются, только когда в карте есть хотя бы одна новость:
+  # пустой архив отвечает 404 и в карту не попадает.
+  news:
+    path: /news/{news_slug}
+    status: 200
+    indexable: true
+    canonical: self
+    h1: 1
+    og_image: required
+    twitter_card: summary_large_image
+    jsonld_types: [NewsArticle, BreadcrumbList, Person, Organization]
+    cacheable: true
+    requires:
+      - author_link_matches_jsonld_person
+      - no_fake_modified_date
+
+  news_index:
+    path: /news
+    status: 200
+    indexable: true
+    canonical: self
+    h1: 1
+    og_image: required
+
+  category:
+    path: /category/{category_slug}
+    status: 200
+    indexable: true
+    canonical: self
+    h1: 1
+    og_image: required
+
+  tag:
+    path: /tag/{tag_slug}
+    status: 200
+    indexable: true
+    canonical: self
+    h1: 1
+    og_image: required
+
+  series:
+    path: /series/{series_slug}
+    status: 200
+    indexable: true
+    canonical: self
+    h1: 1
+    og_image: required
+
+  author:
+    path: /author/{author_slug}
+    status: 200
+    indexable: true
+    canonical: self
+    h1: 1
+    og_image: required
+
+  legal:
+    path: /legal/privacy
+    status: 200
+    indexable: true
+    canonical: self
+    h1: 1
+    cacheable: true
+
+  search:
+    path: /search
+    status: 200
+    indexable: false
+    canonical: none          # noindex + canonical на чужой адрес — конфликт
+    og_image: required
+
+  auth:
+    path: /auth
+    status: 200
+    indexable: false
+    canonical: none
+
+  comments:
+    path: /blog/{article_slug}/comments
+    status: 200
+    indexable: false
+    canonical: none
+
+# Адреса, которые обязаны отвечать конкретным кодом.
+status_rules:
+  - path: /blog/{article_slug_mixed_case}
+    expect: 301
+    redirect_to_lowercase: true
+  - path: /tag/{tag_slug_mixed_case}
+    expect: 301
+    redirect_to_lowercase: true
+  - path: /author/{author_slug_mixed_case}
+    expect: 301
+    redirect_to_lowercase: true
+  - path: /blog/does-not-exist-xyz
+    expect: 404
+  - path: /tag/does-not-exist-xyz
+    expect: 404
+  - path: /author/does-not-exist-xyz
+    expect: 404
+  - path: /category/does-not-exist-xyz
+    expect: 404
+  - path: /blog/slug%20with%20space
+    expect: 404
+  - path: /blog?page=99999
+    expect: 404
+  - path: /admin
+    expect: 404
+  # /en и /en/blog — 404, только пока английский выключен; при включённом
+  # их место занимает раздел language_isolation ниже.
+
+# Открытый редирект: значение next обязано оставаться внутренним.
+open_redirect:
+  path: /auth
+  param: next
+  rejected:
+    - "//evil.example"
+    - "/\\evil.example"
+    - "https://evil.example"
+    - "http://evil.example"
+  accepted:
+    - /account
+    - /blog/gradientnyy-spusk
+
+machine_formats:
+  - path: /robots.txt
+    content_type: text/plain
+    methods: [GET, HEAD]
+  - path: /sitemap.xml
+    content_type: application/xml
+    methods: [GET, HEAD]
+  - path: /rss.xml
+    content_type: application/rss+xml
+    methods: [GET, HEAD]
+  # Проба живости — такой же машинный формат: её спрашивает балансировщик,
+  # и спрашивает HEAD. Правку методов однажды применили только к роутеру SEO,
+  # и /health остался отвечать 405.
+  - path: /health
+    content_type: application/json
+    methods: [GET, HEAD]
+
+# Инвариант «страница списка никогда не отвечает 5xx». До этой записи он
+# существовал только прозой в отчётах — и именно поэтому `?page=2.7` полгода
+# отдавал 500 на трёх типах страниц сразу.
+never_5xx:
+  paths: [/blog, /category/{category_slug}, /tag/{tag_slug}]
+  params: [page, sort, category, tag]
+  values: ["2.7", "1e21", "Infinity", "-1", "0", "abc", "NaN", "%00", "1.5",
+           "999999999999999999999", "9999999999999999999999999999999999999999",
+           "-Infinity", "0x10", "1,5", " "]
+
+# Некорректный номер страницы схлопывается к первой, а не порождает
+# самоканоничный дубль по бесконечному ряду адресов.
+page_normalisation:
+  paths: [/blog, /category/{category_slug}, /tag/{tag_slug}]
+  values: ["1.5", "2.7", "-1", "0", "abc", "NaN", "1e21", "Infinity"]
+  expect:
+    status: 200
+    canonical: base_path_without_query
+
+# Правила, применяемые к каждому адресу из карты сайта.
+sitemap_rules:
+  every_url:
+    status: 200
+    indexable: true
+    canonical: self
+    no_redirect: true
+    og_image: required
+  index:
+    lists_all_shards: true
+    no_duplicate_urls: true
+    # Лимит протокола считается по выведенным <url>, а не по строкам выборки:
+    # при двух локалях одна строка разворачивается в два адреса.
+    max_urls_per_shard: 50000
+    every_listed_shard_resolves: true
+    unlisted_shard: 404
+
+# Изоляция языков (T-60, T-63, G-05, D-04, D-05): seo-tests/language_isolation.py.
+# Английский включён, если главная объявляет hreflang="en"; иначе /en и
+# /en/blog обязаны отвечать 404.
+language_isolation:
+  always_404_under_en: [/en/legal/privacy, /en/legal/cookies, /en/lab, /en/blog/does-not-exist-xyz]
+  russian_article_under_en:
+    without_translation: 404
+    with_translation: 404 или один переход (301/308) на адрес под /en
+  every_en_url_in_sitemap:          # выборка до 25 адресов
+    html_lang: en
+    no_cyrillic_in: [title, h1]
+    internal_links_outside_en: только с hreflang="ru" (переключатель, юридические документы)
+    links_to_russian_articles: none
+  russian_pages: [/, /blog, первые три статьи]
+  russian_links_to_en: только с hreflang="en" (переключатель)

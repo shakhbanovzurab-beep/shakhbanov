@@ -1,0 +1,51 @@
+/** Словарь интерфейса, раздел: озвучка статьи. */
+
+export const ru = {
+  // --- Озвучка статьи ---
+  audioListen: "Слушать",
+  audioHint: "Пробел — пауза, стрелки — перемотка, Shift со стрелками — по фразам",
+  audioPlayer: "Аудиоверсия статьи",
+  audioPlay: "Слушать",
+  audioPause: "Пауза",
+  audioRewind: "Назад на 10 секунд",
+  audioForward: "Вперёд на 30 секунд",
+  audioPosition: "Положение в записи",
+  audioSpeed: "Скорость {now}, дальше {next}",
+  audioVolume: "Громкость",
+  audioMute: "Выключить звук",
+  audioUnmute: "Включить звук",
+  audioFollow: "Вести текст за голосом",
+  audioUnfollow: "Не вести текст за голосом",
+  audioClose: "Закрыть проигрыватель",
+  audioHide: "Скрыть проигрыватель — звук продолжится",
+  audioShow: "Показать проигрыватель",
+  audioLoading: "Загружается",
+  audioFailed: "Запись не загрузилась",
+  audioRetry: "Ещё раз",
+  audioListenTo: "Слушать статью",
+} as const;
+
+export const en: Record<keyof typeof ru, string> = {
+  // --- Article audio ---
+  audioListen: "Listen",
+  audioHint: "Space pauses, arrows seek, Shift with arrows moves by sentence",
+  audioPlayer: "Audio version of the article",
+  audioPlay: "Play",
+  audioPause: "Pause",
+  audioRewind: "Back 10 seconds",
+  audioForward: "Forward 30 seconds",
+  audioPosition: "Position in the recording",
+  audioSpeed: "Speed {now}, next {next}",
+  audioVolume: "Volume",
+  audioMute: "Mute",
+  audioUnmute: "Unmute",
+  audioFollow: "Follow the text",
+  audioUnfollow: "Stop following the text",
+  audioClose: "Close the player",
+  audioHide: "Hide the player — audio keeps going",
+  audioShow: "Show the player",
+  audioLoading: "Loading",
+  audioFailed: "The recording did not load",
+  audioRetry: "Try again",
+  audioListenTo: "Listen to the article",
+};

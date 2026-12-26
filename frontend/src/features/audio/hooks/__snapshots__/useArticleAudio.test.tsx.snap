@@ -1,0 +1,893 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`движок аудиоверсии > показывает отказ воспроизведения и повторяет по нажатию 1`] = `
+[
+  {
+    "clock": "",
+    "column": "--aud-left: 40px; --aud-width: 640px;",
+    "current": [],
+    "listening": true,
+    "position": null,
+    "rate": null,
+    "scrolled": [],
+    "session": {
+      "actions": [
+        "play",
+        "pause",
+        "seekbackward",
+        "seekforward",
+        "previoustrack",
+        "nexttrack",
+        "seekto",
+      ],
+      "metadata": {
+        "init": {
+          "album": "Сайт",
+          "artist": "Автор",
+          "artwork": [
+            {
+              "sizes": "512x512",
+              "src": "http://localhost:3000/cover.png",
+              "type": "image/png",
+            },
+          ],
+          "title": "Статья",
+        },
+      },
+      "playbackState": "none",
+      "position": null,
+    },
+    "state": {
+      "durationSeconds": 4.5,
+      "follow": true,
+      "muted": false,
+      "rate": 1,
+      "status": "error",
+      "volume": 1,
+    },
+    "step": "отказ",
+    "time": null,
+    "track": {
+      "style": null,
+      "value": "50",
+      "valuetext": null,
+    },
+  },
+  {
+    "clock": "",
+    "column": "--aud-left: 40px; --aud-width: 640px;",
+    "current": [],
+    "listening": true,
+    "position": null,
+    "rate": null,
+    "scrolled": [],
+    "session": {
+      "actions": [
+        "play",
+        "pause",
+        "seekbackward",
+        "seekforward",
+        "previoustrack",
+        "nexttrack",
+        "seekto",
+      ],
+      "metadata": {
+        "init": {
+          "album": "Сайт",
+          "artist": "Автор",
+          "artwork": [
+            {
+              "sizes": "512x512",
+              "src": "http://localhost:3000/cover.png",
+              "type": "image/png",
+            },
+          ],
+          "title": "Статья",
+        },
+      },
+      "playbackState": "none",
+      "position": null,
+    },
+    "state": {
+      "durationSeconds": 4.5,
+      "follow": true,
+      "muted": false,
+      "rate": 1,
+      "status": "loading",
+      "volume": 1,
+    },
+    "step": "повтор, ещё грузится",
+    "time": null,
+    "track": {
+      "style": null,
+      "value": "50",
+      "valuetext": null,
+    },
+  },
+  {
+    "clock": "",
+    "column": "--aud-left: 40px; --aud-width: 640px;",
+    "current": [],
+    "listening": true,
+    "position": null,
+    "rate": null,
+    "scrolled": [],
+    "session": {
+      "actions": [
+        "play",
+        "pause",
+        "seekbackward",
+        "seekforward",
+        "previoustrack",
+        "nexttrack",
+        "seekto",
+      ],
+      "metadata": {
+        "init": {
+          "album": "Сайт",
+          "artist": "Автор",
+          "artwork": [
+            {
+              "sizes": "512x512",
+              "src": "http://localhost:3000/cover.png",
+              "type": "image/png",
+            },
+          ],
+          "title": "Статья",
+        },
+      },
+      "playbackState": "none",
+      "position": null,
+    },
+    "state": {
+      "durationSeconds": 4.5,
+      "follow": true,
+      "muted": false,
+      "rate": 1,
+      "status": "error",
+      "volume": 1,
+    },
+    "step": "снова отказ",
+    "time": null,
+    "track": {
+      "style": null,
+      "value": "50",
+      "valuetext": null,
+    },
+  },
+]
+`;
+
+exports[`движок аудиоверсии > с начала статьи: место из хранилища, кадры, действия, экран блокировки и уход 1`] = `
+{
+  "beacons": [
+    {
+      "body": {
+        "percent": 0.6666666666666666,
+        "scroll_depth": 0,
+        "seconds_spent": 0,
+        "segment": 1,
+      },
+      "url": "/api/v1/posts/p-1/progress",
+    },
+    {
+      "body": {
+        "percent": 0.6666666666666666,
+        "scroll_depth": 0,
+        "seconds_spent": 0,
+        "segment": 1,
+      },
+      "url": "/api/v1/posts/p-1/progress",
+    },
+    {
+      "body": {
+        "percent": 0.6666666666666666,
+        "scroll_depth": 0,
+        "seconds_spent": 0,
+        "segment": 1,
+      },
+      "url": "/api/v1/posts/p-1/progress",
+    },
+  ],
+  "journal": [
+    {
+      "clock": "",
+      "column": "--aud-left: 40px; --aud-width: 640px;",
+      "current": [],
+      "listening": true,
+      "position": {
+        "ms": 1600,
+        "segment": 1,
+      },
+      "rate": null,
+      "scrolled": [],
+      "session": {
+        "actions": [
+          "play",
+          "pause",
+          "seekbackward",
+          "seekforward",
+          "previoustrack",
+          "nexttrack",
+          "seekto",
+        ],
+        "metadata": {
+          "init": {
+            "album": "Сайт",
+            "artist": "Автор",
+            "artwork": [
+              {
+                "sizes": "512x512",
+                "src": "http://localhost:3000/cover.png",
+                "type": "image/png",
+              },
+            ],
+            "title": "Статья",
+          },
+        },
+        "playbackState": "none",
+        "position": null,
+      },
+      "state": {
+        "durationSeconds": 4.5,
+        "follow": true,
+        "muted": false,
+        "rate": 1,
+        "status": "loading",
+        "volume": 1,
+      },
+      "step": "смонтирован",
+      "time": null,
+      "track": {
+        "style": null,
+        "value": "50",
+        "valuetext": null,
+      },
+    },
+    {
+      "clock": "0:01",
+      "column": "--aud-left: 40px; --aud-width: 640px;",
+      "current": [
+        "1",
+      ],
+      "listening": true,
+      "position": {
+        "ms": 1600,
+        "segment": 1,
+      },
+      "rate": null,
+      "scrolled": [
+        "1",
+      ],
+      "session": {
+        "actions": [
+          "play",
+          "pause",
+          "seekbackward",
+          "seekforward",
+          "previoustrack",
+          "nexttrack",
+          "seekto",
+        ],
+        "metadata": {
+          "init": {
+            "album": "Сайт",
+            "artist": "Автор",
+            "artwork": [
+              {
+                "sizes": "512x512",
+                "src": "http://localhost:3000/cover.png",
+                "type": "image/png",
+              },
+            ],
+            "title": "Статья",
+          },
+        },
+        "playbackState": "none",
+        "position": null,
+      },
+      "state": {
+        "durationSeconds": 4.5,
+        "follow": true,
+        "muted": false,
+        "rate": 1,
+        "status": "loading",
+        "volume": 1,
+      },
+      "step": "метаданные",
+      "time": 1.6,
+      "track": {
+        "style": "--played: 35.55555555555556%;",
+        "value": "2",
+        "valuetext": "0:01",
+      },
+    },
+    {
+      "clock": "0:03",
+      "column": "--aud-left: 40px; --aud-width: 640px;",
+      "current": [
+        "2",
+      ],
+      "listening": true,
+      "position": {
+        "ms": 1600,
+        "segment": 1,
+      },
+      "rate": null,
+      "scrolled": [
+        "1",
+        "2",
+      ],
+      "session": {
+        "actions": [
+          "play",
+          "pause",
+          "seekbackward",
+          "seekforward",
+          "previoustrack",
+          "nexttrack",
+          "seekto",
+        ],
+        "metadata": {
+          "init": {
+            "album": "Сайт",
+            "artist": "Автор",
+            "artwork": [
+              {
+                "sizes": "512x512",
+                "src": "http://localhost:3000/cover.png",
+                "type": "image/png",
+              },
+            ],
+            "title": "Статья",
+          },
+        },
+        "playbackState": "playing",
+        "position": {
+          "duration": 4.5,
+          "playbackRate": 1,
+          "position": 1.6,
+        },
+      },
+      "state": {
+        "durationSeconds": 4.5,
+        "follow": true,
+        "muted": false,
+        "rate": 1,
+        "status": "playing",
+        "volume": 1,
+      },
+      "step": "звучит, третья фраза",
+      "time": 3.2,
+      "track": {
+        "style": "--played: 71.11111111111111%;",
+        "value": "3",
+        "valuetext": "0:03",
+      },
+    },
+    {
+      "clock": "0:01",
+      "column": "--aud-left: 40px; --aud-width: 640px;",
+      "current": [
+        "1",
+      ],
+      "listening": true,
+      "position": {
+        "ms": 1600,
+        "segment": 1,
+      },
+      "rate": "1.25",
+      "scrolled": [
+        "1",
+        "2",
+        "1",
+      ],
+      "session": {
+        "actions": [
+          "play",
+          "pause",
+          "seekbackward",
+          "seekforward",
+          "previoustrack",
+          "nexttrack",
+          "seekto",
+        ],
+        "metadata": {
+          "init": {
+            "album": "Сайт",
+            "artist": "Автор",
+            "artwork": [
+              {
+                "sizes": "512x512",
+                "src": "http://localhost:3000/cover.png",
+                "type": "image/png",
+              },
+            ],
+            "title": "Статья",
+          },
+        },
+        "playbackState": "playing",
+        "position": {
+          "duration": 4.5,
+          "playbackRate": 1.25,
+          "position": 3.2,
+        },
+      },
+      "state": {
+        "durationSeconds": 4.5,
+        "follow": true,
+        "muted": false,
+        "rate": 1.25,
+        "status": "playing",
+        "volume": 0,
+      },
+      "step": "скорость, громкость, перемотка",
+      "time": 1.5,
+      "track": {
+        "style": "--played: 33.33333333333333%;",
+        "value": "2",
+        "valuetext": "0:01",
+      },
+    },
+    {
+      "clock": "0:01",
+      "column": "--aud-left: 40px; --aud-width: 640px;",
+      "current": [
+        "1",
+      ],
+      "listening": true,
+      "position": {
+        "ms": 1600,
+        "segment": 1,
+      },
+      "rate": "1.25",
+      "scrolled": [
+        "1",
+        "2",
+        "1",
+      ],
+      "session": {
+        "actions": [
+          "play",
+          "pause",
+          "seekbackward",
+          "seekforward",
+          "previoustrack",
+          "nexttrack",
+          "seekto",
+        ],
+        "metadata": {
+          "init": {
+            "album": "Сайт",
+            "artist": "Автор",
+            "artwork": [
+              {
+                "sizes": "512x512",
+                "src": "http://localhost:3000/cover.png",
+                "type": "image/png",
+              },
+            ],
+            "title": "Статья",
+          },
+        },
+        "playbackState": "playing",
+        "position": {
+          "duration": 4.5,
+          "playbackRate": 1.25,
+          "position": 3.2,
+        },
+      },
+      "state": {
+        "durationSeconds": 4.5,
+        "follow": false,
+        "muted": false,
+        "rate": 1.25,
+        "status": "playing",
+        "volume": 0,
+      },
+      "step": "колесо снимает слежение",
+      "time": 1.5,
+      "track": {
+        "style": "--played: 33.33333333333333%;",
+        "value": "2",
+        "valuetext": "0:01",
+      },
+    },
+    {
+      "clock": "0:02",
+      "column": "--aud-left: 40px; --aud-width: 640px;",
+      "current": [
+        "1",
+      ],
+      "listening": true,
+      "position": {
+        "ms": 2000,
+        "segment": 1,
+      },
+      "rate": "1.25",
+      "scrolled": [
+        "1",
+        "2",
+        "1",
+        "1",
+        "0",
+        "1",
+      ],
+      "session": {
+        "actions": [
+          "play",
+          "pause",
+          "seekbackward",
+          "seekforward",
+          "previoustrack",
+          "nexttrack",
+          "seekto",
+        ],
+        "metadata": {
+          "init": {
+            "album": "Сайт",
+            "artist": "Автор",
+            "artwork": [
+              {
+                "sizes": "512x512",
+                "src": "http://localhost:3000/cover.png",
+                "type": "image/png",
+              },
+            ],
+            "title": "Статья",
+          },
+        },
+        "playbackState": "paused",
+        "position": {
+          "duration": 4.5,
+          "playbackRate": 1.25,
+          "position": 2,
+        },
+      },
+      "state": {
+        "durationSeconds": 4.5,
+        "follow": true,
+        "muted": false,
+        "rate": 1.25,
+        "status": "paused",
+        "volume": 0,
+      },
+      "step": "щелчок по фразе, перетаскивание, пауза",
+      "time": 2,
+      "track": {
+        "style": "--played: 0%;",
+        "value": "0",
+        "valuetext": "0:02",
+      },
+    },
+    {
+      "clock": "0:01",
+      "column": "--aud-left: 40px; --aud-width: 640px;",
+      "current": [
+        "0",
+      ],
+      "listening": true,
+      "position": {
+        "ms": 2000,
+        "segment": 1,
+      },
+      "rate": "1.25",
+      "scrolled": [
+        "1",
+        "2",
+        "1",
+        "1",
+        "0",
+        "1",
+        "2",
+        "1",
+        "0",
+      ],
+      "session": {
+        "actions": [
+          "play",
+          "pause",
+          "seekbackward",
+          "seekforward",
+          "previoustrack",
+          "nexttrack",
+          "seekto",
+        ],
+        "metadata": {
+          "init": {
+            "album": "Сайт",
+            "artist": "Автор",
+            "artwork": [
+              {
+                "sizes": "512x512",
+                "src": "http://localhost:3000/cover.png",
+                "type": "image/png",
+              },
+            ],
+            "title": "Статья",
+          },
+        },
+        "playbackState": "paused",
+        "position": {
+          "duration": 4.5,
+          "playbackRate": 1.25,
+          "position": 2,
+        },
+      },
+      "state": {
+        "durationSeconds": 4.5,
+        "follow": true,
+        "muted": false,
+        "rate": 1.25,
+        "status": "paused",
+        "volume": 0,
+      },
+      "step": "кнопки экрана блокировки",
+      "time": 1,
+      "track": {
+        "style": "--played: 22.22222222222222%;",
+        "value": "1",
+        "valuetext": "0:01",
+      },
+    },
+    {
+      "clock": "0:01",
+      "column": "--aud-left: 40px; --aud-width: 640px;",
+      "current": [
+        "0",
+      ],
+      "listening": true,
+      "position": null,
+      "rate": "1.25",
+      "scrolled": [
+        "1",
+        "2",
+        "1",
+        "1",
+        "0",
+        "1",
+        "2",
+        "1",
+        "0",
+      ],
+      "session": {
+        "actions": [
+          "play",
+          "pause",
+          "seekbackward",
+          "seekforward",
+          "previoustrack",
+          "nexttrack",
+          "seekto",
+        ],
+        "metadata": {
+          "init": {
+            "album": "Сайт",
+            "artist": "Автор",
+            "artwork": [
+              {
+                "sizes": "512x512",
+                "src": "http://localhost:3000/cover.png",
+                "type": "image/png",
+              },
+            ],
+            "title": "Статья",
+          },
+        },
+        "playbackState": "none",
+        "position": {
+          "duration": 4.5,
+          "playbackRate": 1.25,
+          "position": 1,
+        },
+      },
+      "state": {
+        "durationSeconds": 4.5,
+        "follow": true,
+        "muted": false,
+        "rate": 1.25,
+        "status": "ended",
+        "volume": 0,
+      },
+      "step": "дослушано",
+      "time": 1,
+      "track": {
+        "style": "--played: 22.22222222222222%;",
+        "value": "1",
+        "valuetext": "0:01",
+      },
+    },
+    {
+      "column": "",
+      "current": [],
+      "listening": false,
+      "position": null,
+      "rate": "1.25",
+      "scrolled": [
+        "1",
+        "2",
+        "1",
+        "1",
+        "0",
+        "1",
+        "2",
+        "1",
+        "0",
+      ],
+      "session": {
+        "actions": [],
+        "metadata": null,
+        "playbackState": "none",
+        "position": {
+          "duration": 4.5,
+          "playbackRate": 1.25,
+          "position": 1,
+        },
+      },
+      "step": "размонтирован",
+    },
+  ],
+}
+`;
+
+exports[`движок аудиоверсии > с прокрученной статьи: ждёт меток, встаёт на видимую фразу, помнит скорость 1`] = `
+[
+  {
+    "clock": "",
+    "column": "--aud-left: 40px; --aud-width: 640px;",
+    "current": [],
+    "listening": true,
+    "position": null,
+    "rate": "1.5",
+    "scrolled": [],
+    "session": {
+      "actions": [
+        "play",
+        "pause",
+        "seekbackward",
+        "seekforward",
+        "previoustrack",
+        "nexttrack",
+        "seekto",
+      ],
+      "metadata": {
+        "init": {
+          "album": "Сайт",
+          "artist": "Автор",
+          "artwork": [
+            {
+              "sizes": "512x512",
+              "src": "http://localhost:3000/cover.png",
+              "type": "image/png",
+            },
+          ],
+          "title": "Статья",
+        },
+      },
+      "playbackState": "none",
+      "position": null,
+    },
+    "state": {
+      "durationSeconds": 4.5,
+      "follow": true,
+      "muted": false,
+      "rate": 1.5,
+      "status": "loading",
+      "volume": 1,
+    },
+    "step": "смонтирован",
+    "time": null,
+    "track": {
+      "style": null,
+      "value": "50",
+      "valuetext": null,
+    },
+  },
+  {
+    "clock": "",
+    "column": "--aud-left: 40px; --aud-width: 640px;",
+    "current": [],
+    "listening": true,
+    "position": null,
+    "rate": "1.5",
+    "scrolled": [],
+    "session": {
+      "actions": [
+        "play",
+        "pause",
+        "seekbackward",
+        "seekforward",
+        "previoustrack",
+        "nexttrack",
+        "seekto",
+      ],
+      "metadata": {
+        "init": {
+          "album": "Сайт",
+          "artist": "Автор",
+          "artwork": [
+            {
+              "sizes": "512x512",
+              "src": "http://localhost:3000/cover.png",
+              "type": "image/png",
+            },
+          ],
+          "title": "Статья",
+        },
+      },
+      "playbackState": "none",
+      "position": null,
+    },
+    "state": {
+      "durationSeconds": 4.5,
+      "follow": true,
+      "muted": false,
+      "rate": 1.5,
+      "status": "loading",
+      "volume": 1,
+    },
+    "step": "метки пришли",
+    "time": null,
+    "track": {
+      "style": null,
+      "value": "50",
+      "valuetext": null,
+    },
+  },
+  {
+    "clock": "0:01",
+    "column": "--aud-left: 40px; --aud-width: 640px;",
+    "current": [
+      "1",
+    ],
+    "listening": true,
+    "position": null,
+    "rate": "1.5",
+    "scrolled": [
+      "1",
+    ],
+    "session": {
+      "actions": [
+        "play",
+        "pause",
+        "seekbackward",
+        "seekforward",
+        "previoustrack",
+        "nexttrack",
+        "seekto",
+      ],
+      "metadata": {
+        "init": {
+          "album": "Сайт",
+          "artist": "Автор",
+          "artwork": [
+            {
+              "sizes": "512x512",
+              "src": "http://localhost:3000/cover.png",
+              "type": "image/png",
+            },
+          ],
+          "title": "Статья",
+        },
+      },
+      "playbackState": "none",
+      "position": null,
+    },
+    "state": {
+      "durationSeconds": 4.5,
+      "follow": true,
+      "muted": false,
+      "rate": 1.5,
+      "status": "loading",
+      "volume": 1,
+    },
+    "step": "метаданные и ожидание",
+    "time": 1.5,
+    "track": {
+      "style": "--played: 33.33333333333333%;",
+      "value": "2",
+      "valuetext": "0:01",
+    },
+  },
+]
+`;

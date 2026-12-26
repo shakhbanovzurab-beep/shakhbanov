@@ -1,0 +1,269 @@
+{
+  "domains": [
+    {
+      "id": "backend",
+      "title": "Бэкенд (Python, FastAPI)",
+      "paths": [
+        "^backend/(src|tests)/.+\\.py$",
+        "^backend/pyproject\\.toml$"
+      ],
+      "keywords": [
+        "бэкенд",
+        "бекенд",
+        "backend",
+        "fastapi",
+        "эндпоинт",
+        "endpoint",
+        "pydantic",
+        "sqlalchemy",
+        "alembic",
+        "миграци",
+        "taskiq",
+        "python",
+        "питон",
+        "mypy",
+        "python-doctor",
+        "pytest"
+      ],
+      "required": [
+        "fastapi"
+      ],
+      "checks": [
+        "line-limits",
+        "backend"
+      ]
+    },
+    {
+      "id": "agent",
+      "title": "Агент Leo (LangGraph, LangChain)",
+      "paths": [
+        "^backend/src/app/features/leo/",
+        "^backend/tests/test_leo_"
+      ],
+      "keywords": [
+        "leo",
+        "лео",
+        "langgraph",
+        "langchain",
+        "чекпоинтер",
+        "interrupt",
+        "rag",
+        "агент leo",
+        "агента leo"
+      ],
+      "required": [
+        "ecosystem-primer",
+        "langgraph-fundamentals"
+      ],
+      "suggested": {
+        "langgraph-persistence": "чекпоинтер, thread_id, возобновление, Store",
+        "langgraph-human-in-the-loop": "interrupt(), Command(resume=…), подтверждения",
+        "langchain-fundamentals": "create_agent, инструменты, структурный вывод",
+        "langchain-middleware": "middleware агента",
+        "langchain-rag": "поиск по материалам и RAG",
+        "langchain-dependencies": "версии пакетов LangChain / LangGraph",
+        "eval-engineering": "сценарии оценки качества агента"
+      },
+      "checks": [
+        "line-limits",
+        "backend"
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": "Фронтенд (React, Next.js)",
+      "paths": [
+        "^frontend/src/.+\\.(ts|tsx|js|jsx|mjs|css)$"
+      ],
+      "keywords": [
+        "фронтенд",
+        "фронт",
+        "frontend",
+        "react",
+        "реакт",
+        "next.js",
+        "nextjs",
+        "компонент",
+        "вёрстк",
+        "верстк",
+        "интерфейс",
+        "ui",
+        "css",
+        "react-doctor"
+      ],
+      "required": [
+        "vercel-react-best-practices",
+        "vercel-composition-patterns",
+        "vercel-react-view-transitions",
+        "web-design-guidelines"
+      ],
+      "checks": [
+        "line-limits",
+        "frontend"
+      ]
+    },
+    {
+      "id": "seo",
+      "title": "SEO / GEO / индексация и публичные страницы",
+      "paths": [
+        "^frontend/src/app/\\(site\\)/",
+        "^frontend/src/app/og/",
+        "^frontend/src/proxy\\.ts$",
+        "^frontend/src/shared/lib/(seo|entity|json-ld|locale|locales|redirects|pagination)",
+        "^frontend/src/features/trust/",
+        "^backend/src/app/features/seo/",
+        "^backend/src/app/features/posts/publish_md\\.py$",
+        "^backend/src/app/features/news/(emit|publisher|monitor)\\.py$",
+        "^seo-tests/",
+        "^deploy/(Caddyfile|caddy-site\\.conf)$",
+        "^docs/seo/"
+      ],
+      "keywords": [
+        "seo",
+        "сео",
+        "sitemap",
+        "карта сайта",
+        "карты сайта",
+        "robots",
+        "schema.org",
+        "json-ld",
+        "разметк",
+        "hreflang",
+        "canonical",
+        "каноническ",
+        "indexnow",
+        "индексац",
+        "мета-тег",
+        "метатег",
+        "open graph",
+        "opengraph",
+        "og-изображ",
+        "rss",
+        "geo",
+        "ai overview",
+        "перелинковк",
+        "хлебные крошки",
+        "breadcrumbs",
+        "core web vitals"
+      ],
+      "required": [
+        "seo"
+      ],
+      "suggested": {
+        "seo-audit": "полный аудит сайта",
+        "seo-page": "разбор одной страницы",
+        "seo-technical": "crawlability, robots.txt, редиректы, CWV, IndexNow",
+        "seo-schema": "JSON-LD сущностей и breadcrumbs",
+        "seo-sitemap": "карты сайта",
+        "seo-hreflang": "языковые версии",
+        "seo-content": "E-E-A-T, структура, читабельность",
+        "seo-cluster": "перелинковка и архитектура",
+        "seo-geo": "видимость в AI-выдаче",
+        "seo-image-gen": "социальные превью и OG-изображения",
+        "seo-images": "картинки и alt-тексты",
+        "seo-drift": "baseline до правки и сравнение после"
+      },
+      "checks": [],
+      "reads": {
+        "docs/seo/STRATEGY.md": "стратегия поиска обязательна для публичных страниц, разметки, адресов и материалов; правка ссылается на номер требования"
+      }
+    },
+    {
+      "id": "content",
+      "title": "Материалы блога",
+      "paths": [
+        "^content/(posts|drafts)/"
+      ],
+      "keywords": [
+        "статья",
+        "статью",
+        "статьи",
+        "статей",
+        "опубликуй",
+        "публикац",
+        "пост",
+        "материал",
+        "front matter",
+        "озвучк",
+        "перевод статьи",
+        "английскую версию",
+        "рецензи",
+        "вычитай",
+        "вычитк",
+        "отредактируй",
+        "редактур",
+        "фактчек",
+        "проверь факты"
+      ],
+      "required": [
+        "publish-post",
+        "article-editor",
+        "seo"
+      ],
+      "suggested": {
+        "seo-sxo": "интент и тип страницы — до брифа (стратегия §22.1)",
+        "seo-content-brief": "бриф статьи: запрос, интент, чего нет в топ-10 (C-10)",
+        "seo-content": "E-E-A-T, структура, читаемость готового текста",
+        "seo-geo": "цитируемость ИИ-ответами: единицы цитирования, «Коротко» (AI-2, AI-3)",
+        "seo-page": "разбор собранной страницы перед публикацией (§22.1)",
+        "seo-hreflang": "если есть английская версия"
+      },
+      "rules": [
+        "Статья пишется строго по docs/seo/STRATEGY.md; номера требований — в брифе, отчёте и коммите.",
+        "C-10, C-11: сначала бриф — запрос, интент, чего нет в топ-10; второй статьи под тот же интент не бывает.",
+        "D-15, C-09: рубрика — одна из 19; объём задаёт интент, а не число слов.",
+        "C-03, C-04, AI-2, AI-3: ответ в первом абзаце (до 80 слов); заголовки ## — как спрашивают; первый абзац раздела отвечает без контекста; «Коротко» у гайда и новости.",
+        "AI-4, C-05, E-13, E-14: у чисел источник и дата, у гайда версии и дата проверки; раздел «Источники»; опыт — только подтверждённый автором.",
+        "C-07, L-02, L-03, T-60, EN-03: ссылка на столп и 2–5 соседей с говорящим анкором; английская версия — свой текст и слаг.",
+        "§23: без набивки ключей, FAQ и разметки ради выдачи, выдуманных источников и статистики, сдвига даты без правки текста."
+      ],
+      "checks": [
+        "content"
+      ],
+      "reads": {
+        "docs/seo/STRATEGY.md": "стратегия поиска обязательна для публичных страниц, разметки, адресов и материалов; правка ссылается на номер требования"
+      },
+      "bash_guard": "content/(posts|drafts)/"
+    }
+  ],
+  "checks": {
+    "line-limits": {
+      "title": "предел длины файла (бэкенд 300, фронтенд 200 строк кода)",
+      "cwd": ".",
+      "command": "python3 deploy/scripts/line_limits.py check",
+      "watch": [
+        "backend/src",
+        "backend/tests",
+        "frontend/src"
+      ]
+    },
+    "backend": {
+      "title": "python-doctor 100/100 + mypy strict",
+      "cwd": "backend",
+      "command": "uv run python-doctor --min-score 100 && uv run mypy src",
+      "watch": [
+        "backend/src",
+        "backend/tests",
+        "backend/pyproject.toml"
+      ]
+    },
+    "frontend": {
+      "title": "react-doctor 100/100",
+      "cwd": "frontend",
+      "command": "score=$(npx react-doctor --yes --score) && [ \"$score\" = 100 ] || { echo \"react-doctor: ${score}/100\"; npx react-doctor --yes --verbose; exit 1; }",
+      "watch": [
+        "frontend/src",
+        "frontend/package.json"
+      ]
+    },
+    "content": {
+      "title": "gates.sh content (заголовки и адреса материалов)",
+      "cwd": ".",
+      "command": "deploy/scripts/gates.sh content",
+      "watch": [
+        "content/posts",
+        "content/drafts"
+      ]
+    }
+  }
+}

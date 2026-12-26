@@ -1,0 +1,121 @@
+{
+	email shakhbanov.zurab@gmail.com
+	# Caddy сам получает и продлевает сертификаты Let's Encrypt: отдельный
+	# certbot и задание в cron не нужны, продление идёт за ~30 дней до срока.
+
+	# Кто перед нами. Прокси в частной сети Docker — доверенный, всё
+	# остальное — нет: без этой строки Caddy подставил бы в X-Forwarded-For
+	# всё, что прислал клиент, и приложение считало бы его адресом клиента.
+	servers {
+		trusted_proxies static private_ranges
+		# Заголовки клиента, которым нельзя верить: их выставляет прокси, а
+		# не тот, кто пришёл.
+		client_ip_headers X-Forwarded-For
+	}
+
+	# Плагин ограничения частоты собран в образ: см. deploy/Dockerfile.caddy.
+	order rate_limit before basicauth
+}
+
+test.shakhbanov.org {
+	import /etc/caddy/site.conf
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Senko — датрикс. Отдельный сайт на том же ingress: маршруты у него свои,
+# поэтому site.conf не импортируется (он проксирует на api:8000 и web:3000 —
+# контейнеры соседнего стека).
+#
+# Только апекс. www.datrix.tech ведёт на другой сервер (193.233.161.103), и
+# включить его в сертификат нельзя: проверка владения не прошла бы, а неудачи
+# у Let's Encrypt лимитированы.
+datrix.tech {
+	encode {
+		gzip 6
+		zstd
+		match {
+			header Content-Type text/html*
+			header Content-Type text/plain*
+			header Content-Type text/css*
+			header Content-Type text/xml*
+			header Content-Type application/json*
+			header Content-Type application/javascript*
+			header Content-Type application/xml*
+			header Content-Type application/rss+xml*
+			header Content-Type application/manifest+json*
+			header Content-Type image/svg+xml*
+		}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		# Камера и микрофон нужны самому магазину: поиск по фото и голосовой
+		# ввод. Остальное закрыто.
+		Permissions-Policy "camera=(self), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		-Server
+	}
+
+	# Грубый потолок на адрес — до того, как запрос займёт соединение с базой.
+	# Вход отдельной зоной: подбор пароля стоит дороже обычного просмотра.
+	rate_limit {
+		zone senko_per_ip {
+			key {remote_host}
+			events 600
+			window 1m
+		}
+		zone senko_auth {
+			match {
+				path /api/v1/auth/*
+			}
+			key {remote_host}
+			events 30
+			window 1m
+		}
+	}
+
+	# Загрузка фото для визуального поиска — единственный маршрут, которому
+	# нужен потолок тела больше стандартного.
+	handle /api/v1/search/visual {
+		request_body {
+			max_size 10MB
+		}
+		reverse_proxy senko-api:8000
+	}
+
+	# API отдаёт FastAPI. Именно /api/v1/*, а не /api/*: /api/revalidate —
+	# маршрут самого Next, и он должен доехать до фронтенда.
+	handle /api/v1/* {
+		request_body {
+			max_size 1MB
+		}
+		header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; sandbox"
+		reverse_proxy senko-api:8000
+	}
+
+	# Всё остальное рендерит Next.js: страницы, robots.txt, sitemap.xml,
+	# manifest и RSS отдаёт он сам.
+	handle {
+		request_body {
+			max_size 1MB
+		}
+		reverse_proxy senko-web:3000
+	}
+
+	log {
+		output stdout
+		format filter {
+			wrap json
+			fields {
+				request>uri regexp "\\?.*$" "?REDACTED"
+				request>headers>Authorization delete
+				request>headers>Cookie delete
+				resp_headers>Set-Cookie delete
+			}
+		}
+	}
+}

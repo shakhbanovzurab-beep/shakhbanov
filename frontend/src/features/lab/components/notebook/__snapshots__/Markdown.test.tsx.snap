@@ -1,0 +1,10 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markdown ячейки > не ломается на пустом тексте и одиночной строке > пусто 1`] = `"<div class="lab-md"></div>"`;
+
+exports[`markdown ячейки > не ломается на пустом тексте и одиночной строке > строка 1`] = `"<div class="lab-md"><h4>Четвёртый</h4></div>"`;
+
+exports[`markdown ячейки > превращает текст во все виды блоков 1`] = `
+"<div class="lab-md"><h1>Заголовок</h1><h2>Подзаголовок</h2><p>Абзац с <strong>жирным</strong>, <em>курсивом</em> и <code class="rounded-[5px] bg-[var(--color-bg)] px-[5px] py-px font-mono text-[0.92em]">кодом</code>.
+продолжение абзаца</p><blockquote>цитата</blockquote><ul><li>пункт</li><li style="margin-left: 1.2em;">вложенный</li><li>ещё пункт</li></ul><ol><li>первый</li><li>второй</li></ol><div class="overflow-x-auto"><table><thead><tr><th scope="col">a</th><th scope="col">b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></tbody></table></div><img alt="схема" loading="lazy" width="960" height="540" decoding="async" data-nimg="1" style="color: transparent; width: 100%; height: auto;" src="/static/scheme.png"><p>!опасно)</p><hr><pre><code class="lab-code"><span><span class="nb">print</span><span class="o">(</span><span class="s2">'привет'</span><span class="o">)</span></span></code></pre><pre><code class="lab-code"><span>незакрытый код</span></code></pre></div>"
+`;

@@ -1,0 +1,1047 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`вкладка настроек > возвращает прежнее значение при отказе 1`] = `
+"<h2 class="m-0 mb-1.5 text-[26px] tracking-[-0.03em]">Настройки</h2>
+<p class="mb-7 max-w-[62ch] text-[14px] opacity-70">Как сайт ведёт себя лично с вами: оформление, письма, рекомендации и приватность.</p>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Интерфейс</h3>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Тема</span>
+<span class="block text-[13px] opacity-64">Светлая, тёмная или как в системе</span>
+</span>
+<div role="radiogroup" aria-label="Тема" class="flex flex-none rounded-full bg-[var(--color-bg)] p-[3px]">
+<button type="button" role="radio" aria-checked="false" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="opacity: 0.65;">Светлая</button>
+<button type="button" role="radio" aria-checked="false" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="opacity: 0.65;">Тёмная</button>
+<button type="button" role="radio" aria-checked="true" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="background: var(--color-surface); color: var(--color-accent-700);">Как в системе</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Часовой пояс</span>
+<span class="block text-[13px] opacity-64">По нему считается время писем</span>
+</span>
+<select aria-label="Часовой пояс" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="UTC">UTC</option>
+<option value="Europe/Moscow">Europe/Moscow</option>
+<option value="Europe/Kaliningrad">Europe/Kaliningrad</option>
+<option value="Europe/Berlin">Europe/Berlin</option>
+<option value="Europe/London">Europe/London</option>
+<option value="Asia/Yekaterinburg">Asia/Yekaterinburg</option>
+<option value="Asia/Novosibirsk">Asia/Novosibirsk</option>
+<option value="Asia/Almaty">Asia/Almaty</option>
+<option value="Asia/Tbilisi">Asia/Tbilisi</option>
+<option value="Asia/Dubai">Asia/Dubai</option>
+<option value="Asia/Bangkok">Asia/Bangkok</option>
+<option value="America/New_York">America/New_York</option>
+<option value="America/Los_Angeles">America/Los_Angeles</option>
+</select>
+</div>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Уведомления</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Дайджест на почту</span>
+<span class="block text-[13px] opacity-64">Одно письмо в неделю</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Когда присылать дайджест</span>
+<span class="block text-[13px] opacity-64">День и час по вашему поясу</span>
+</span>
+<div class="flex flex-wrap gap-2">
+<select aria-label="День недели" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="0">Понедельник</option>
+<option value="1">Вторник</option>
+<option value="2">Среда</option>
+<option value="3">Четверг</option>
+<option value="4">Пятница</option>
+<option value="5">Суббота</option>
+<option value="6">Воскресенье</option>
+</select>
+<select aria-label="Час" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="0">00:00</option>
+<option value="1">01:00</option>
+<option value="2">02:00</option>
+<option value="3">03:00</option>
+<option value="4">04:00</option>
+<option value="5">05:00</option>
+<option value="6">06:00</option>
+<option value="7">07:00</option>
+<option value="8">08:00</option>
+<option value="9">09:00</option>
+<option value="10">10:00</option>
+<option value="11">11:00</option>
+<option value="12">12:00</option>
+<option value="13">13:00</option>
+<option value="14">14:00</option>
+<option value="15">15:00</option>
+<option value="16">16:00</option>
+<option value="17">17:00</option>
+<option value="18">18:00</option>
+<option value="19">19:00</option>
+<option value="20">20:00</option>
+<option value="21">21:00</option>
+<option value="22">22:00</option>
+<option value="23">23:00</option>
+</select>
+</div>
+</div>
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Уведомления об ответах</span>
+<span class="block text-[13px] opacity-64">Ответы, оценки ваших реплик и реакции на ваши материалы</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="false" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Письма об ответах</span>
+<span class="block text-[13px] opacity-64">То же, но на почту</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Новые статьи</span>
+<span class="block text-[13px] opacity-64">Сообщать в колокольчике о каждом новом материале блога</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="false" disabled="" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Push-уведомления</span>
+<span class="block text-[13px] opacity-64">Этот браузер не принимает push — уведомления видны в кабинете</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<p role="status" aria-live="polite" class="m-0 -mt-2 text-[13px] empty:hidden">
+</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Контент</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Персональная лента</span>
+<span class="block text-[13px] opacity-64">Рекомендации по вашим прочтениям</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<p class="mt-1 mb-4 max-w-[62ch] text-[13px] leading-[1.6] opacity-65">Мы смотрим, что вы читали и дочитывали, что сохранили и на что реагировали. Выключите — и лента станет общей: популярное и свежее. Собранное останется, но перестанет использоваться.</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Приватность</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="false" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Публичный профиль</span>
+<span class="block text-[13px] opacity-64">Имя и «о себе» видны на странице автора</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="">
+</span>
+</span>
+</button>
+<p class="mt-1 max-w-[62ch] text-[13px] leading-[1.6] opacity-65">Комментарии подписаны именем всегда: без подписи обсуждение перестаёт быть разговором.</p>
+</div>
+</section>"
+`;
+
+exports[`вкладка настроек > показывает группы настроек на обоих языках > en, без дайджеста 1`] = `
+"<h2 class="m-0 mb-1.5 text-[26px] tracking-[-0.03em]">Settings</h2>
+<p class="mb-7 max-w-[62ch] text-[14px] opacity-70">How the site behaves with you: looks, letters, recommendations and privacy.</p>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Interface</h3>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Theme</span>
+<span class="block text-[13px] opacity-64">Light, dark or follow the system</span>
+</span>
+<div role="radiogroup" aria-label="Theme" class="flex flex-none rounded-full bg-[var(--color-bg)] p-[3px]">
+<button type="button" role="radio" aria-checked="false" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="opacity: 0.65;">Light</button>
+<button type="button" role="radio" aria-checked="false" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="opacity: 0.65;">Dark</button>
+<button type="button" role="radio" aria-checked="true" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="background: var(--color-surface); color: var(--color-accent-700);">System</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Time zone</span>
+<span class="block text-[13px] opacity-64">Letter times are counted in it</span>
+</span>
+<select aria-label="Time zone" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="UTC">UTC</option>
+<option value="Europe/Moscow">Europe/Moscow</option>
+<option value="Europe/Kaliningrad">Europe/Kaliningrad</option>
+<option value="Europe/Berlin">Europe/Berlin</option>
+<option value="Europe/London">Europe/London</option>
+<option value="Asia/Yekaterinburg">Asia/Yekaterinburg</option>
+<option value="Asia/Novosibirsk">Asia/Novosibirsk</option>
+<option value="Asia/Almaty">Asia/Almaty</option>
+<option value="Asia/Tbilisi">Asia/Tbilisi</option>
+<option value="Asia/Dubai">Asia/Dubai</option>
+<option value="Asia/Bangkok">Asia/Bangkok</option>
+<option value="America/New_York">America/New_York</option>
+<option value="America/Los_Angeles">America/Los_Angeles</option>
+</select>
+</div>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Notifications</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="false" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Email digest</span>
+<span class="block text-[13px] opacity-64">One letter a week</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Reply notifications</span>
+<span class="block text-[13px] opacity-64">Replies, likes on your comments and reactions to your posts</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="false" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Reply emails</span>
+<span class="block text-[13px] opacity-64">The same, but to your inbox</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">New posts</span>
+<span class="block text-[13px] opacity-64">Tell me in the bell about every new blog post</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="false" disabled="" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Push notifications</span>
+<span class="block text-[13px] opacity-64">This browser doesn't take push — notifications stay in your account</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<p role="status" aria-live="polite" class="m-0 -mt-2 text-[13px] empty:hidden">
+</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Content</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Personal feed</span>
+<span class="block text-[13px] opacity-64">Recommendations based on your reading</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<p class="mt-1 mb-4 max-w-[62ch] text-[13px] leading-[1.6] opacity-65">We look at what you read and finished, what you saved and reacted to. Turn it off and the feed becomes the common one: popular and fresh. What is collected stays, but stops being used.</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Privacy</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="false" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Public profile</span>
+<span class="block text-[13px] opacity-64">Your name and «about» show on the author page</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<p class="mt-1 max-w-[62ch] text-[13px] leading-[1.6] opacity-65">Comments always carry your name: unsigned, a discussion stops being one.</p>
+</div>
+</section>"
+`;
+
+exports[`вкладка настроек > показывает группы настроек на обоих языках > ru 1`] = `
+"<h2 class="m-0 mb-1.5 text-[26px] tracking-[-0.03em]">Настройки</h2>
+<p class="mb-7 max-w-[62ch] text-[14px] opacity-70">Как сайт ведёт себя лично с вами: оформление, письма, рекомендации и приватность.</p>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Интерфейс</h3>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Тема</span>
+<span class="block text-[13px] opacity-64">Светлая, тёмная или как в системе</span>
+</span>
+<div role="radiogroup" aria-label="Тема" class="flex flex-none rounded-full bg-[var(--color-bg)] p-[3px]">
+<button type="button" role="radio" aria-checked="false" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="opacity: 0.65;">Светлая</button>
+<button type="button" role="radio" aria-checked="false" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="opacity: 0.65;">Тёмная</button>
+<button type="button" role="radio" aria-checked="true" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="background: var(--color-surface); color: var(--color-accent-700);">Как в системе</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Часовой пояс</span>
+<span class="block text-[13px] opacity-64">По нему считается время писем</span>
+</span>
+<select aria-label="Часовой пояс" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="UTC">UTC</option>
+<option value="Europe/Moscow">Europe/Moscow</option>
+<option value="Europe/Kaliningrad">Europe/Kaliningrad</option>
+<option value="Europe/Berlin">Europe/Berlin</option>
+<option value="Europe/London">Europe/London</option>
+<option value="Asia/Yekaterinburg">Asia/Yekaterinburg</option>
+<option value="Asia/Novosibirsk">Asia/Novosibirsk</option>
+<option value="Asia/Almaty">Asia/Almaty</option>
+<option value="Asia/Tbilisi">Asia/Tbilisi</option>
+<option value="Asia/Dubai">Asia/Dubai</option>
+<option value="Asia/Bangkok">Asia/Bangkok</option>
+<option value="America/New_York">America/New_York</option>
+<option value="America/Los_Angeles">America/Los_Angeles</option>
+</select>
+</div>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Уведомления</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Дайджест на почту</span>
+<span class="block text-[13px] opacity-64">Одно письмо в неделю</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Когда присылать дайджест</span>
+<span class="block text-[13px] opacity-64">День и час по вашему поясу</span>
+</span>
+<div class="flex flex-wrap gap-2">
+<select aria-label="День недели" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="0">Понедельник</option>
+<option value="1">Вторник</option>
+<option value="2">Среда</option>
+<option value="3">Четверг</option>
+<option value="4">Пятница</option>
+<option value="5">Суббота</option>
+<option value="6">Воскресенье</option>
+</select>
+<select aria-label="Час" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="0">00:00</option>
+<option value="1">01:00</option>
+<option value="2">02:00</option>
+<option value="3">03:00</option>
+<option value="4">04:00</option>
+<option value="5">05:00</option>
+<option value="6">06:00</option>
+<option value="7">07:00</option>
+<option value="8">08:00</option>
+<option value="9">09:00</option>
+<option value="10">10:00</option>
+<option value="11">11:00</option>
+<option value="12">12:00</option>
+<option value="13">13:00</option>
+<option value="14">14:00</option>
+<option value="15">15:00</option>
+<option value="16">16:00</option>
+<option value="17">17:00</option>
+<option value="18">18:00</option>
+<option value="19">19:00</option>
+<option value="20">20:00</option>
+<option value="21">21:00</option>
+<option value="22">22:00</option>
+<option value="23">23:00</option>
+</select>
+</div>
+</div>
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Уведомления об ответах</span>
+<span class="block text-[13px] opacity-64">Ответы, оценки ваших реплик и реакции на ваши материалы</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="false" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Письма об ответах</span>
+<span class="block text-[13px] opacity-64">То же, но на почту</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Новые статьи</span>
+<span class="block text-[13px] opacity-64">Сообщать в колокольчике о каждом новом материале блога</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="false" disabled="" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Push-уведомления</span>
+<span class="block text-[13px] opacity-64">Этот браузер не принимает push — уведомления видны в кабинете</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<p role="status" aria-live="polite" class="m-0 -mt-2 text-[13px] empty:hidden">
+</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Контент</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Персональная лента</span>
+<span class="block text-[13px] opacity-64">Рекомендации по вашим прочтениям</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<p class="mt-1 mb-4 max-w-[62ch] text-[13px] leading-[1.6] opacity-65">Мы смотрим, что вы читали и дочитывали, что сохранили и на что реагировали. Выключите — и лента станет общей: популярное и свежее. Собранное останется, но перестанет использоваться.</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Приватность</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="false" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Публичный профиль</span>
+<span class="block text-[13px] opacity-64">Имя и «о себе» видны на странице автора</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<p class="mt-1 max-w-[62ch] text-[13px] leading-[1.6] opacity-65">Комментарии подписаны именем всегда: без подписи обсуждение перестаёт быть разговором.</p>
+</div>
+</section>"
+`;
+
+exports[`вкладка настроек > сохраняет переключатели и списки сразу > после ответов 1`] = `
+"<h2 class="m-0 mb-1.5 text-[26px] tracking-[-0.03em]">Настройки</h2>
+<p class="mb-7 max-w-[62ch] text-[14px] opacity-70">Как сайт ведёт себя лично с вами: оформление, письма, рекомендации и приватность.</p>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Интерфейс</h3>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Тема</span>
+<span class="block text-[13px] opacity-64">Светлая, тёмная или как в системе</span>
+</span>
+<div role="radiogroup" aria-label="Тема" class="flex flex-none rounded-full bg-[var(--color-bg)] p-[3px]">
+<button type="button" role="radio" aria-checked="false" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="opacity: 0.65;">Светлая</button>
+<button type="button" role="radio" aria-checked="false" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="opacity: 0.65;">Тёмная</button>
+<button type="button" role="radio" aria-checked="true" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="background: var(--color-surface); color: var(--color-accent-700);">Как в системе</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Часовой пояс</span>
+<span class="block text-[13px] opacity-64">По нему считается время писем</span>
+</span>
+<select aria-label="Часовой пояс" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="UTC">UTC</option>
+<option value="Europe/Moscow">Europe/Moscow</option>
+<option value="Europe/Kaliningrad">Europe/Kaliningrad</option>
+<option value="Europe/Berlin">Europe/Berlin</option>
+<option value="Europe/London">Europe/London</option>
+<option value="Asia/Yekaterinburg">Asia/Yekaterinburg</option>
+<option value="Asia/Novosibirsk">Asia/Novosibirsk</option>
+<option value="Asia/Almaty">Asia/Almaty</option>
+<option value="Asia/Tbilisi">Asia/Tbilisi</option>
+<option value="Asia/Dubai">Asia/Dubai</option>
+<option value="Asia/Bangkok">Asia/Bangkok</option>
+<option value="America/New_York">America/New_York</option>
+<option value="America/Los_Angeles">America/Los_Angeles</option>
+</select>
+</div>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Уведомления</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Дайджест на почту</span>
+<span class="block text-[13px] opacity-64">Одно письмо в неделю</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Когда присылать дайджест</span>
+<span class="block text-[13px] opacity-64">День и час по вашему поясу</span>
+</span>
+<div class="flex flex-wrap gap-2">
+<select aria-label="День недели" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="0">Понедельник</option>
+<option value="1">Вторник</option>
+<option value="2">Среда</option>
+<option value="3">Четверг</option>
+<option value="4">Пятница</option>
+<option value="5">Суббота</option>
+<option value="6">Воскресенье</option>
+</select>
+<select aria-label="Час" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="0">00:00</option>
+<option value="1">01:00</option>
+<option value="2">02:00</option>
+<option value="3">03:00</option>
+<option value="4">04:00</option>
+<option value="5">05:00</option>
+<option value="6">06:00</option>
+<option value="7">07:00</option>
+<option value="8">08:00</option>
+<option value="9">09:00</option>
+<option value="10">10:00</option>
+<option value="11">11:00</option>
+<option value="12">12:00</option>
+<option value="13">13:00</option>
+<option value="14">14:00</option>
+<option value="15">15:00</option>
+<option value="16">16:00</option>
+<option value="17">17:00</option>
+<option value="18">18:00</option>
+<option value="19">19:00</option>
+<option value="20">20:00</option>
+<option value="21">21:00</option>
+<option value="22">22:00</option>
+<option value="23">23:00</option>
+</select>
+</div>
+</div>
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Уведомления об ответах</span>
+<span class="block text-[13px] opacity-64">Ответы, оценки ваших реплик и реакции на ваши материалы</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Письма об ответах</span>
+<span class="block text-[13px] opacity-64">То же, но на почту</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Новые статьи</span>
+<span class="block text-[13px] opacity-64">Сообщать в колокольчике о каждом новом материале блога</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="false" disabled="" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Push-уведомления</span>
+<span class="block text-[13px] opacity-64">Этот браузер не принимает push — уведомления видны в кабинете</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<p role="status" aria-live="polite" class="m-0 -mt-2 text-[13px] empty:hidden">
+</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Контент</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Персональная лента</span>
+<span class="block text-[13px] opacity-64">Рекомендации по вашим прочтениям</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<p class="mt-1 mb-4 max-w-[62ch] text-[13px] leading-[1.6] opacity-65">Мы смотрим, что вы читали и дочитывали, что сохранили и на что реагировали. Выключите — и лента станет общей: популярное и свежее. Собранное останется, но перестанет использоваться.</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Приватность</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="false" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Публичный профиль</span>
+<span class="block text-[13px] opacity-64">Имя и «о себе» видны на странице автора</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<p class="mt-1 max-w-[62ch] text-[13px] leading-[1.6] opacity-65">Комментарии подписаны именем всегда: без подписи обсуждение перестаёт быть разговором.</p>
+</div>
+</section>"
+`;
+
+exports[`вкладка настроек > сохраняет переключатели и списки сразу > сразу после нажатия 1`] = `
+"<h2 class="m-0 mb-1.5 text-[26px] tracking-[-0.03em]">Настройки</h2>
+<p class="mb-7 max-w-[62ch] text-[14px] opacity-70">Как сайт ведёт себя лично с вами: оформление, письма, рекомендации и приватность.</p>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Интерфейс</h3>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Тема</span>
+<span class="block text-[13px] opacity-64">Светлая, тёмная или как в системе</span>
+</span>
+<div role="radiogroup" aria-label="Тема" class="flex flex-none rounded-full bg-[var(--color-bg)] p-[3px]">
+<button type="button" role="radio" aria-checked="false" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="opacity: 0.65;">Светлая</button>
+<button type="button" role="radio" aria-checked="false" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="opacity: 0.65;">Тёмная</button>
+<button type="button" role="radio" aria-checked="true" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="background: var(--color-surface); color: var(--color-accent-700);">Как в системе</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Часовой пояс</span>
+<span class="block text-[13px] opacity-64">По нему считается время писем</span>
+</span>
+<select aria-label="Часовой пояс" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="UTC">UTC</option>
+<option value="Europe/Moscow">Europe/Moscow</option>
+<option value="Europe/Kaliningrad">Europe/Kaliningrad</option>
+<option value="Europe/Berlin">Europe/Berlin</option>
+<option value="Europe/London">Europe/London</option>
+<option value="Asia/Yekaterinburg">Asia/Yekaterinburg</option>
+<option value="Asia/Novosibirsk">Asia/Novosibirsk</option>
+<option value="Asia/Almaty">Asia/Almaty</option>
+<option value="Asia/Tbilisi">Asia/Tbilisi</option>
+<option value="Asia/Dubai">Asia/Dubai</option>
+<option value="Asia/Bangkok">Asia/Bangkok</option>
+<option value="America/New_York">America/New_York</option>
+<option value="America/Los_Angeles">America/Los_Angeles</option>
+</select>
+</div>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Уведомления</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70" disabled="">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Дайджест на почту</span>
+<span class="block text-[13px] opacity-64">Одно письмо в неделю</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Когда присылать дайджест</span>
+<span class="block text-[13px] opacity-64">День и час по вашему поясу</span>
+</span>
+<div class="flex flex-wrap gap-2">
+<select aria-label="День недели" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="0">Понедельник</option>
+<option value="1">Вторник</option>
+<option value="2">Среда</option>
+<option value="3">Четверг</option>
+<option value="4">Пятница</option>
+<option value="5">Суббота</option>
+<option value="6">Воскресенье</option>
+</select>
+<select aria-label="Час" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="0">00:00</option>
+<option value="1">01:00</option>
+<option value="2">02:00</option>
+<option value="3">03:00</option>
+<option value="4">04:00</option>
+<option value="5">05:00</option>
+<option value="6">06:00</option>
+<option value="7">07:00</option>
+<option value="8">08:00</option>
+<option value="9">09:00</option>
+<option value="10">10:00</option>
+<option value="11">11:00</option>
+<option value="12">12:00</option>
+<option value="13">13:00</option>
+<option value="14">14:00</option>
+<option value="15">15:00</option>
+<option value="16">16:00</option>
+<option value="17">17:00</option>
+<option value="18">18:00</option>
+<option value="19">19:00</option>
+<option value="20">20:00</option>
+<option value="21">21:00</option>
+<option value="22">22:00</option>
+<option value="23">23:00</option>
+</select>
+</div>
+</div>
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70" disabled="">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Уведомления об ответах</span>
+<span class="block text-[13px] opacity-64">Ответы, оценки ваших реплик и реакции на ваши материалы</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70" disabled="">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Письма об ответах</span>
+<span class="block text-[13px] opacity-64">То же, но на почту</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70" disabled="">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Новые статьи</span>
+<span class="block text-[13px] opacity-64">Сообщать в колокольчике о каждом новом материале блога</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="false" disabled="" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Push-уведомления</span>
+<span class="block text-[13px] opacity-64">Этот браузер не принимает push — уведомления видны в кабинете</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<p role="status" aria-live="polite" class="m-0 -mt-2 text-[13px] empty:hidden">
+</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Контент</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70" disabled="">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Персональная лента</span>
+<span class="block text-[13px] opacity-64">Рекомендации по вашим прочтениям</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<p class="mt-1 mb-4 max-w-[62ch] text-[13px] leading-[1.6] opacity-65">Мы смотрим, что вы читали и дочитывали, что сохранили и на что реагировали. Выключите — и лента станет общей: популярное и свежее. Собранное останется, но перестанет использоваться.</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Приватность</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="false" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70" disabled="">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Публичный профиль</span>
+<span class="block text-[13px] opacity-64">Имя и «о себе» видны на странице автора</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<p class="mt-1 max-w-[62ch] text-[13px] leading-[1.6] opacity-65">Комментарии подписаны именем всегда: без подписи обсуждение перестаёт быть разговором.</p>
+</div>
+</section>"
+`;
+
+exports[`вкладка настроек > сохраняет переключатели и списки сразу 1`] = `
+[
+  {
+    "body": {
+      "reply_emails": true,
+    },
+    "method": "PATCH",
+    "path": "/me/settings",
+  },
+  {
+    "body": {
+      "digest_hour": 18,
+    },
+    "method": "PATCH",
+    "path": "/me/settings",
+  },
+  {
+    "body": {
+      "digest_weekday": 4,
+    },
+    "method": "PATCH",
+    "path": "/me/settings",
+  },
+  {
+    "body": {
+      "timezone": "Asia/Dubai",
+    },
+    "method": "PATCH",
+    "path": "/me/settings",
+  },
+]
+`;
+
+exports[`вкладка настроек > сохраняет тему в профиль 1`] = `
+"<h2 class="m-0 mb-1.5 text-[26px] tracking-[-0.03em]">Настройки</h2>
+<p class="mb-7 max-w-[62ch] text-[14px] opacity-70">Как сайт ведёт себя лично с вами: оформление, письма, рекомендации и приватность.</p>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Интерфейс</h3>
+<div class="flex flex-col">
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Тема</span>
+<span class="block text-[13px] opacity-64">Светлая, тёмная или как в системе</span>
+</span>
+<div role="radiogroup" aria-label="Тема" class="flex flex-none rounded-full bg-[var(--color-bg)] p-[3px]">
+<button type="button" role="radio" aria-checked="false" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="opacity: 0.65;">Светлая</button>
+<button type="button" role="radio" aria-checked="true" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="background: var(--color-surface); color: var(--color-accent-700);">Тёмная</button>
+<button type="button" role="radio" aria-checked="false" class="rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors" style="opacity: 0.65;">Как в системе</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Часовой пояс</span>
+<span class="block text-[13px] opacity-64">По нему считается время писем</span>
+</span>
+<select aria-label="Часовой пояс" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="UTC">UTC</option>
+<option value="Europe/Moscow">Europe/Moscow</option>
+<option value="Europe/Kaliningrad">Europe/Kaliningrad</option>
+<option value="Europe/Berlin">Europe/Berlin</option>
+<option value="Europe/London">Europe/London</option>
+<option value="Asia/Yekaterinburg">Asia/Yekaterinburg</option>
+<option value="Asia/Novosibirsk">Asia/Novosibirsk</option>
+<option value="Asia/Almaty">Asia/Almaty</option>
+<option value="Asia/Tbilisi">Asia/Tbilisi</option>
+<option value="Asia/Dubai">Asia/Dubai</option>
+<option value="Asia/Bangkok">Asia/Bangkok</option>
+<option value="America/New_York">America/New_York</option>
+<option value="America/Los_Angeles">America/Los_Angeles</option>
+</select>
+</div>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Уведомления</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Дайджест на почту</span>
+<span class="block text-[13px] opacity-64">Одно письмо в неделю</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<div class="flex flex-wrap items-center gap-4 border-t border-[var(--color-divider)] py-4">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Когда присылать дайджест</span>
+<span class="block text-[13px] opacity-64">День и час по вашему поясу</span>
+</span>
+<div class="flex flex-wrap gap-2">
+<select aria-label="День недели" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="0">Понедельник</option>
+<option value="1">Вторник</option>
+<option value="2">Среда</option>
+<option value="3">Четверг</option>
+<option value="4">Пятница</option>
+<option value="5">Суббота</option>
+<option value="6">Воскресенье</option>
+</select>
+<select aria-label="Час" class="rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]">
+<option value="0">00:00</option>
+<option value="1">01:00</option>
+<option value="2">02:00</option>
+<option value="3">03:00</option>
+<option value="4">04:00</option>
+<option value="5">05:00</option>
+<option value="6">06:00</option>
+<option value="7">07:00</option>
+<option value="8">08:00</option>
+<option value="9">09:00</option>
+<option value="10">10:00</option>
+<option value="11">11:00</option>
+<option value="12">12:00</option>
+<option value="13">13:00</option>
+<option value="14">14:00</option>
+<option value="15">15:00</option>
+<option value="16">16:00</option>
+<option value="17">17:00</option>
+<option value="18">18:00</option>
+<option value="19">19:00</option>
+<option value="20">20:00</option>
+<option value="21">21:00</option>
+<option value="22">22:00</option>
+<option value="23">23:00</option>
+</select>
+</div>
+</div>
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Уведомления об ответах</span>
+<span class="block text-[13px] opacity-64">Ответы, оценки ваших реплик и реакции на ваши материалы</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="false" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Письма об ответах</span>
+<span class="block text-[13px] opacity-64">То же, но на почту</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Новые статьи</span>
+<span class="block text-[13px] opacity-64">Сообщать в колокольчике о каждом новом материале блога</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<button type="button" role="switch" aria-checked="false" disabled="" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Push-уведомления</span>
+<span class="block text-[13px] opacity-64">Этот браузер не принимает push — уведомления видны в кабинете</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<p role="status" aria-live="polite" class="m-0 -mt-2 text-[13px] empty:hidden">
+</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Контент</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="true" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Персональная лента</span>
+<span class="block text-[13px] opacity-64">Рекомендации по вашим прочтениям</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: var(--color-accent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]" style="transform: translateX(20px);">
+</span>
+</span>
+</button>
+<p class="mt-1 mb-4 max-w-[62ch] text-[13px] leading-[1.6] opacity-65">Мы смотрим, что вы читали и дочитывали, что сохранили и на что реагировали. Выключите — и лента станет общей: популярное и свежее. Собранное останется, но перестанет использоваться.</p>
+</div>
+</section>
+<section class="mb-8">
+<h3 class="m-0 mb-1 text-[12px] font-bold tracking-[0.12em] uppercase opacity-55">Приватность</h3>
+<div class="flex flex-col">
+<button type="button" role="switch" aria-checked="false" class="flex w-full items-center gap-4 border-t border-[var(--color-divider)] py-4 text-left disabled:opacity-70">
+<span class="flex-1">
+<span class="block text-[16px] font-semibold">Публичный профиль</span>
+<span class="block text-[13px] opacity-64">Имя и «о себе» видны на странице автора</span>
+</span>
+<span aria-hidden="true" class="h-[26px] w-[46px] flex-none rounded-full p-[3px] transition-colors duration-[250ms]" style="background: color-mix(in srgb, var(--color-text) 18%, transparent);">
+<span class="block size-5 rounded-full bg-white shadow-[var(--shadow-sm)] transition-transform duration-[250ms] ease-[cubic-bezier(.2,.7,.3,1)]">
+</span>
+</span>
+</button>
+<p class="mt-1 max-w-[62ch] text-[13px] leading-[1.6] opacity-65">Комментарии подписаны именем всегда: без подписи обсуждение перестаёт быть разговором.</p>
+</div>
+</section>"
+`;
+
+exports[`вкладка настроек > сохраняет тему в профиль 2`] = `
+[
+  {
+    "body": {
+      "theme": "dark",
+    },
+    "method": "PATCH",
+    "path": "/me",
+  },
+]
+`;

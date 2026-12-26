@@ -1,0 +1,74 @@
+# Развёртывание на сервер.
+#
+# Запускается только руками. Автоматическая выкатка на каждый push в main
+# здесь была бы не удобством, а риском: сервер один, база одна, и откатывать
+# нечем, кроме предыдущего образа. Пока стенд и прод — одна машина, решение
+# «выкатываем сейчас» принимает человек.
+#
+# Сам порядок — приёмка, отправка в origin, место на диске, копия базы,
+# миграции, образы, дымовые проверки, откат при провале и публикация
+# изменившихся материалов — живёт в deploy/scripts/release.sh и одинаков что
+# при запуске отсюда, что по SSH руками. Дублировать его шагами workflow
+# значило бы завести вторую версию правды.
+#
+# Приёмка и отправка в origin отсюда пропускаются, и обе по делу: ревизия
+# берётся из origin, то есть там уже есть, а гейты по ней прогнал CI.
+#
+# Нужные секреты репозитория:
+#   DEPLOY_HOST — адрес сервера;
+#   DEPLOY_USER — пользователь для SSH;
+#   DEPLOY_KEY  — закрытый ключ (без пароля), у которого есть доступ;
+#   DEPLOY_PATH — каталог с рабочей копией на сервере.
+
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Ветка или коммит для выкатки
+        required: false
+        default: main
+      skip_backup:
+        description: Пропустить копию базы (только для повторной выкатки того же кода)
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  # Две выкатки одновременно означают две миграции одновременно.
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Ключ доступа
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.DEPLOY_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          # Отпечаток берётся у сервера и закрепляется: без known_hosts SSH
+          # либо откажет, либо согласится на любой ключ — то есть на подмену.
+          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Выкатка
+        env:
+          TARGET: ${{ inputs.ref }}
+          SKIP_BACKUP: ${{ inputs.skip_backup && '1' || '0' }}
+        run: |
+          ssh "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+            "cd '${{ secrets.DEPLOY_PATH }}' \
+             && git fetch --prune origin \
+             && git checkout --detach 'origin/${TARGET}' \
+             && SKIP_GATES=1 SKIP_PUSH=1 SKIP_BACKUP='${SKIP_BACKUP}' \
+                deploy/scripts/release.sh"
+
+      - name: Ключ убрать
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519

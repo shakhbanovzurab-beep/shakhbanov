@@ -1,0 +1,42 @@
+# Куда уходит тревога.
+#
+# Письмо отправляет само приложение, а не Alertmanager. Причина простая: SMTP
+# уже настроен, проверен тестами и умеет писать по-русски — заводить ради
+# тревоги вторую конфигурацию того же поставщика значит завести вторую вещь,
+# которая однажды сломается молча. Заодно снимается вопрос подстановки
+# переменных окружения: Alertmanager её не умеет.
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: приложение
+  group_by: [alertname, severity]
+  group_wait: 30s
+  group_interval: 5m
+  # Критическое повторяется чаще: о нём нельзя забыть до утра.
+  repeat_interval: 12h
+  routes:
+    - matchers: [severity="critical"]
+      receiver: приложение
+      repeat_interval: 1h
+
+receivers:
+  - name: приложение
+    webhook_configs:
+      # Адрес внутренний: снаружи `/api/v1/alerts` не проксируется, а токен
+      # проверяется всё равно — внутренняя сеть не аутентификация.
+      - url: http://api:8000/alerts
+        send_resolved: true
+        http_config:
+          authorization:
+            type: Bearer
+            credentials_file: /etc/alertmanager/token
+
+inhibit_rules:
+  # Пока диск почти полон, предупреждение о том, что он заканчивается, лишнее.
+  - source_matchers: [alertname="ДискПочтиПолон"]
+    target_matchers: [alertname="ДискЗаканчивается"]
+    equal: [instance]
+  # Упавший сервис не обязан ещё и отчитываться о медленных ответах.
+  - source_matchers: [alertname="СервисНеОтвечает"]
+    target_matchers: [alertname=~"ОтветыЗамедлились|МногоОшибокСервера"]

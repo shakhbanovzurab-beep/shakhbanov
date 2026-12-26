@@ -1,0 +1,537 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`состояние Leo > останавливается по просьбе и честно говорит об отказе 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "context_post_slug": "gradientnyj-spusk",
+        "conversation_id": null,
+        "page": {
+          "active_block_id": null,
+          "article_slug": "gradientnyj-spusk",
+          "article_title": null,
+          "blocks": [],
+          "course": null,
+          "route": "/blog/gradientnyj-spusk",
+          "selection": null,
+          "series_slug": null,
+        },
+        "question": "Первый",
+      },
+      "keepalive": false,
+      "path": "/api/v1/leo/stream?locale=ru",
+    },
+    {
+      "body": {
+        "context_post_slug": "gradientnyj-spusk",
+        "conversation_id": "cv-3",
+        "page": {
+          "active_block_id": null,
+          "article_slug": "gradientnyj-spusk",
+          "article_title": null,
+          "blocks": [],
+          "course": null,
+          "route": "/blog/gradientnyj-spusk",
+          "selection": null,
+          "series_slug": null,
+        },
+        "question": "Долгий",
+      },
+      "keepalive": false,
+      "path": "/api/v1/leo/stream?locale=ru",
+    },
+    {
+      "body": {
+        "conversation_id": "cv-3",
+      },
+      "keepalive": true,
+      "path": "/api/v1/leo/cancel?locale=ru",
+    },
+    {
+      "body": {
+        "context_post_slug": "gradientnyj-spusk",
+        "conversation_id": "cv-3",
+        "page": {
+          "active_block_id": null,
+          "article_slug": "gradientnyj-spusk",
+          "article_title": null,
+          "blocks": [],
+          "course": null,
+          "route": "/blog/gradientnyj-spusk",
+          "selection": null,
+          "series_slug": null,
+        },
+        "question": "Третий",
+      },
+      "keepalive": false,
+      "path": "/api/v1/leo/stream?locale=ru",
+    },
+  ],
+  "failed": {
+    "attachment": null,
+    "conversationId": "cv-3",
+    "isOpen": true,
+    "isThinking": false,
+    "liveBlocks": [],
+    "liveText": "",
+    "question": null,
+    "statusLabel": "",
+    "turns": [
+      {
+        "blocks": [
+          {
+            "role": "user",
+            "text": "Первый",
+            "type": "text",
+          },
+        ],
+        "id": "u-1772359200000",
+      },
+      {
+        "blocks": [
+          {
+            "role": "user",
+            "text": "Долгий",
+            "type": "text",
+          },
+        ],
+        "id": "u-1772359200000",
+      },
+      {
+        "blocks": [
+          {
+            "role": "assistant",
+            "text": "Остановился по вашей просьбе.",
+            "type": "text",
+          },
+        ],
+        "id": "stopped-1772359200000",
+      },
+      {
+        "blocks": [
+          {
+            "role": "user",
+            "text": "Третий",
+            "type": "text",
+          },
+        ],
+        "id": "u-1772359200000",
+      },
+      {
+        "blocks": [
+          {
+            "role": "assistant",
+            "text": "Leo сейчас недоступен. Попробуйте чуть позже.",
+            "type": "text",
+          },
+        ],
+        "id": "err-1772359200000",
+      },
+    ],
+  },
+  "stopped": {
+    "attachment": null,
+    "conversationId": "cv-3",
+    "isOpen": true,
+    "isThinking": false,
+    "liveBlocks": [],
+    "liveText": "",
+    "question": null,
+    "statusLabel": "",
+    "turns": [
+      {
+        "blocks": [
+          {
+            "role": "user",
+            "text": "Первый",
+            "type": "text",
+          },
+        ],
+        "id": "u-1772359200000",
+      },
+      {
+        "blocks": [
+          {
+            "role": "user",
+            "text": "Долгий",
+            "type": "text",
+          },
+        ],
+        "id": "u-1772359200000",
+      },
+      {
+        "blocks": [
+          {
+            "role": "assistant",
+            "text": "Остановился по вашей просьбе.",
+            "type": "text",
+          },
+        ],
+        "id": "stopped-1772359200000",
+      },
+    ],
+  },
+}
+`;
+
+exports[`состояние Leo > приветствует, отвечает потоком, выполняет команду и переспрашивает 1`] = `
+{
+  "calls": [
+    {
+      "body": {
+        "context_post_slug": "gradientnyj-spusk",
+        "conversation_id": null,
+        "page": {
+          "active_block_id": null,
+          "article_slug": "gradientnyj-spusk",
+          "article_title": null,
+          "blocks": [],
+          "course": null,
+          "route": "/blog/gradientnyj-spusk",
+          "selection": null,
+          "series_slug": null,
+        },
+        "question": "Что такое градиент?",
+      },
+      "keepalive": false,
+      "path": "/api/v1/leo/stream?locale=ru",
+    },
+    {
+      "body": {
+        "call_id": "call-1",
+        "conversation_id": "cv-1",
+        "outcome": {
+          "note": "перешёл на /about",
+          "ok": true,
+        },
+      },
+      "keepalive": false,
+      "path": "/api/v1/leo/resume?locale=ru",
+    },
+    {
+      "body": {
+        "context_post_slug": "gradientnyj-spusk",
+        "conversation_id": "cv-1",
+        "page": {
+          "active_block_id": null,
+          "article_slug": "gradientnyj-spusk",
+          "article_title": null,
+          "blocks": [],
+          "course": null,
+          "route": "/blog/gradientnyj-spusk",
+          "selection": null,
+          "series_slug": null,
+        },
+        "question": "Что такое градиент?",
+      },
+      "keepalive": false,
+      "path": "/api/v1/leo/stream?locale=ru",
+    },
+    {
+      "body": {
+        "context_post_slug": "gradientnyj-spusk",
+        "conversation_id": "cv-1",
+        "page": {
+          "active_block_id": null,
+          "article_slug": "gradientnyj-spusk",
+          "article_title": null,
+          "blocks": [],
+          "course": null,
+          "route": "/blog/gradientnyj-spusk",
+          "selection": null,
+          "series_slug": null,
+        },
+        "question": "А что такое шаг?",
+      },
+      "keepalive": false,
+      "path": "/api/v1/leo/stream?locale=ru",
+    },
+  ],
+  "journal": [
+    {
+      "attachment": "Градиент указывает вверх.",
+      "conversationId": null,
+      "isOpen": true,
+      "isThinking": false,
+      "liveBlocks": [],
+      "liveText": "",
+      "question": null,
+      "statusLabel": "",
+      "turns": [
+        {
+          "blocks": [
+            {
+              "role": "assistant",
+              "text": "Привет. Я Leo — читаю весь блог целиком. Могу найти материал, собрать конспект, объяснить код из статьи или сравнить два подхода.",
+              "type": "text",
+            },
+          ],
+          "id": "greeting",
+        },
+      ],
+    },
+    {
+      "attachment": null,
+      "conversationId": null,
+      "isOpen": true,
+      "isThinking": true,
+      "liveBlocks": [],
+      "liveText": "",
+      "question": null,
+      "statusLabel": "Анализирую запрос…",
+      "turns": [
+        {
+          "blocks": [
+            {
+              "role": "assistant",
+              "text": "Привет. Я Leo — читаю весь блог целиком. Могу найти материал, собрать конспект, объяснить код из статьи или сравнить два подхода.",
+              "type": "text",
+            },
+          ],
+          "id": "greeting",
+        },
+        {
+          "blocks": [
+            {
+              "role": "user",
+              "text": "Что такое градиент?",
+              "type": "text",
+            },
+          ],
+          "id": "u-1772359200000",
+        },
+      ],
+    },
+    {
+      "attachment": null,
+      "conversationId": "cv-1",
+      "isOpen": true,
+      "isThinking": false,
+      "liveBlocks": [],
+      "liveText": "",
+      "question": null,
+      "statusLabel": "",
+      "turns": [
+        {
+          "blocks": [
+            {
+              "role": "assistant",
+              "text": "Привет. Я Leo — читаю весь блог целиком. Могу найти материал, собрать конспект, объяснить код из статьи или сравнить два подхода.",
+              "type": "text",
+            },
+          ],
+          "id": "greeting",
+        },
+        {
+          "blocks": [
+            {
+              "role": "user",
+              "text": "Что такое градиент?",
+              "type": "text",
+            },
+          ],
+          "id": "u-1772359200000",
+        },
+        {
+          "blocks": [
+            {
+              "role": "assistant",
+              "text": "Готово, вы на странице.",
+              "type": "text",
+            },
+          ],
+          "id": "m-1",
+        },
+      ],
+    },
+    {
+      "attachment": null,
+      "conversationId": "cv-1",
+      "isOpen": true,
+      "isThinking": false,
+      "liveBlocks": [],
+      "liveText": "",
+      "question": null,
+      "statusLabel": "",
+      "turns": [
+        {
+          "blocks": [
+            {
+              "role": "assistant",
+              "text": "Привет. Я Leo — читаю весь блог целиком. Могу найти материал, собрать конспект, объяснить код из статьи или сравнить два подхода.",
+              "type": "text",
+            },
+          ],
+          "id": "greeting",
+        },
+        {
+          "blocks": [
+            {
+              "role": "user",
+              "text": "Что такое градиент?",
+              "type": "text",
+            },
+          ],
+          "id": "u-1772359200000",
+        },
+        {
+          "blocks": [
+            {
+              "role": "assistant",
+              "text": "Второй ответ.",
+              "type": "text",
+            },
+          ],
+          "id": "m-2",
+        },
+      ],
+    },
+    {
+      "attachment": null,
+      "conversationId": "cv-1",
+      "isOpen": true,
+      "isThinking": false,
+      "liveBlocks": [],
+      "liveText": "",
+      "question": null,
+      "statusLabel": "",
+      "turns": [
+        {
+          "blocks": [
+            {
+              "role": "assistant",
+              "text": "Привет. Я Leo — читаю весь блог целиком. Могу найти материал, собрать конспект, объяснить код из статьи или сравнить два подхода.",
+              "type": "text",
+            },
+          ],
+          "id": "greeting",
+        },
+        {
+          "blocks": [
+            {
+              "role": "user",
+              "text": "А что такое шаг?",
+              "type": "text",
+            },
+          ],
+          "id": "u-1772359200000",
+        },
+        {
+          "blocks": [
+            {
+              "role": "assistant",
+              "text": "Ответ на правку.",
+              "type": "text",
+            },
+          ],
+          "id": "m-3",
+        },
+      ],
+    },
+    {
+      "attachment": null,
+      "conversationId": null,
+      "isOpen": false,
+      "isThinking": false,
+      "liveBlocks": [],
+      "liveText": "",
+      "question": null,
+      "statusLabel": "",
+      "turns": [],
+    },
+  ],
+}
+`;
+
+exports[`состояние Leo > спрашивает читателя посреди хода и ждёт ответа 1`] = `
+{
+  "asked": {
+    "attachment": null,
+    "conversationId": "cv-2",
+    "isOpen": true,
+    "isThinking": true,
+    "liveBlocks": [],
+    "liveText": "",
+    "question": {
+      "options": [
+        "Python",
+        "SQL",
+      ],
+      "question": "Какой язык?",
+    },
+    "statusLabel": "Analysing…",
+    "turns": [
+      {
+        "blocks": [
+          {
+            "role": "user",
+            "text": "Help",
+            "type": "text",
+          },
+        ],
+        "id": "u-1772359200000",
+      },
+    ],
+  },
+  "calls": [
+    {
+      "body": {
+        "context_post_slug": "gradientnyj-spusk",
+        "conversation_id": null,
+        "page": {
+          "active_block_id": null,
+          "article_slug": "gradientnyj-spusk",
+          "article_title": null,
+          "blocks": [],
+          "course": null,
+          "route": "/blog/gradientnyj-spusk",
+          "selection": null,
+          "series_slug": null,
+        },
+        "question": "Help",
+      },
+      "keepalive": false,
+      "path": "/api/v1/leo/stream?locale=en",
+    },
+    {
+      "body": {
+        "call_id": "call-9",
+        "conversation_id": "cv-2",
+        "outcome": {
+          "note": "chose “SQL”",
+          "ok": true,
+        },
+      },
+      "keepalive": false,
+      "path": "/api/v1/leo/resume?locale=en",
+    },
+  ],
+  "done": {
+    "attachment": null,
+    "conversationId": "cv-2",
+    "isOpen": true,
+    "isThinking": false,
+    "liveBlocks": [],
+    "liveText": "",
+    "question": null,
+    "statusLabel": "",
+    "turns": [
+      {
+        "blocks": [
+          {
+            "role": "user",
+            "text": "Help",
+            "type": "text",
+          },
+        ],
+        "id": "u-1772359200000",
+      },
+      {
+        "blocks": [],
+        "id": "m-9",
+      },
+    ],
+  },
+}
+`;

@@ -1,0 +1,86 @@
+{
+  "deploy-airflow.en.md": [
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "deploy-airflow.md": [
+    "C-01/cover",
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "deploy-gitlab.en.md": [
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "deploy-gitlab.md": [
+    "C-01/cover",
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "deploy-jupyterhub.en.md": [
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "deploy-jupyterhub.md": [
+    "C-01/cover",
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "deploy-mlflow.en.md": [
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "deploy-mlflow.md": [
+    "C-01/cover",
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "deploy-redash.en.md": [
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "deploy-redash.md": [
+    "C-01/cover",
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "gradientnyy-spusk.md": [
+    "C-01/cover",
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "knn-metod-k-blizhayshih-sosedey.md": [
+    "C-01/cover",
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "lebon-psihologiya-narodov-i-mass.en.md": [
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "lebon-psihologiya-narodov-i-mass.md": [
+    "C-01/cover",
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "lineynaya-regressiya.md": [
+    "C-01/cover",
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "metriki-v-mashinnom-obuchenii.md": [
+    "C-01/cover",
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "ponyatie-vektora.md": [
+    "C-01/cover",
+    "C-01/cover_alt",
+    "E-13/sources"
+  ],
+  "rfm-analiz.md": [
+    "C-01/cover",
+    "C-01/cover_alt",
+    "E-13/sources"
+  ]
+}

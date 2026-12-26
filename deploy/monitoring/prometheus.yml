@@ -1,0 +1,55 @@
+# Сбор метрик.
+#
+# Метрик не было ни одной: `/metrics` фигурировал в списке исключений
+# трассировки и при этом не существовал. Пять неисправностей на живом стенде —
+# диск на 97%, 79% комментариев в премодерации, ни разу не собранный
+# семантический индекс, ни разу не обученный рекомендатель и пятисотка на
+# чтении диалога — держались незамеченными именно поэтому.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    site: shakhbanov
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:8000"]
+
+  - job_name: node
+    static_configs:
+      - targets: ["node-exporter:9100"]
+
+  - job_name: postgres
+    static_configs:
+      - targets: ["postgres-exporter:9187"]
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Готовность сайта проверяется тем же способом, каким её проверяет внешний
+  # мир: обычным HTTP-запросом. Проба видит и фоновые задачи — именно она
+  # обязана была заметить, что семантический индекс не собирался ни разу.
+  - job_name: readiness
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets: ["http://caddy/health/ready"]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115

@@ -1,0 +1,168 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`редактор кода > запускает по сочетаниям с Enter, без отдельных обработчиков — onRun 1`] = `
+{
+  "fallback": 2,
+  "first": {
+    "insert": 1,
+    "next": 1,
+    "run": 2,
+  },
+  "value": "SELECT 1",
+}
+`;
+
+exports[`редактор кода > правит текст с клавиатуры так же, как прежде 1`] = `
+[
+  {
+    "caret": [
+      4,
+      4,
+    ],
+    "defaultPrevented": true,
+    "name": "Tab вставляет отступ",
+    "value": "    x = 1",
+  },
+  {
+    "caret": [
+      4,
+      4,
+    ],
+    "defaultPrevented": true,
+    "name": "Tab заменяет выделение",
+    "value": "    ",
+  },
+  {
+    "caret": [
+      4,
+      4,
+    ],
+    "defaultPrevented": true,
+    "name": "Shift+Tab снимает уровень",
+    "value": "    y = 2",
+  },
+  {
+    "caret": [
+      1,
+      1,
+    ],
+    "defaultPrevented": true,
+    "name": "Shift+Tab без отступа ничего не делает",
+    "value": "z",
+  },
+  {
+    "caret": [
+      14,
+      14,
+    ],
+    "defaultPrevented": true,
+    "name": "Enter сохраняет отступ",
+    "value": "    a = 1
+    ",
+  },
+  {
+    "caret": [
+      16,
+      16,
+    ],
+    "defaultPrevented": true,
+    "name": "Enter после двоеточия углубляет",
+    "value": "for i in x:
+    ",
+  },
+  {
+    "caret": [
+      7,
+      7,
+    ],
+    "defaultPrevented": true,
+    "name": "Enter после скобки углубляет",
+    "value": "f(
+    ",
+  },
+  {
+    "caret": [
+      6,
+      6,
+    ],
+    "defaultPrevented": true,
+    "name": "скобка дописывает пару",
+    "value": "print()",
+  },
+  {
+    "caret": [
+      5,
+      5,
+    ],
+    "defaultPrevented": true,
+    "name": "кавычка дописывает пару перед пробелом",
+    "value": "x = """,
+  },
+  {
+    "caret": [
+      1,
+      1,
+    ],
+    "defaultPrevented": false,
+    "name": "пара не дописывается перед буквой",
+    "value": "ab",
+  },
+  {
+    "caret": [
+      0,
+      2,
+    ],
+    "defaultPrevented": false,
+    "name": "пара не дописывается поверх выделения",
+    "value": "ab",
+  },
+  {
+    "caret": [
+      3,
+      3,
+    ],
+    "defaultPrevented": true,
+    "name": "закрывающая перешагивается",
+    "value": "f()",
+  },
+  {
+    "caret": [
+      1,
+      1,
+    ],
+    "defaultPrevented": true,
+    "name": "Backspace убирает пустую пару",
+    "value": "f",
+  },
+  {
+    "caret": [
+      1,
+      1,
+    ],
+    "defaultPrevented": true,
+    "name": "Backspace в конце текста стирает символ",
+    "value": "a",
+  },
+  {
+    "caret": [
+      1,
+      1,
+    ],
+    "defaultPrevented": false,
+    "name": "в режиме чтения пары нет",
+    "value": "x",
+  },
+]
+`;
+
+exports[`редактор кода > рисует подсветку и номера строк 1`] = `
+"<div class="lab-editor"><div class="flex min-w-max"><div aria-hidden="true" class="lab-gutter sticky left-0 z-10 flex-none"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div><div class="relative grid flex-1"><pre aria-hidden="true" class="lab-code"><code><span><span class="k">def</span> <span class="nf">f</span><span class="o">(</span><span class="n">x</span><span class="o">):</span>
+</span><span>    <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">2</span>  <span class="c1"># удвоить</span>
+</span><span>
+</span><span><span class="nb">print</span><span class="o">(</span><span class="nf">f</span><span class="o">(</span><span class="s2">'a'</span><span class="o">))</span>
+</span><span>
+</span><span></span></code></pre><textarea id="_r_h_" aria-label="Код" class="lab-input" rows="6" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" data-gramm="false" role="combobox" aria-expanded="false" aria-controls="_r_h_-hints" aria-autocomplete="list">def f(x):
+    return x * 2  # удвоить
+
+print(f('a'))</textarea><span aria-hidden="true" class="lab-code pointer-events-none invisible absolute top-0 left-0 whitespace-pre">0000000000</span></div></div></div>"
+`;

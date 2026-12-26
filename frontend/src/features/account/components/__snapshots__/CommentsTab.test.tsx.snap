@@ -1,0 +1,650 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`вкладка комментариев > говорит по-английски 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Comments</h2>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Filter" class="flex flex-wrap gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">All</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Published</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">In review</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Rejected</button>
+</div>
+</div>
+<ul class="flex flex-col gap-3.5">
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<a class="text-[13.5px] font-bold text-[var(--color-accent-700)]" href="/en/blog/gradientnyj-spusk#comment-c-1">Градиентный спуск</a>
+<span class="text-[12px] opacity-55">10 Feb 2026, 08:15</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-surface); color: inherit;">Published</span>
+</div>
+<div class="cmt-text text-[14.5px]">
+<p>Спасибо, разобрался с градиентом.</p>
+</div>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 3</span>
+<span>▼ 0</span>
+<span>Replies: 1</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold hover:opacity-100">Edit</button>
+<button type="button" class="font-bold text-[var(--color-danger)]">Delete</button>
+</div>
+</li>
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<a class="text-[13.5px] font-bold text-[var(--color-accent-700)]" href="/en/blog/linejnaya-regressiya#comment-c-2">Линейная регрессия</a>
+<span class="text-[12px] opacity-55">11 Feb 2026, 09:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">In review</span>
+</div>
+<div class="cmt-text text-[14.5px]">
+<p>А как быть с выбросами?</p>
+</div>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 1</span>
+<span>Replies: 0</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Delete</button>
+</div>
+</li>
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<span class="text-[13.5px] font-bold opacity-55">Untitled · post unavailable</span>
+<span class="text-[12px] opacity-55">12 Feb 2026, 10:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">Rejected</span>
+</div>
+<p class="m-0 text-[14.5px] leading-[1.6] opacity-70">Comment deleted</p>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 0</span>
+<span>Replies: 2</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Delete</button>
+</div>
+</li>
+</ul>
+<div class="mt-6 flex justify-center">
+<button type="button" aria-busy="false" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-6 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Load more</button>
+</div>"
+`;
+
+exports[`вкладка комментариев > отказывается от удаления по «нет» и отменяет правку 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Комментарии</h2>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex flex-wrap gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Опубликован</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">На проверке</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Отклонён</button>
+</div>
+</div>
+<ul class="flex flex-col gap-3.5">
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<a class="text-[13.5px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#comment-c-1">Градиентный спуск</a>
+<span class="text-[12px] opacity-55">10.02.26, 08:15</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-surface); color: inherit;">Опубликован</span>
+</div>
+<div class="cmt-text text-[14.5px]">
+<p>Спасибо, разобрался с градиентом.</p>
+</div>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 3</span>
+<span>▼ 0</span>
+<span>Ответов: 1</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold hover:opacity-100">Изменить</button>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<a class="text-[13.5px] font-bold text-[var(--color-accent-700)]" href="/blog/linejnaya-regressiya#comment-c-2">Линейная регрессия</a>
+<span class="text-[12px] opacity-55">11.02.26, 09:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">На проверке</span>
+</div>
+<div class="cmt-text text-[14.5px]">
+<p>А как быть с выбросами?</p>
+</div>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 1</span>
+<span>Ответов: 0</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<span class="text-[13.5px] font-bold opacity-55">Без названия · материал недоступен</span>
+<span class="text-[12px] opacity-55">12.02.26, 10:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">Отклонён</span>
+</div>
+<p class="m-0 text-[14.5px] leading-[1.6] opacity-70">Комментарий удалён</p>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 0</span>
+<span>Ответов: 2</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+</ul>
+<div class="mt-6 flex justify-center">
+<button type="button" aria-busy="false" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-6 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Показать ещё</button>
+</div>"
+`;
+
+exports[`вкладка комментариев > показывает ленту со статусами, ссылками и подгрузкой 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Комментарии</h2>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex flex-wrap gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Опубликован</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">На проверке</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Отклонён</button>
+</div>
+</div>
+<ul class="flex flex-col gap-3.5">
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<a class="text-[13.5px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#comment-c-1">Градиентный спуск</a>
+<span class="text-[12px] opacity-55">10.02.26, 08:15</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-surface); color: inherit;">Опубликован</span>
+</div>
+<div class="cmt-text text-[14.5px]">
+<p>Спасибо, разобрался с градиентом.</p>
+</div>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 3</span>
+<span>▼ 0</span>
+<span>Ответов: 1</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold hover:opacity-100">Изменить</button>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<a class="text-[13.5px] font-bold text-[var(--color-accent-700)]" href="/blog/linejnaya-regressiya#comment-c-2">Линейная регрессия</a>
+<span class="text-[12px] opacity-55">11.02.26, 09:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">На проверке</span>
+</div>
+<div class="cmt-text text-[14.5px]">
+<p>А как быть с выбросами?</p>
+</div>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 1</span>
+<span>Ответов: 0</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<span class="text-[13.5px] font-bold opacity-55">Без названия · материал недоступен</span>
+<span class="text-[12px] opacity-55">12.02.26, 10:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">Отклонён</span>
+</div>
+<p class="m-0 text-[14.5px] leading-[1.6] opacity-70">Комментарий удалён</p>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 0</span>
+<span>Ответов: 2</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+</ul>
+<div class="mt-6 flex justify-center">
+<button type="button" aria-busy="false" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-6 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Показать ещё</button>
+</div>"
+`;
+
+exports[`вкладка комментариев > показывает ленту со статусами, ссылками и подгрузкой 2`] = `
+[
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/me/comments",
+  },
+]
+`;
+
+exports[`вкладка комментариев > показывает ошибку загрузки и пустую ленту > ошибка 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Комментарии</h2>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex flex-wrap gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Опубликован</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">На проверке</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Отклонён</button>
+</div>
+</div>
+<div role="alert" class="rounded-[28px] border border-[var(--color-danger)] px-5 py-10 text-center">
+<p class="m-0 text-[15px]">нет образца для GET /me/comments</p>
+<button type="button" class="lift mt-4 inline-flex rounded-full border border-[var(--color-divider)] px-5 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)]">Повторить</button>
+</div>"
+`;
+
+exports[`вкладка комментариев > показывает ошибку загрузки и пустую ленту > пусто 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Комментарии</h2>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex flex-wrap gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Опубликован</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">На проверке</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Отклонён</button>
+</div>
+</div>
+<div class="rounded-[28px] border border-dashed border-[var(--color-divider)] px-5 py-[70px] text-center">
+<p class="font-[family-name:var(--font-heading)] text-[22px] tracking-[-0.02em]">Комментариев пока нет</p>
+<p class="mx-auto mt-2.5 max-w-[42ch] opacity-70">Напишите что-нибудь под статьёй — реплика появится здесь.</p>
+</div>"
+`;
+
+exports[`вкладка комментариев > правит реплику и перечитывает ленту > поле правки 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Комментарии</h2>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex flex-wrap gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Опубликован</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">На проверке</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Отклонён</button>
+</div>
+</div>
+<ul class="flex flex-col gap-3.5">
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<a class="text-[13.5px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#comment-c-1">Градиентный спуск</a>
+<span class="text-[12px] opacity-55">10.02.26, 08:15</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-surface); color: inherit;">Опубликован</span>
+</div>
+<div>
+<textarea rows="4" aria-label="Изменить" class="w-full resize-y rounded-[18px] border border-[var(--color-divider)] bg-[var(--color-surface)] px-4 py-3 text-[14.5px] outline-none focus:border-[var(--color-accent)]">Спасибо, разобрался с градиентом.</textarea>
+<div class="mt-2.5 flex gap-2.5">
+<button type="button" class="lift rounded-full bg-[var(--color-accent)] px-5 py-2.5 text-[14px] font-bold text-[var(--color-on-accent)] disabled:opacity-60">Сохранить</button>
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2.5 text-[14px] font-bold">Отмена</button>
+</div>
+</div>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 3</span>
+<span>▼ 0</span>
+<span>Ответов: 1</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<a class="text-[13.5px] font-bold text-[var(--color-accent-700)]" href="/blog/linejnaya-regressiya#comment-c-2">Линейная регрессия</a>
+<span class="text-[12px] opacity-55">11.02.26, 09:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">На проверке</span>
+</div>
+<div class="cmt-text text-[14.5px]">
+<p>А как быть с выбросами?</p>
+</div>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 1</span>
+<span>Ответов: 0</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<span class="text-[13.5px] font-bold opacity-55">Без названия · материал недоступен</span>
+<span class="text-[12px] opacity-55">12.02.26, 10:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">Отклонён</span>
+</div>
+<p class="m-0 text-[14.5px] leading-[1.6] opacity-70">Комментарий удалён</p>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 0</span>
+<span>Ответов: 2</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+</ul>
+<div class="mt-6 flex justify-center">
+<button type="button" aria-busy="false" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-6 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Показать ещё</button>
+</div>"
+`;
+
+exports[`вкладка комментариев > правит реплику и перечитывает ленту > после сохранения 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Комментарии</h2>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex flex-wrap gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Опубликован</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">На проверке</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Отклонён</button>
+</div>
+</div>
+<ul class="flex flex-col gap-3.5">
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<a class="text-[13.5px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#comment-c-1">Градиентный спуск</a>
+<span class="text-[12px] opacity-55">10.02.26, 08:15</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-surface); color: inherit;">Опубликован</span>
+</div>
+<div class="cmt-text text-[14.5px]">
+<p>Спасибо, разобрался с градиентом.</p>
+</div>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 3</span>
+<span>▼ 0</span>
+<span>Ответов: 1</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold hover:opacity-100">Изменить</button>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<a class="text-[13.5px] font-bold text-[var(--color-accent-700)]" href="/blog/linejnaya-regressiya#comment-c-2">Линейная регрессия</a>
+<span class="text-[12px] opacity-55">11.02.26, 09:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">На проверке</span>
+</div>
+<div class="cmt-text text-[14.5px]">
+<p>А как быть с выбросами?</p>
+</div>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 1</span>
+<span>Ответов: 0</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<span class="text-[13.5px] font-bold opacity-55">Без названия · материал недоступен</span>
+<span class="text-[12px] opacity-55">12.02.26, 10:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">Отклонён</span>
+</div>
+<p class="m-0 text-[14.5px] leading-[1.6] opacity-70">Комментарий удалён</p>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 0</span>
+<span>Ответов: 2</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+</ul>
+<div class="mt-6 flex justify-center">
+<button type="button" aria-busy="false" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-6 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Показать ещё</button>
+</div>"
+`;
+
+exports[`вкладка комментариев > правит реплику и перечитывает ленту 1`] = `
+[
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/me/comments",
+  },
+  {
+    "body": {
+      "body_md": "Исправленный текст",
+    },
+    "method": "PATCH",
+    "path": "/comments/c-1",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/me/comments",
+  },
+]
+`;
+
+exports[`вкладка комментариев > удаляет только после подтверждения > вопрос 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Комментарии</h2>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex flex-wrap gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Опубликован</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">На проверке</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Отклонён</button>
+</div>
+</div>
+<ul class="flex flex-col gap-3.5">
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<a class="text-[13.5px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#comment-c-1">Градиентный спуск</a>
+<span class="text-[12px] opacity-55">10.02.26, 08:15</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-surface); color: inherit;">Опубликован</span>
+</div>
+<div class="cmt-text text-[14.5px]">
+<p>Спасибо, разобрался с градиентом.</p>
+</div>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 3</span>
+<span>▼ 0</span>
+<span>Ответов: 1</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold hover:opacity-100">Изменить</button>
+<span class="font-bold">Удалить комментарий?</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Да</button>
+<button type="button" class="font-bold">Нет</button>
+</div>
+</li>
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<a class="text-[13.5px] font-bold text-[var(--color-accent-700)]" href="/blog/linejnaya-regressiya#comment-c-2">Линейная регрессия</a>
+<span class="text-[12px] opacity-55">11.02.26, 09:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">На проверке</span>
+</div>
+<div class="cmt-text text-[14.5px]">
+<p>А как быть с выбросами?</p>
+</div>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 1</span>
+<span>Ответов: 0</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<span class="text-[13.5px] font-bold opacity-55">Без названия · материал недоступен</span>
+<span class="text-[12px] opacity-55">12.02.26, 10:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">Отклонён</span>
+</div>
+<p class="m-0 text-[14.5px] leading-[1.6] opacity-70">Комментарий удалён</p>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 0</span>
+<span>Ответов: 2</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+</ul>
+<div class="mt-6 flex justify-center">
+<button type="button" aria-busy="false" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-6 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Показать ещё</button>
+</div>"
+`;
+
+exports[`вкладка комментариев > удаляет только после подтверждения > после удаления 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Комментарии</h2>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex flex-wrap gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Опубликован</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">На проверке</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Отклонён</button>
+</div>
+</div>
+<ul class="flex flex-col gap-3.5">
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<a class="text-[13.5px] font-bold text-[var(--color-accent-700)]" href="/blog/linejnaya-regressiya#comment-c-2">Линейная регрессия</a>
+<span class="text-[12px] opacity-55">11.02.26, 09:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">На проверке</span>
+</div>
+<div class="cmt-text text-[14.5px]">
+<p>А как быть с выбросами?</p>
+</div>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 1</span>
+<span>Ответов: 0</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<span class="text-[13.5px] font-bold opacity-55">Без названия · материал недоступен</span>
+<span class="text-[12px] opacity-55">12.02.26, 10:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">Отклонён</span>
+</div>
+<p class="m-0 text-[14.5px] leading-[1.6] opacity-70">Комментарий удалён</p>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 0</span>
+<span>Ответов: 2</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+</ul>
+<div class="mt-6 flex justify-center">
+<button type="button" aria-busy="false" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-6 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Показать ещё</button>
+</div>"
+`;
+
+exports[`вкладка комментариев > фильтрует по состоянию модерации 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Комментарии</h2>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex flex-wrap gap-1.5">
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6; background-image: none; background-position: 0% 0%; background-position-x: 0%; background-position-y: 0%; background-size: auto; background-repeat: repeat; background-origin: padding-box; background-clip: border-box; background-attachment: scroll; background-color: transparent;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Опубликован</button>
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">На проверке</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Отклонён</button>
+</div>
+</div>
+<ul class="flex flex-col gap-3.5">
+<li class="rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="mb-2.5 flex flex-wrap items-baseline gap-2.5">
+<a class="text-[13.5px] font-bold text-[var(--color-accent-700)]" href="/blog/linejnaya-regressiya#comment-c-2">Линейная регрессия</a>
+<span class="text-[12px] opacity-55">11.02.26, 09:00</span>
+<span class="flex-1">
+</span>
+<span class="rounded-full px-2.5 py-0.5 text-[12px] font-bold" style="background: var(--color-accent-2-200); color: var(--color-accent-2-900);">На проверке</span>
+</div>
+<div class="cmt-text text-[14.5px]">
+<p>А как быть с выбросами?</p>
+</div>
+<div class="mt-3 flex flex-wrap items-center gap-3.5 text-[13px] opacity-70">
+<span>▲ 0</span>
+<span>▼ 1</span>
+<span>Ответов: 0</span>
+<span class="flex-1">
+</span>
+<button type="button" class="font-bold text-[var(--color-danger)]">Удалить</button>
+</div>
+</li>
+</ul>"
+`;
+
+exports[`вкладка комментариев > фильтрует по состоянию модерации 2`] = `
+[
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/me/comments",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/me/comments?status=pending",
+  },
+]
+`;

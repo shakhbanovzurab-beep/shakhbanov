@@ -1,0 +1,15 @@
+{
+	# CI работает по голому HTTP на localhost: сертификаты здесь не нужны и
+	# не выдаются.
+	auto_https off
+	admin off
+	servers {
+		trusted_proxies static private_ranges
+		client_ip_headers X-Forwarded-For
+	}
+	order rate_limit before basicauth
+}
+
+:80 {
+	import /etc/caddy/site.conf
+}

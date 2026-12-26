@@ -1,0 +1,13 @@
+# syntax=docker/dockerfile:1.7
+# Caddy с плагином ограничения частоты.
+#
+# Стандартный образ его не содержит, а грубый потолок на адрес нужен именно на
+# краю: он отсекает поток до того, как запрос займёт соединение с базой и
+# событийный цикл приложения. Прикладной счётчик решает другую задачу — он
+# знает про аккаунты и группы эндпоинтов; один другого не заменяет.
+FROM caddy:2-builder-alpine AS builder
+RUN xcaddy build \
+    --with github.com/mholt/caddy-ratelimit
+
+FROM caddy:2-alpine
+COPY --from=builder /usr/bin/caddy /usr/bin/caddy

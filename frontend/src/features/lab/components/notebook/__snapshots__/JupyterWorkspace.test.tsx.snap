@@ -1,0 +1,723 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ноутбук в реестре блоков > правится и считается командами Leo 1`] = `
+{
+  "journal": [
+    {
+      "block": {
+        "cells": [
+          {
+            "executed": false,
+            "id": "_r_1_c0",
+            "kind": "text",
+            "source": "# Заголовок",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c1",
+            "kind": "code",
+            "source": "x = 1",
+          },
+        ],
+        "code": "x = 1",
+        "id": "_r_0_",
+        "kind": "notebook",
+        "language": "python",
+        "title": "Разбор",
+      },
+      "step": "снимок",
+    },
+    {
+      "block": {
+        "cells": [
+          {
+            "executed": false,
+            "id": "_r_1_c0",
+            "kind": "text",
+            "source": "# Заголовок",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c1",
+            "kind": "code",
+            "source": "y = x + 1
+print(y)",
+          },
+        ],
+        "code": "y = x + 1
+print(y)",
+        "id": "_r_0_",
+        "kind": "notebook",
+        "language": "python",
+        "title": "Разбор",
+      },
+      "outcome": {
+        "note": "Код записан в ячейку.",
+        "ok": true,
+      },
+      "step": "запись",
+    },
+    {
+      "block": {
+        "cells": [
+          {
+            "executed": false,
+            "id": "_r_1_c0",
+            "kind": "text",
+            "source": "# Заголовок",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c1",
+            "kind": "code",
+            "source": "y = x + 1
+print(y)",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c3",
+            "kind": "code",
+            "source": "print('конец')",
+          },
+        ],
+        "code": "y = x + 1
+print(y)
+
+print('конец')",
+        "id": "_r_0_",
+        "kind": "notebook",
+        "language": "python",
+        "title": "Разбор",
+      },
+      "outcome": {
+        "note": "Добавил ячейку кода.",
+        "ok": true,
+      },
+      "step": "добавление",
+    },
+    {
+      "block": {
+        "cells": [
+          {
+            "executed": false,
+            "id": "_r_1_c0",
+            "kind": "text",
+            "source": "# Заголовок",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c1",
+            "kind": "code",
+            "source": "y = x + 1
+print(y)",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c4",
+            "kind": "text",
+            "source": "Пояснение",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c3",
+            "kind": "code",
+            "source": "print('конец')",
+          },
+        ],
+        "code": "y = x + 1
+print(y)
+
+print('конец')",
+        "id": "_r_0_",
+        "kind": "notebook",
+        "language": "python",
+        "title": "Разбор",
+      },
+      "outcome": {
+        "note": "Вставил ячейку.",
+        "ok": true,
+      },
+      "step": "вставка",
+    },
+    {
+      "block": {
+        "cells": [
+          {
+            "executed": false,
+            "id": "_r_1_c0",
+            "kind": "text",
+            "source": "# Заголовок",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c4",
+            "kind": "text",
+            "source": "Пояснение",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c1",
+            "kind": "code",
+            "source": "y = x + 1
+print(y)",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c3",
+            "kind": "code",
+            "source": "print('конец')",
+          },
+        ],
+        "code": "y = x + 1
+print(y)
+
+print('конец')",
+        "id": "_r_0_",
+        "kind": "notebook",
+        "language": "python",
+        "title": "Разбор",
+      },
+      "outcome": {
+        "note": "Переставил ячейку.",
+        "ok": true,
+      },
+      "step": "перестановка",
+    },
+    {
+      "block": {
+        "cells": [
+          {
+            "executed": false,
+            "id": "_r_1_c0",
+            "kind": "code",
+            "source": "# Заголовок",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c4",
+            "kind": "text",
+            "source": "Пояснение",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c1",
+            "kind": "code",
+            "source": "y = x + 1
+print(y)",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c3",
+            "kind": "code",
+            "source": "print('конец')",
+          },
+        ],
+        "code": "# Заголовок
+
+y = x + 1
+print(y)
+
+print('конец')",
+        "id": "_r_0_",
+        "kind": "notebook",
+        "language": "python",
+        "title": "Разбор",
+      },
+      "outcome": {
+        "note": "Ячейка стала кодовой.",
+        "ok": true,
+      },
+      "step": "смена вида",
+    },
+    {
+      "block": {
+        "cells": [
+          {
+            "executed": false,
+            "id": "_r_1_c0",
+            "kind": "code",
+            "source": "# Заголовок",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c4",
+            "kind": "text",
+            "source": "Пояснение",
+          },
+          {
+            "executed": true,
+            "id": "_r_1_c1",
+            "kind": "code",
+            "source": "y = x + 1
+print(y)",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c3",
+            "kind": "code",
+            "source": "print('конец')",
+          },
+        ],
+        "code": "# Заголовок
+
+y = x + 1
+print(y)
+
+print('конец')",
+        "id": "_r_0_",
+        "kind": "notebook",
+        "language": "python",
+        "lastResult": {
+          "elapsed_ms": 3,
+          "execution_count": 1,
+          "outputs": [
+            {
+              "name": "stdout",
+              "text": "ok: y = x + 1
+pr
+",
+              "type": "stream",
+            },
+          ],
+          "status": "success",
+        },
+        "title": "Разбор",
+      },
+      "outcome": {
+        "note": "Выполнил ячейку.",
+        "ok": true,
+        "result": {
+          "elapsed_ms": 3,
+          "execution_count": 1,
+          "outputs": [
+            {
+              "name": "stdout",
+              "text": "ok: y = x + 1
+pr
+",
+              "type": "stream",
+            },
+          ],
+          "status": "success",
+        },
+      },
+      "step": "запуск ячейки",
+    },
+    {
+      "block": {
+        "cells": [
+          {
+            "executed": false,
+            "id": "_r_1_c0",
+            "kind": "code",
+            "source": "# Заголовок",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c4",
+            "kind": "text",
+            "source": "Пояснение",
+          },
+          {
+            "executed": true,
+            "id": "_r_1_c1",
+            "kind": "code",
+            "source": "y = x + 1
+print(y)",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c3",
+            "kind": "code",
+            "source": "print('конец')",
+          },
+        ],
+        "code": "# Заголовок
+
+y = x + 1
+print(y)
+
+print('конец')",
+        "id": "_r_0_",
+        "kind": "notebook",
+        "language": "python",
+        "lastResult": {
+          "elapsed_ms": 3,
+          "execution_count": 1,
+          "outputs": [
+            {
+              "name": "stdout",
+              "text": "ok: y = x + 1
+pr
+",
+              "type": "stream",
+            },
+          ],
+          "status": "success",
+        },
+        "title": "Разбор",
+      },
+      "outcome": {
+        "note": "Вывод ячейки.",
+        "ok": true,
+        "result": {
+          "elapsed_ms": 3,
+          "execution_count": 1,
+          "outputs": [
+            {
+              "name": "stdout",
+              "text": "ok: y = x + 1
+pr
+",
+              "type": "stream",
+            },
+          ],
+          "status": "success",
+        },
+      },
+      "step": "вывод",
+    },
+    {
+      "block": {
+        "cells": [
+          {
+            "executed": false,
+            "id": "_r_1_c0",
+            "kind": "code",
+            "source": "# Заголовок",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c4",
+            "kind": "text",
+            "source": "Пояснение",
+          },
+          {
+            "executed": true,
+            "id": "_r_1_c1",
+            "kind": "code",
+            "source": "y = x + 1
+print(y)",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c3",
+            "kind": "code",
+            "source": "print('конец')",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c5",
+            "kind": "code",
+            "source": "raise ValueError",
+          },
+        ],
+        "code": "# Заголовок
+
+y = x + 1
+print(y)
+
+print('конец')
+
+raise ValueError",
+        "id": "_r_0_",
+        "kind": "notebook",
+        "language": "python",
+        "lastResult": {
+          "elapsed_ms": 3,
+          "execution_count": 1,
+          "outputs": [
+            {
+              "name": "stdout",
+              "text": "ok: y = x + 1
+pr
+",
+              "type": "stream",
+            },
+          ],
+          "status": "success",
+        },
+        "title": "Разбор",
+      },
+      "outcome": {
+        "note": "Добавил ячейку кода.",
+        "ok": true,
+      },
+      "step": "добавление падающей",
+    },
+    {
+      "block": {
+        "cells": [
+          {
+            "executed": true,
+            "id": "_r_1_c0",
+            "kind": "code",
+            "source": "# Заголовок",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c4",
+            "kind": "text",
+            "source": "Пояснение",
+          },
+          {
+            "executed": true,
+            "id": "_r_1_c1",
+            "kind": "code",
+            "source": "y = x + 1
+print(y)",
+          },
+          {
+            "executed": true,
+            "id": "_r_1_c3",
+            "kind": "code",
+            "source": "print('конец')",
+          },
+          {
+            "executed": true,
+            "id": "_r_1_c5",
+            "kind": "code",
+            "source": "raise ValueError",
+          },
+        ],
+        "code": "# Заголовок
+
+y = x + 1
+print(y)
+
+print('конец')
+
+raise ValueError",
+        "id": "_r_0_",
+        "kind": "notebook",
+        "language": "python",
+        "lastResult": {
+          "elapsed_ms": 3,
+          "execution_count": 5,
+          "outputs": [
+            {
+              "ename": "ValueError",
+              "evalue": "плохо",
+              "traceback": [],
+              "type": "error",
+            },
+          ],
+          "status": "error",
+        },
+        "title": "Разбор",
+      },
+      "outcome": {
+        "note": "Выполнил 4 ячеек и остановился на упавшей.",
+        "ok": false,
+      },
+      "step": "всё подряд",
+    },
+    {
+      "block": {
+        "cells": [
+          {
+            "executed": true,
+            "id": "_r_1_c0",
+            "kind": "code",
+            "source": "# Заголовок",
+          },
+          {
+            "executed": true,
+            "id": "_r_1_c1",
+            "kind": "code",
+            "source": "y = x + 1
+print(y)",
+          },
+          {
+            "executed": true,
+            "id": "_r_1_c3",
+            "kind": "code",
+            "source": "print('конец')",
+          },
+          {
+            "executed": true,
+            "id": "_r_1_c5",
+            "kind": "code",
+            "source": "raise ValueError",
+          },
+        ],
+        "code": "# Заголовок
+
+y = x + 1
+print(y)
+
+print('конец')
+
+raise ValueError",
+        "id": "_r_0_",
+        "kind": "notebook",
+        "language": "python",
+        "lastResult": {
+          "elapsed_ms": 3,
+          "execution_count": 5,
+          "outputs": [
+            {
+              "ename": "ValueError",
+              "evalue": "плохо",
+              "traceback": [],
+              "type": "error",
+            },
+          ],
+          "status": "error",
+        },
+        "title": "Разбор",
+      },
+      "outcome": {
+        "note": "Удалил ячейку.",
+        "ok": true,
+      },
+      "step": "удаление",
+    },
+    {
+      "block": {
+        "cells": [
+          {
+            "executed": false,
+            "id": "_r_1_c0",
+            "kind": "code",
+            "source": "# Заголовок",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c1",
+            "kind": "code",
+            "source": "y = x + 1
+print(y)",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c3",
+            "kind": "code",
+            "source": "print('конец')",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c5",
+            "kind": "code",
+            "source": "raise ValueError",
+          },
+        ],
+        "code": "# Заголовок
+
+y = x + 1
+print(y)
+
+print('конец')
+
+raise ValueError",
+        "id": "_r_0_",
+        "kind": "notebook",
+        "language": "python",
+        "title": "Разбор",
+      },
+      "outcome": {
+        "note": "Перезапустил ядро — переменные сброшены.",
+        "ok": true,
+      },
+      "step": "перезапуск",
+    },
+    {
+      "block": {
+        "cells": [
+          {
+            "executed": false,
+            "id": "_r_1_c0",
+            "kind": "code",
+            "source": "# Заголовок",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c1",
+            "kind": "code",
+            "source": "y = x + 1
+print(y)",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c3",
+            "kind": "code",
+            "source": "print('конец')",
+          },
+          {
+            "executed": false,
+            "id": "_r_1_c5",
+            "kind": "code",
+            "source": "raise ValueError",
+          },
+        ],
+        "code": "# Заголовок
+
+y = x + 1
+print(y)
+
+print('конец')
+
+raise ValueError",
+        "id": "_r_0_",
+        "kind": "notebook",
+        "language": "python",
+        "title": "Разбор",
+      },
+      "outcome": {
+        "note": "Перезапустил ядро — переменные сброшены.",
+        "ok": true,
+      },
+      "step": "сброс",
+    },
+  ],
+  "seen": [
+    {
+      "method": "executeCode",
+      "request": {
+        "code": "y = x + 1
+print(y)",
+        "keep_state": true,
+        "language": "python",
+        "session_id": "notebook-_r_1_",
+      },
+    },
+    {
+      "method": "executeCode",
+      "request": {
+        "code": "# Заголовок",
+        "keep_state": true,
+        "language": "python",
+        "session_id": "notebook-_r_1_",
+      },
+    },
+    {
+      "method": "executeCode",
+      "request": {
+        "code": "y = x + 1
+print(y)",
+        "keep_state": true,
+        "language": "python",
+        "session_id": "notebook-_r_1_",
+      },
+    },
+    {
+      "method": "executeCode",
+      "request": {
+        "code": "print('конец')",
+        "keep_state": true,
+        "language": "python",
+        "session_id": "notebook-_r_1_",
+      },
+    },
+    {
+      "method": "executeCode",
+      "request": {
+        "code": "raise ValueError",
+        "keep_state": true,
+        "language": "python",
+        "session_id": "notebook-_r_1_",
+      },
+    },
+  ],
+}
+`;

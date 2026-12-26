@@ -1,0 +1,436 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`вкладка уведомлений > говорит по-английски 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Notifications</h2>
+<span class="text-[14px] opacity-60">1 unread</span>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Filter" class="flex gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">All</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Unread</button>
+</div>
+</div>
+<div class="mb-3 flex flex-wrap gap-2.5">
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-45">Mark all as read</button>
+<button type="button" class="lift rounded-full px-3.5 py-2 text-[13px] font-bold opacity-70 hover:bg-[var(--color-bg)] hover:opacity-100">Clear the read ones</button>
+</div>
+<ul class="flex flex-col">
+<li class="border-t border-[var(--color-divider)]">
+<div class="flex items-start gap-3.5 rounded-[16px] px-3.5 py-4" style="background: var(--color-bg);">
+<span aria-hidden="true" class="mt-[9px] size-2 flex-none rounded-full" style="background: var(--color-accent);">
+</span>
+<span aria-hidden="true" class="grid flex-none place-items-center overflow-hidden rounded-full mt-0.5 bg-[var(--color-accent-2-200)] text-[var(--color-accent-2-800)] font-bold" style="width: 36px; height: 36px; font-size: 13px;">Б</span>
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[14.5px] leading-[1.5]">
+<b>Борис </b>Ответ на ваш комментарий</p>
+<p class="m-0 mt-1.5 border-l-2 border-[var(--color-divider)] pl-3 text-[13.5px] leading-[1.55] opacity-80">Посмотрите на масштаб признаков.</p>
+<p class="m-0 mt-1.5 text-[13px] opacity-64">Градиентный спуск · 15 Feb 2026, 12:00</p>
+<div class="mt-2 flex flex-wrap gap-3">
+<a class="text-[13px] font-bold text-[var(--color-accent-700)]" href="/en/blog/gradientnyj-spusk#comment-c-9">Open the thread</a>
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Mark read</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Delete</button>
+</div>
+</div>
+</div>
+</li>
+<li class="border-t border-[var(--color-divider)]">
+<div class="flex items-start gap-3.5 rounded-[16px] px-3.5 py-4" style="background: transparent;">
+<span aria-hidden="true" class="mt-[9px] size-2 flex-none rounded-full" style="background: var(--color-divider);">
+</span>
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[14.5px] leading-[1.5]">Вашу реплику оценили<span class="opacity-70"> · 3</span>
+</p>
+<p class="m-0 mt-1.5 text-[13px] opacity-64">14 Feb 2026, 12:00</p>
+<div class="mt-2 flex flex-wrap gap-3">
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Delete</button>
+</div>
+</div>
+</div>
+</li>
+</ul>
+<div class="mt-6 flex justify-center">
+<button type="button" aria-busy="false" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-6 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Load more</button>
+</div>"
+`;
+
+exports[`вкладка уведомлений > отмечает прочитанным одно и все сразу > все 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Уведомления</h2>
+<span class="text-[14px] opacity-60">0 непрочитанных</span>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Непрочитанные</button>
+</div>
+</div>
+<div class="mb-3 flex flex-wrap gap-2.5">
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-45" disabled="">Отметить всё прочитанным</button>
+<button type="button" class="lift rounded-full px-3.5 py-2 text-[13px] font-bold opacity-70 hover:bg-[var(--color-bg)] hover:opacity-100">Очистить прочитанные</button>
+</div>
+<ul class="flex flex-col">
+<li class="border-t border-[var(--color-divider)]">
+<div class="flex items-start gap-3.5 rounded-[16px] px-3.5 py-4" style="background: transparent; background-image: none; background-position: 0% 0%; background-position-x: 0%; background-position-y: 0%; background-size: auto; background-repeat: repeat; background-origin: padding-box; background-clip: border-box; background-attachment: scroll; background-color: transparent;">
+<span aria-hidden="true" class="mt-[9px] size-2 flex-none rounded-full" style="background: var(--color-divider);">
+</span>
+<span aria-hidden="true" class="grid flex-none place-items-center overflow-hidden rounded-full mt-0.5 bg-[var(--color-accent-2-200)] text-[var(--color-accent-2-800)] font-bold" style="width: 36px; height: 36px; font-size: 13px;">Б</span>
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[14.5px] leading-[1.5]">
+<b>Борис </b>Ответ на ваш комментарий</p>
+<p class="m-0 mt-1.5 border-l-2 border-[var(--color-divider)] pl-3 text-[13.5px] leading-[1.55] opacity-80">Посмотрите на масштаб признаков.</p>
+<p class="m-0 mt-1.5 text-[13px] opacity-64">Градиентный спуск · 15.02.26, 12:00</p>
+<div class="mt-2 flex flex-wrap gap-3">
+<a class="text-[13px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#comment-c-9">Перейти к обсуждению</a>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</div>
+</div>
+</li>
+<li class="border-t border-[var(--color-divider)]">
+<div class="flex items-start gap-3.5 rounded-[16px] px-3.5 py-4" style="background: transparent;">
+<span aria-hidden="true" class="mt-[9px] size-2 flex-none rounded-full" style="background: var(--color-divider);">
+</span>
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[14.5px] leading-[1.5]">Вашу реплику оценили<span class="opacity-70"> · 3</span>
+</p>
+<p class="m-0 mt-1.5 text-[13px] opacity-64">14.02.26, 12:00</p>
+<div class="mt-2 flex flex-wrap gap-3">
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</div>
+</div>
+</li>
+</ul>
+<div class="mt-6 flex justify-center">
+<button type="button" aria-busy="false" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-6 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Показать ещё</button>
+</div>"
+`;
+
+exports[`вкладка уведомлений > отмечает прочитанным одно и все сразу > одно 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Уведомления</h2>
+<span class="text-[14px] opacity-60">0 непрочитанных</span>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Непрочитанные</button>
+</div>
+</div>
+<div class="mb-3 flex flex-wrap gap-2.5">
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-45" disabled="">Отметить всё прочитанным</button>
+<button type="button" class="lift rounded-full px-3.5 py-2 text-[13px] font-bold opacity-70 hover:bg-[var(--color-bg)] hover:opacity-100">Очистить прочитанные</button>
+</div>
+<ul class="flex flex-col">
+<li class="border-t border-[var(--color-divider)]">
+<div class="flex items-start gap-3.5 rounded-[16px] px-3.5 py-4" style="background: transparent; background-image: none; background-position: 0% 0%; background-position-x: 0%; background-position-y: 0%; background-size: auto; background-repeat: repeat; background-origin: padding-box; background-clip: border-box; background-attachment: scroll; background-color: transparent;">
+<span aria-hidden="true" class="mt-[9px] size-2 flex-none rounded-full" style="background: var(--color-divider);">
+</span>
+<span aria-hidden="true" class="grid flex-none place-items-center overflow-hidden rounded-full mt-0.5 bg-[var(--color-accent-2-200)] text-[var(--color-accent-2-800)] font-bold" style="width: 36px; height: 36px; font-size: 13px;">Б</span>
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[14.5px] leading-[1.5]">
+<b>Борис </b>Ответ на ваш комментарий</p>
+<p class="m-0 mt-1.5 border-l-2 border-[var(--color-divider)] pl-3 text-[13.5px] leading-[1.55] opacity-80">Посмотрите на масштаб признаков.</p>
+<p class="m-0 mt-1.5 text-[13px] opacity-64">Градиентный спуск · 15.02.26, 12:00</p>
+<div class="mt-2 flex flex-wrap gap-3">
+<a class="text-[13px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#comment-c-9">Перейти к обсуждению</a>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</div>
+</div>
+</li>
+<li class="border-t border-[var(--color-divider)]">
+<div class="flex items-start gap-3.5 rounded-[16px] px-3.5 py-4" style="background: transparent;">
+<span aria-hidden="true" class="mt-[9px] size-2 flex-none rounded-full" style="background: var(--color-divider);">
+</span>
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[14.5px] leading-[1.5]">Вашу реплику оценили<span class="opacity-70"> · 3</span>
+</p>
+<p class="m-0 mt-1.5 text-[13px] opacity-64">14.02.26, 12:00</p>
+<div class="mt-2 flex flex-wrap gap-3">
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</div>
+</div>
+</li>
+</ul>
+<div class="mt-6 flex justify-center">
+<button type="button" aria-busy="false" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-6 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Показать ещё</button>
+</div>"
+`;
+
+exports[`вкладка уведомлений > отмечает прочитанным одно и все сразу 1`] = `
+[
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/notifications/",
+  },
+  {
+    "body": {
+      "ids": [
+        "nt-1",
+      ],
+    },
+    "method": "POST",
+    "path": "/notifications/read",
+  },
+]
+`;
+
+exports[`вкладка уведомлений > показывает ленту с непрочитанным, группами и переходом 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Уведомления</h2>
+<span class="text-[14px] opacity-60">1 непрочитанных</span>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Непрочитанные</button>
+</div>
+</div>
+<div class="mb-3 flex flex-wrap gap-2.5">
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-45">Отметить всё прочитанным</button>
+<button type="button" class="lift rounded-full px-3.5 py-2 text-[13px] font-bold opacity-70 hover:bg-[var(--color-bg)] hover:opacity-100">Очистить прочитанные</button>
+</div>
+<ul class="flex flex-col">
+<li class="border-t border-[var(--color-divider)]">
+<div class="flex items-start gap-3.5 rounded-[16px] px-3.5 py-4" style="background: var(--color-bg);">
+<span aria-hidden="true" class="mt-[9px] size-2 flex-none rounded-full" style="background: var(--color-accent);">
+</span>
+<span aria-hidden="true" class="grid flex-none place-items-center overflow-hidden rounded-full mt-0.5 bg-[var(--color-accent-2-200)] text-[var(--color-accent-2-800)] font-bold" style="width: 36px; height: 36px; font-size: 13px;">Б</span>
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[14.5px] leading-[1.5]">
+<b>Борис </b>Ответ на ваш комментарий</p>
+<p class="m-0 mt-1.5 border-l-2 border-[var(--color-divider)] pl-3 text-[13.5px] leading-[1.55] opacity-80">Посмотрите на масштаб признаков.</p>
+<p class="m-0 mt-1.5 text-[13px] opacity-64">Градиентный спуск · 15.02.26, 12:00</p>
+<div class="mt-2 flex flex-wrap gap-3">
+<a class="text-[13px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#comment-c-9">Перейти к обсуждению</a>
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Прочитано</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</div>
+</div>
+</li>
+<li class="border-t border-[var(--color-divider)]">
+<div class="flex items-start gap-3.5 rounded-[16px] px-3.5 py-4" style="background: transparent;">
+<span aria-hidden="true" class="mt-[9px] size-2 flex-none rounded-full" style="background: var(--color-divider);">
+</span>
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[14.5px] leading-[1.5]">Вашу реплику оценили<span class="opacity-70"> · 3</span>
+</p>
+<p class="m-0 mt-1.5 text-[13px] opacity-64">14.02.26, 12:00</p>
+<div class="mt-2 flex flex-wrap gap-3">
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</div>
+</div>
+</li>
+</ul>
+<div class="mt-6 flex justify-center">
+<button type="button" aria-busy="false" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-6 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Показать ещё</button>
+</div>"
+`;
+
+exports[`вкладка уведомлений > показывает ленту с непрочитанным, группами и переходом 2`] = `
+[
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/notifications/",
+  },
+]
+`;
+
+exports[`вкладка уведомлений > показывает ошибку загрузки и пустые ленты > ошибка 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Уведомления</h2>
+<span class="text-[14px] opacity-60">0 непрочитанных</span>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Непрочитанные</button>
+</div>
+</div>
+<div role="alert" class="rounded-[28px] border border-[var(--color-danger)] px-5 py-10 text-center">
+<p class="m-0 text-[15px]">нет образца для GET /notifications/</p>
+<button type="button" class="lift mt-4 inline-flex rounded-full border border-[var(--color-divider)] px-5 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)]">Повторить</button>
+</div>"
+`;
+
+exports[`вкладка уведомлений > показывает ошибку загрузки и пустые ленты > пусто 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Уведомления</h2>
+<span class="text-[14px] opacity-60">0 непрочитанных</span>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Непрочитанные</button>
+</div>
+</div>
+<div class="rounded-[28px] border border-dashed border-[var(--color-divider)] px-5 py-[70px] text-center">
+<p class="font-[family-name:var(--font-heading)] text-[22px] tracking-[-0.02em]">Пока тихо</p>
+<p class="mx-auto mt-2.5 max-w-[42ch] opacity-70">Здесь появятся ответы на ваши комментарии, оценки и новости аккаунта.</p>
+</div>"
+`;
+
+exports[`вкладка уведомлений > удаляет строку целой группой и чистит прочитанное > очищено 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Уведомления</h2>
+<span class="text-[14px] opacity-60">1 непрочитанных</span>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Непрочитанные</button>
+</div>
+</div>
+<div class="mb-3 flex flex-wrap gap-2.5">
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-45">Отметить всё прочитанным</button>
+<button type="button" class="lift rounded-full px-3.5 py-2 text-[13px] font-bold opacity-70 hover:bg-[var(--color-bg)] hover:opacity-100">Очистить прочитанные</button>
+</div>
+<ul class="flex flex-col">
+<li class="border-t border-[var(--color-divider)]">
+<div class="flex items-start gap-3.5 rounded-[16px] px-3.5 py-4" style="background: var(--color-bg);">
+<span aria-hidden="true" class="mt-[9px] size-2 flex-none rounded-full" style="background: var(--color-accent);">
+</span>
+<span aria-hidden="true" class="grid flex-none place-items-center overflow-hidden rounded-full mt-0.5 bg-[var(--color-accent-2-200)] text-[var(--color-accent-2-800)] font-bold" style="width: 36px; height: 36px; font-size: 13px;">Б</span>
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[14.5px] leading-[1.5]">
+<b>Борис </b>Ответ на ваш комментарий</p>
+<p class="m-0 mt-1.5 border-l-2 border-[var(--color-divider)] pl-3 text-[13.5px] leading-[1.55] opacity-80">Посмотрите на масштаб признаков.</p>
+<p class="m-0 mt-1.5 text-[13px] opacity-64">Градиентный спуск · 15.02.26, 12:00</p>
+<div class="mt-2 flex flex-wrap gap-3">
+<a class="text-[13px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#comment-c-9">Перейти к обсуждению</a>
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Прочитано</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</div>
+</div>
+</li>
+</ul>
+<div class="mt-6 flex justify-center">
+<button type="button" aria-busy="false" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-6 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Показать ещё</button>
+</div>"
+`;
+
+exports[`вкладка уведомлений > удаляет строку целой группой и чистит прочитанное > удалена 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Уведомления</h2>
+<span class="text-[14px] opacity-60">1 непрочитанных</span>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex gap-1.5">
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Все</button>
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6;">Непрочитанные</button>
+</div>
+</div>
+<div class="mb-3 flex flex-wrap gap-2.5">
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-45">Отметить всё прочитанным</button>
+<button type="button" class="lift rounded-full px-3.5 py-2 text-[13px] font-bold opacity-70 hover:bg-[var(--color-bg)] hover:opacity-100">Очистить прочитанные</button>
+</div>
+<ul class="flex flex-col">
+<li class="border-t border-[var(--color-divider)]">
+<div class="flex items-start gap-3.5 rounded-[16px] px-3.5 py-4" style="background: var(--color-bg);">
+<span aria-hidden="true" class="mt-[9px] size-2 flex-none rounded-full" style="background: var(--color-accent);">
+</span>
+<span aria-hidden="true" class="grid flex-none place-items-center overflow-hidden rounded-full mt-0.5 bg-[var(--color-accent-2-200)] text-[var(--color-accent-2-800)] font-bold" style="width: 36px; height: 36px; font-size: 13px;">Б</span>
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[14.5px] leading-[1.5]">
+<b>Борис </b>Ответ на ваш комментарий</p>
+<p class="m-0 mt-1.5 border-l-2 border-[var(--color-divider)] pl-3 text-[13.5px] leading-[1.55] opacity-80">Посмотрите на масштаб признаков.</p>
+<p class="m-0 mt-1.5 text-[13px] opacity-64">Градиентный спуск · 15.02.26, 12:00</p>
+<div class="mt-2 flex flex-wrap gap-3">
+<a class="text-[13px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#comment-c-9">Перейти к обсуждению</a>
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Прочитано</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</div>
+</div>
+</li>
+</ul>
+<div class="mt-6 flex justify-center">
+<button type="button" aria-busy="false" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-6 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-60">Показать ещё</button>
+</div>"
+`;
+
+exports[`вкладка уведомлений > удаляет строку целой группой и чистит прочитанное 1`] = `
+[
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/notifications/",
+  },
+  {
+    "body": {
+      "ids": [
+        "nt-2",
+        "nt-5",
+        "nt-6",
+      ],
+    },
+    "method": "POST",
+    "path": "/notifications/remove",
+  },
+  {
+    "body": null,
+    "method": "DELETE",
+    "path": "/notifications/read",
+  },
+]
+`;
+
+exports[`вкладка уведомлений > фильтрует непрочитанное 1`] = `
+"<div class="mb-4 flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Уведомления</h2>
+<span class="text-[14px] opacity-60">1 непрочитанных</span>
+<span class="flex-1">
+</span>
+<div role="group" aria-label="Фильтр" class="flex gap-1.5">
+<button type="button" aria-pressed="false" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: transparent; opacity: 0.6; background-image: none; background-position: 0% 0%; background-position-x: 0%; background-position-y: 0%; background-size: auto; background-repeat: repeat; background-origin: padding-box; background-clip: border-box; background-attachment: scroll; background-color: transparent;">Все</button>
+<button type="button" aria-pressed="true" class="rounded-full px-3 py-1.5 text-[13px] font-bold" style="background: var(--color-bg); opacity: 1;">Непрочитанные</button>
+</div>
+</div>
+<div class="mb-3 flex flex-wrap gap-2.5">
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-bg)] disabled:opacity-45">Отметить всё прочитанным</button>
+<button type="button" class="lift rounded-full px-3.5 py-2 text-[13px] font-bold opacity-70 hover:bg-[var(--color-bg)] hover:opacity-100">Очистить прочитанные</button>
+</div>
+<ul class="flex flex-col">
+<li class="border-t border-[var(--color-divider)]">
+<div class="flex items-start gap-3.5 rounded-[16px] px-3.5 py-4" style="background: var(--color-bg);">
+<span aria-hidden="true" class="mt-[9px] size-2 flex-none rounded-full" style="background: var(--color-accent);">
+</span>
+<span aria-hidden="true" class="grid flex-none place-items-center overflow-hidden rounded-full mt-0.5 bg-[var(--color-accent-2-200)] text-[var(--color-accent-2-800)] font-bold" style="width: 36px; height: 36px; font-size: 13px;">Б</span>
+<div class="min-w-0 flex-1">
+<p class="m-0 text-[14.5px] leading-[1.5]">
+<b>Борис </b>Ответ на ваш комментарий</p>
+<p class="m-0 mt-1.5 border-l-2 border-[var(--color-divider)] pl-3 text-[13.5px] leading-[1.55] opacity-80">Посмотрите на масштаб признаков.</p>
+<p class="m-0 mt-1.5 text-[13px] opacity-64">Градиентный спуск · 15.02.26, 12:00</p>
+<div class="mt-2 flex flex-wrap gap-3">
+<a class="text-[13px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#comment-c-9">Перейти к обсуждению</a>
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Прочитано</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</div>
+</div>
+</li>
+</ul>"
+`;
+
+exports[`вкладка уведомлений > фильтрует непрочитанное 2`] = `
+[
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/notifications/",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/notifications/?unread=true",
+  },
+]
+`;

@@ -1,0 +1,329 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`учебный Python > исполняет корпус программ так же, как прежде 1`] = `
+[
+  {
+    "code": "print(1 + 2 * 3, 7 // 2, 7 % 3, 2 ** 10, 7 / 2, -3)",
+    "error": null,
+    "stdout": "7 3 1 1024 3.5 -3
+",
+  },
+  {
+    "code": "name = "мир"
+print(f"привет, {name}!", f"{3.14159:.2f}", f"{42:>6}|", f"{1/3:.1%}")",
+    "error": null,
+    "stdout": "привет, мир! 3.14 42| 0.333333333333
+",
+  },
+  {
+    "code": "s = "  Данные это нефть  "
+print(s.strip().lower(), s.upper().strip(), s.split(), "-".join(["a", "b"]), s.replace("нефть", "сила").strip())",
+    "error": null,
+    "stdout": "данные это нефть ДАННЫЕ ЭТО НЕФТЬ ['Данные', 'это', 'нефть'] a-b Данные это сила
+",
+  },
+  {
+    "code": "w = "привет мир"
+print(w.title(), w.startswith("при"), w.endswith("ир"), "{} и {}".format(1, 2))",
+    "error": null,
+    "stdout": "привет мир True True 1 и 2
+",
+  },
+  {
+    "code": "print("абв".count("б"))",
+    "error": {
+      "ename": "AttributeError",
+      "line": null,
+      "message": "у str нет метода «count»",
+    },
+    "stdout": "",
+  },
+  {
+    "code": "print("абв".index("б"))",
+    "error": {
+      "ename": "AttributeError",
+      "line": null,
+      "message": "у str нет метода «index»",
+    },
+    "stdout": "",
+  },
+  {
+    "code": "xs = [5, 3, 8, 1]
+xs.append(9)
+xs.extend([0, 2])
+print(xs.pop(), xs.pop(0), xs)
+xs.sort()
+print(xs)
+xs.reverse()
+print(xs, xs[1:3], xs[-1], len(xs), xs.index(8), xs.count(8))",
+    "error": null,
+    "stdout": "2 5 [3, 8, 1, 9, 0]
+[0, 1, 3, 8, 9]
+[9, 8, 3, 1, 0] [8, 3] 0 5 1 1
+",
+  },
+  {
+    "code": "print([1, 2, 3][::-1])",
+    "error": {
+      "ename": "SyntaxError",
+      "line": 1,
+      "message": "здесь не может быть «:»",
+    },
+    "stdout": "",
+  },
+  {
+    "code": "d = {"a": 1, "b": 2}
+d["c"] = 3
+print(d, d.get("z", 0), list(d.keys()), list(d.values()), list(d.items()), "a" in d)",
+    "error": null,
+    "stdout": "{'a': 1, 'b': 2, 'c': 3} 0 ['a', 'b', 'c'] [1, 2, 3] [('a', 1), ('b', 2), ('c', 3)] True
+",
+  },
+  {
+    "code": "t = (1, 2, 3)
+print(t, t[0], 2 in t, set([1, 1, 2]), sorted(set([3, 1, 3])), len(set('aab')))",
+    "error": null,
+    "stdout": "(1, 2, 3) 1 True [1, 2] [1, 3] 2
+",
+  },
+  {
+    "code": "print({3, 1, 2})",
+    "error": {
+      "ename": "SyntaxError",
+      "line": 1,
+      "message": "ожидалось :, а встретилось «,»",
+    },
+    "stdout": "",
+  },
+  {
+    "code": "print([x * x for x in range(6) if x % 2 == 0], [c.upper() for c in 'аб'])",
+    "error": null,
+    "stdout": "[0, 4, 16] ['А', 'Б']
+",
+  },
+  {
+    "code": "print({k: v for k, v in zip('abc', range(3))})",
+    "error": {
+      "ename": "SyntaxError",
+      "line": 1,
+      "message": "ожидалось }, а встретилось «for»",
+    },
+    "stdout": "",
+  },
+  {
+    "code": "print(sum([x for x in range(5)]), list(zip([1, 2], ['a', 'b'])))",
+    "error": null,
+    "stdout": "10 [(1, 'a'), (2, 'b')]
+",
+  },
+  {
+    "code": "total = 0
+i = 0
+while True:
+    i += 1
+    if i % 2 == 0:
+        continue
+    if i > 9:
+        break
+    total += i
+print(total, i)",
+    "error": null,
+    "stdout": "25 11
+",
+  },
+  {
+    "code": "for i, ch in enumerate('abc'):
+    print(i, ch)",
+    "error": null,
+    "stdout": "0 a
+1 b
+2 c
+",
+  },
+  {
+    "code": "for i in range(2):
+    print(i)
+else:
+    print('конец')",
+    "error": {
+      "ename": "SyntaxError",
+      "line": 3,
+      "message": "здесь не может быть «else»",
+    },
+    "stdout": "",
+  },
+  {
+    "code": "def fib(n):
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+print([fib(i) for i in range(10)])",
+    "error": null,
+    "stdout": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+",
+  },
+  {
+    "code": "def greet(name, greeting='Привет'):
+    return greeting + ', ' + name
+print(greet('Анна'), greet('Борис', greeting='Здравствуй'))",
+    "error": null,
+    "stdout": "Привет, Анна Привет, Борис
+",
+  },
+  {
+    "code": "print(abs(-2.5), max([3, 7, 1]), min(4, 2, 9), round(2.675, 2), round(7.5), int('12') + 1, float('1.5'), str(10) + '!', bool(0), type(1), type('a'), list(reversed([1, 2, 3])))",
+    "error": null,
+    "stdout": "2.5 7 2 2.68 8 13 1.5 10! False int str [3, 2, 1]
+",
+  },
+  {
+    "code": "orders = [1290, 450, 780, 2340, 990, 310, 1875, 640]
+avg = sum(orders) / len(orders)
+print(round(avg, 2), len([o for o in orders if o > avg]))",
+    "error": null,
+    "stdout": "1084.38 3
+",
+  },
+  {
+    "code": "text = "данные это новая нефть данные требуют модели модели требуют данные"
+counts = {}
+for word in text.split():
+    counts[word] = counts.get(word, 0) + 1
+print(sorted(counts.items())[:3], max(counts.values()))",
+    "error": null,
+    "stdout": "[('данные', 3), ('модели', 2), ('нефть', 1)] 3
+",
+  },
+  {
+    "code": "print(sorted([3, 1, 2], key=lambda x: -x))",
+    "error": {
+      "ename": "SyntaxError",
+      "line": 1,
+      "message": "здесь не может быть «lambda»",
+    },
+    "stdout": "",
+  },
+  {
+    "code": "a = None
+b = [1]
+print(a is None, b is not None, not a, 1 if a else 2, a or 'запас', b and 'есть', 1 < 2 and 2 < 3)",
+    "error": null,
+    "stdout": "True True True 2 запас есть True
+",
+  },
+  {
+    "code": "print(1 < 2 < 3)",
+    "error": {
+      "ename": "TypeError",
+      "line": null,
+      "message": "нельзя сравнить bool и int",
+    },
+    "stdout": "",
+  },
+  {
+    "code": "import math
+x = 3
+x -= 1
+x *= 5
+print(x)
+pass",
+    "error": null,
+    "stdout": "10
+",
+  },
+  {
+    "code": "print('строка один')
+print('две', 'части', sep='|', end='!\\n')",
+    "error": null,
+    "stdout": "строка один
+две|части!
+",
+  },
+  {
+    "code": "def f(:
+    pass",
+    "error": {
+      "ename": "SyntaxError",
+      "line": 1,
+      "message": "ожидалось name, а встретилось «:»",
+    },
+    "stdout": "",
+  },
+  {
+    "code": "print(undefined_name)",
+    "error": {
+      "ename": "NameError",
+      "line": null,
+      "message": "имя «undefined_name» не определено",
+    },
+    "stdout": "",
+  },
+  {
+    "code": "print(1 / 0)",
+    "error": {
+      "ename": "ZeroDivisionError",
+      "line": null,
+      "message": "деление на ноль",
+    },
+    "stdout": "",
+  },
+  {
+    "code": "print([1, 2][5])",
+    "error": {
+      "ename": "IndexError",
+      "line": null,
+      "message": "индекс за границами последовательности",
+    },
+    "stdout": "",
+  },
+  {
+    "code": "print({"a": 1}["b"])",
+    "error": {
+      "ename": "KeyError",
+      "line": null,
+      "message": "'b'",
+    },
+    "stdout": "",
+  },
+  {
+    "code": "print(1 + "a")",
+    "error": {
+      "ename": "TypeError",
+      "line": null,
+      "message": "оператор + не работает с int и str",
+    },
+    "stdout": "",
+  },
+  {
+    "code": "while True:
+    pass",
+    "error": {
+      "ename": "TimeoutError",
+      "line": 2,
+      "message": "код выполняется слишком долго",
+    },
+    "stdout": "",
+  },
+]
+`;
+
+exports[`учебный Python > помнит переменные сессии между запусками и читает ввод 1`] = `
+{
+  "first": {
+    "code": "counter = 1
+items = ['a']",
+    "error": null,
+    "stdout": "",
+  },
+  "second": {
+    "code": "counter += 1
+items.append('b')
+print(counter, items)",
+    "error": null,
+    "stdout": "2 ['a', 'b']
+",
+  },
+  "typed": "Имя: привет Анна
+",
+}
+`;

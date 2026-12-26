@@ -1,0 +1,98 @@
+/** Словарь интерфейса, раздел: документы, согласия и вопрос о cookie. */
+
+export const ru = {
+  consentMarketing: "Я даю {consent} на получение информационных рассылок",
+  legalConsentShort: "согласие",
+  legalPrivacy: "Политика конфиденциальности",
+  legalOffer: "Публичная оферта",
+  legalRecommendations: "Рекомендательные технологии",
+  legalCookies: "Политика cookie",
+  legalUpdated: "Редакция от",
+  footerNav: "Подвал сайта",
+  footerData: "Данные",
+  footerConsents: "Согласия",
+  footerTerms: "Условия",
+  footerOperator: "Оператор",
+  footerConsentProcessing: "На обработку данных",
+  footerConsentNewsletter: "На рассылку",
+  footerConsentPublication: "На публикацию комментариев",
+  operatorName: "ИП Шахбанов З. М.",
+  operatorInn: "ИНН {inn}",
+  operatorOgrnip: "ОГРНИП {ogrnip}",
+  newsletterConsent: "Подписываясь, вы даёте {consent} на получение рассылки.",
+  legalPrivacyIn: "политике конфиденциальности",
+
+  privacyLink: "Как мы обращаемся с вашими данными",
+  privacyNote:
+    "Комментарии подписаны именем всегда: без подписи обсуждение перестаёт быть разговором.",
+
+  // --- Вопрос о необязательной обработке: статистика, рекомендации, счётчики, реклама ---
+  consentLabel: "Согласие на cookie",
+  consentTitle: "Можно запомнить, что вы читаете?",
+  consentText: "С вашего согласия сайт ведёт статистику чтения и подбирает материалы по прочитанному.",
+  consentChange: "Решение можно изменить в подвале.",
+  consentMore: "Подробнее",
+  consentAccept: "Принять",
+  consentReject: "Отклонить",
+  consentCustomize: "Настроить",
+  consentSave: "Сохранить выбор",
+  consentSettings: "Настройки cookie",
+  consentNecessary: "Необходимые",
+  consentNecessaryText: "Вход в аккаунт, защита форм, диалог с Leo. Отключить нельзя.",
+  consentAnalytics: "Статистика и рекомендации",
+  consentAnalyticsText:
+    "Что вы читали и дочитали — чтобы подбирать следующие материалы. Данные остаются на сервере сайта.",
+  consentMetrikaText: "Счётчик Яндекс Метрики: просмотры, переходы, устройство. Данные получает Яндекс.",
+  consentGoogleText:
+    "Google Tag Manager и Google Analytics 4: просмотры, переходы, устройство, IP-адрес. Данные получает Google LLC (США).",
+  consentAdvertising: "Реклама",
+  consentAdvertisingText:
+    "Рекламная сеть Яндекса подбирает объявления по интересам. Данные получает Яндекс.",
+} as const;
+
+export const en: Record<keyof typeof ru, string> = {
+  consentMarketing: "I give my {consent} to receive newsletters",
+  legalConsentShort: "consent",
+  legalPrivacy: "Privacy policy",
+  legalOffer: "Public offer",
+  legalRecommendations: "Recommendation technologies",
+  legalCookies: "Cookie policy",
+  legalUpdated: "Revision of",
+  footerNav: "Site footer",
+  footerData: "Data",
+  footerConsents: "Consents",
+  footerTerms: "Terms",
+  footerOperator: "Operator",
+  footerConsentProcessing: "To data processing",
+  footerConsentNewsletter: "To the newsletter",
+  footerConsentPublication: "To publishing comments",
+  operatorName: "Z. Shakhbanov, sole proprietor",
+  operatorInn: "TIN {inn}",
+  operatorOgrnip: "OGRNIP {ogrnip}",
+  newsletterConsent: "By subscribing, you give your {consent} to receive the newsletter.",
+  legalPrivacyIn: "privacy policy",
+
+  privacyLink: "How we handle your data",
+  privacyNote: "Comments always carry your name: unsigned, a discussion stops being one.",
+
+  consentLabel: "Cookie consent",
+  consentTitle: "May we remember what you read?",
+  consentText: "With your consent the site keeps reading statistics and picks articles based on what you have read.",
+  consentChange: "You can change your mind in the footer.",
+  consentMore: "Learn more",
+  consentAccept: "Accept",
+  consentReject: "Decline",
+  consentCustomize: "Customise",
+  consentSave: "Save my choice",
+  consentSettings: "Cookie settings",
+  consentNecessary: "Essential",
+  consentNecessaryText: "Signing in, form protection, the Leo chat. Cannot be turned off.",
+  consentAnalytics: "Statistics and recommendations",
+  consentAnalyticsText:
+    "What you read and finish — to suggest what to read next. The data stays on the site’s server.",
+  consentMetrikaText: "Yandex Metrica counter: page views, clicks, device. Data goes to Yandex.",
+  consentGoogleText:
+    "Google Tag Manager and Google Analytics 4: page views, clicks, device, IP address. Data goes to Google LLC (USA).",
+  consentAdvertising: "Advertising",
+  consentAdvertisingText: "Yandex Advertising Network picks ads by interest. Data goes to Yandex.",
+};

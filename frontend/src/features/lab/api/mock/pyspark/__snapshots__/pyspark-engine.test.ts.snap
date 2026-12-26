@@ -1,0 +1,715 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`учебный PySpark > считает корпус цепочек так же, как прежде 1`] = `
+[
+  {
+    "code": "from pyspark.sql import functions as F
+trips = spark.read.parquet("s3a://lab-datasets/taxi/trips/")
+trips.show(3)",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/taxi/trips — 1200 строк, 8 колонок",
+      },
+      {
+        "columns": [
+          {
+            "name": "trip_id",
+            "type": null,
+          },
+          {
+            "name": "pickup_at",
+            "type": null,
+          },
+          {
+            "name": "dropoff_at",
+            "type": null,
+          },
+          {
+            "name": "passenger_count",
+            "type": null,
+          },
+          {
+            "name": "trip_distance",
+            "type": null,
+          },
+          {
+            "name": "fare_amount",
+            "type": null,
+          },
+          {
+            "name": "payment_type",
+            "type": null,
+          },
+          {
+            "name": "pickup_month",
+            "type": null,
+          },
+        ],
+        "kind": "table",
+        "note": "s3a://lab-datasets/taxi/trips · показано 3 из 1200",
+        "rows": [
+          [
+            1,
+            "2024-03-14 17:00:00",
+            "2024-03-14 18:00:00",
+            1,
+            4.39,
+            13.19,
+            "cash",
+            "2024-03",
+          ],
+          [
+            2,
+            "2024-01-06 22:00:00",
+            "2024-01-06 23:00:00",
+            1,
+            8.84,
+            25.78,
+            "voucher",
+            "2024-01",
+          ],
+          [
+            3,
+            "2024-02-11 17:00:00",
+            "2024-02-11 18:00:00",
+            4,
+            7.96,
+            23.21,
+            "card",
+            "2024-02",
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    "code": "from pyspark.sql import functions as F
+trips = spark.read.parquet("s3a://lab-datasets/taxi/trips/")
+trips.count()",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/taxi/trips — 1200 строк, 8 колонок",
+      },
+      {
+        "kind": "log",
+        "text": "1200",
+      },
+    ],
+  },
+  {
+    "code": "from pyspark.sql import functions as F
+trips = spark.read.parquet("s3a://lab-datasets/taxi/trips/")
+trips.printSchema()",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/taxi/trips — 1200 строк, 8 колонок",
+      },
+      {
+        "kind": "log",
+        "text": "root
+ |-- trip_id
+ |-- pickup_at
+ |-- dropoff_at
+ |-- passenger_count
+ |-- trip_distance
+ |-- fare_amount
+ |-- payment_type
+ |-- pickup_month",
+      },
+    ],
+  },
+  {
+    "code": "from pyspark.sql import functions as F
+trips = spark.read.parquet("s3a://lab-datasets/taxi/trips/")
+trips.filter(F.col("fare_amount") > 30).select("trip_id", "fare_amount", "payment_type").orderBy(F.col("fare_amount").desc()).limit(5).show()",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/taxi/trips — 1200 строк, 8 колонок",
+      },
+      {
+        "columns": [
+          {
+            "name": "trip_id",
+            "type": null,
+          },
+          {
+            "name": "fare_amount",
+            "type": null,
+          },
+          {
+            "name": "payment_type",
+            "type": null,
+          },
+        ],
+        "kind": "table",
+        "note": "s3a://lab-datasets/taxi/trips · показано 5 из 5",
+        "rows": [
+          [
+            4,
+            41.62,
+            "card",
+          ],
+          [
+            5,
+            41.57,
+            "cash",
+          ],
+          [
+            6,
+            40.03,
+            "cash",
+          ],
+          [
+            10,
+            40.88,
+            "card",
+          ],
+          [
+            13,
+            31.76,
+            "wallet",
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    "code": "from pyspark.sql import functions as F
+trips = spark.read.parquet("s3a://lab-datasets/taxi/trips/")
+trips.where("trip_distance < 1").select("trip_id", "trip_distance").sort("trip_distance").show(4)",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/taxi/trips — 1200 строк, 8 колонок",
+      },
+      {
+        "columns": [
+          {
+            "name": "trip_id",
+            "type": null,
+          },
+          {
+            "name": "trip_distance",
+            "type": null,
+          },
+        ],
+        "kind": "table",
+        "note": "s3a://lab-datasets/taxi/trips · показано 4 из 52",
+        "rows": [
+          [
+            717,
+            0.4,
+          ],
+          [
+            303,
+            0.41,
+          ],
+          [
+            985,
+            0.42,
+          ],
+          [
+            1099,
+            0.45,
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    "code": "from pyspark.sql import functions as F
+trips = spark.read.parquet("s3a://lab-datasets/taxi/trips/")
+(trips
+    .filter(F.col("passenger_count") >= 2)
+    .groupBy("payment_type")
+    .agg(F.avg("fare_amount").alias("avg_fare"), F.count("trip_id").alias("trips"))
+    .orderBy("payment_type")
+    .show())",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/taxi/trips — 1200 строк, 8 колонок",
+      },
+      {
+        "columns": [
+          {
+            "name": "payment_type",
+            "type": null,
+          },
+          {
+            "name": "avg_fare",
+            "type": null,
+          },
+          {
+            "name": "trips",
+            "type": null,
+          },
+        ],
+        "kind": "table",
+        "note": "s3a://lab-datasets/taxi/trips · показано 4 из 4",
+        "rows": [
+          [
+            "card",
+            26.531,
+            228,
+          ],
+          [
+            "cash",
+            28.077,
+            222,
+          ],
+          [
+            "voucher",
+            25.0667,
+            235,
+          ],
+          [
+            "wallet",
+            26.4934,
+            231,
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    "code": "from pyspark.sql import functions as F
+trips = spark.read.parquet("s3a://lab-datasets/taxi/trips/")
+trips.groupBy("pickup_month").agg(F.sum("fare_amount"), F.min("trip_distance"), F.max("trip_distance")).orderBy("pickup_month").show()",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/taxi/trips — 1200 строк, 8 колонок",
+      },
+      {
+        "columns": [
+          {
+            "name": "pickup_month",
+            "type": null,
+          },
+          {
+            "name": "sum(fare_amount)",
+            "type": null,
+          },
+          {
+            "name": "min(trip_distance)",
+            "type": null,
+          },
+          {
+            "name": "max(trip_distance)",
+            "type": null,
+          },
+        ],
+        "kind": "table",
+        "note": "s3a://lab-datasets/taxi/trips · показано 3 из 3",
+        "rows": [
+          [
+            "2024-01",
+            10170.13,
+            0.41,
+            18.39,
+          ],
+          [
+            "2024-02",
+            11142.83,
+            0.42,
+            18.32,
+          ],
+          [
+            "2024-03",
+            10728.88,
+            0.4,
+            18.32,
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    "code": "from pyspark.sql import functions as F
+trips = spark.read.parquet("s3a://lab-datasets/taxi/trips/")
+trips.select("payment_type").distinct().orderBy("payment_type").show()",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/taxi/trips — 1200 строк, 8 колонок",
+      },
+      {
+        "columns": [
+          {
+            "name": "payment_type",
+            "type": null,
+          },
+        ],
+        "kind": "table",
+        "note": "s3a://lab-datasets/taxi/trips · показано 4 из 4",
+        "rows": [
+          [
+            "card",
+          ],
+          [
+            "cash",
+          ],
+          [
+            "voucher",
+          ],
+          [
+            "wallet",
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    "code": "from pyspark.sql import functions as F
+trips = spark.read.parquet("s3a://lab-datasets/taxi/trips/")
+trips.cache()
+trips.repartition(4).coalesce(1).persist().groupby("payment_type").count().orderBy("payment_type").show()",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/taxi/trips — 1200 строк, 8 колонок",
+      },
+      {
+        "columns": [
+          {
+            "name": "payment_type",
+            "type": null,
+          },
+          {
+            "name": "count",
+            "type": null,
+          },
+        ],
+        "kind": "table",
+        "note": "s3a://lab-datasets/taxi/trips · показано 4 из 4",
+        "rows": [
+          [
+            "card",
+            304,
+          ],
+          [
+            "cash",
+            293,
+          ],
+          [
+            "voucher",
+            300,
+          ],
+          [
+            "wallet",
+            303,
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    "code": "from pyspark.sql import functions as F
+trips = spark.read.parquet("s3a://lab-datasets/taxi/trips/")
+trips.orderBy(F.col("trip_distance").desc()).first()",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/taxi/trips — 1200 строк, 8 колонок",
+      },
+      {
+        "columns": [
+          {
+            "name": "trip_id",
+            "type": null,
+          },
+          {
+            "name": "pickup_at",
+            "type": null,
+          },
+          {
+            "name": "dropoff_at",
+            "type": null,
+          },
+          {
+            "name": "passenger_count",
+            "type": null,
+          },
+          {
+            "name": "trip_distance",
+            "type": null,
+          },
+          {
+            "name": "fare_amount",
+            "type": null,
+          },
+          {
+            "name": "payment_type",
+            "type": null,
+          },
+          {
+            "name": "pickup_month",
+            "type": null,
+          },
+        ],
+        "kind": "table",
+        "note": "s3a://lab-datasets/taxi/trips · показано 1 из 1200",
+        "rows": [
+          [
+            1,
+            "2024-03-14 17:00:00",
+            "2024-03-14 18:00:00",
+            1,
+            4.39,
+            13.19,
+            "cash",
+            "2024-03",
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    "code": "from pyspark.sql import functions as F
+trips = spark.read.parquet("s3a://lab-datasets/taxi/trips/")
+trips.select("trip_id").take(2)",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/taxi/trips — 1200 строк, 8 колонок",
+      },
+      {
+        "columns": [
+          {
+            "name": "trip_id",
+            "type": null,
+          },
+        ],
+        "kind": "table",
+        "note": "s3a://lab-datasets/taxi/trips · показано 2 из 1200",
+        "rows": [
+          [
+            1,
+          ],
+          [
+            2,
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    "code": "from pyspark.sql import functions as F
+trips = spark.read.parquet("s3a://lab-datasets/taxi/trips/")
+trips.select("trip_id").limit(2).collect()",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/taxi/trips — 1200 строк, 8 колонок",
+      },
+      {
+        "columns": [
+          {
+            "name": "trip_id",
+            "type": null,
+          },
+        ],
+        "kind": "table",
+        "note": "s3a://lab-datasets/taxi/trips · показано 2 из 2",
+        "rows": [
+          [
+            1,
+          ],
+          [
+            2,
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    "code": "events = spark.read.format("parquet").load("s3a://lab-datasets/retail/events")
+events.groupBy("event_type").count().orderBy("event_type").show()",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/retail/events — 1500 строк, 7 колонок",
+      },
+      {
+        "columns": [
+          {
+            "name": "event_type",
+            "type": null,
+          },
+          {
+            "name": "count",
+            "type": null,
+          },
+        ],
+        "kind": "table",
+        "note": "s3a://lab-datasets/retail/events · показано 3 из 3",
+        "rows": [
+          [
+            "cart",
+            487,
+          ],
+          [
+            "purchase",
+            497,
+          ],
+          [
+            "view",
+            516,
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    "code": "logs = spark.read.json("s3a://lab-datasets/logs/nginx")
+logs.filter(F.col("status") == 500).groupBy("path").count().orderBy(F.col("count").desc(), "path").show()",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/logs/nginx — 900 строк, 6 колонок",
+      },
+      {
+        "columns": [
+          {
+            "name": "path",
+            "type": null,
+          },
+          {
+            "name": "count",
+            "type": null,
+          },
+        ],
+        "kind": "table",
+        "note": "s3a://lab-datasets/logs/nginx · показано 6 из 6",
+        "rows": [
+          [
+            "/",
+            10,
+          ],
+          [
+            "/api/v1/posts",
+            9,
+          ],
+          [
+            "/blog",
+            13,
+          ],
+          [
+            "/blog/sql",
+            8,
+          ],
+          [
+            "/pricing",
+            7,
+          ],
+          [
+            "/static/app.js",
+            13,
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    "code": "trips.show()",
+    "error": "NameError",
+    "message": "имя «trips» не определено",
+  },
+  {
+    "code": "spark.read.parquet("s3a://lab-datasets/missing").show()",
+    "error": "AnalysisException",
+    "message": "нет данных по пути «s3a://lab-datasets/missing». Доступно:
+  s3a://lab-datasets/taxi/trips
+  s3a://lab-datasets/retail/events
+  s3a://lab-datasets/logs/nginx",
+  },
+  {
+    "code": "from pyspark.sql import functions as F
+trips = spark.read.parquet("s3a://lab-datasets/taxi/trips/")
+trips.select("no_such_column").show()",
+    "outputs": [
+      {
+        "kind": "log",
+        "text": "Reading s3a://lab-datasets/taxi/trips — 1200 строк, 8 колонок",
+      },
+      {
+        "columns": [
+          {
+            "name": "no_such_column",
+            "type": null,
+          },
+        ],
+        "kind": "table",
+        "note": "s3a://lab-datasets/taxi/trips · показано 20 из 1200",
+        "rows": [
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+          [
+            null,
+          ],
+        ],
+      },
+    ],
+  },
+]
+`;

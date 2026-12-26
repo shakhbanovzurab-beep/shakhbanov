@@ -1,0 +1,227 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`смена почты > в ожидании шлёт код заново и отменяет смену > ожидание 1`] = `
+"<div class="mt-[18px] rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="flex flex-wrap items-baseline gap-2">
+<h3 class="m-0 text-[16px] font-semibold">Email</h3>
+<span class="text-[14px] opacity-70">reader@example.com</span>
+</div>
+<div class="mt-3.5">
+<p class="m-0 text-[14px] leading-[1.6] opacity-80">Код отправлен на <b>new@example.com</b>. Он действует до 05.03.26, 12:30.</p>
+<div class="mt-3.5 flex flex-wrap items-end gap-2.5">
+<label class="block">
+<span class="mb-1.5 block text-[13px] opacity-74">Код из письма</span>
+<input inputmode="numeric" autocomplete="one-time-code" maxlength="16" class="w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-[13px] text-[15px] outline-none focus:border-[var(--color-accent)] w-[180px]" value="">
+</label>
+<button type="button" disabled="" class="lift inline-flex rounded-full bg-[var(--color-accent)] px-6 py-[13px] text-[15px] font-bold text-[var(--color-on-accent)] disabled:opacity-60">Подтвердить</button>
+<button type="button" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-5 py-[13px] text-[14px] font-bold hover:bg-[var(--color-surface)] disabled:opacity-50">Отправить ещё раз</button>
+<button type="button" class="lift inline-flex rounded-full px-4 py-[13px] text-[14px] font-bold text-[var(--color-danger)] hover:bg-[var(--color-surface)] disabled:opacity-60">Отменить смену</button>
+</div>
+</div>
+<p aria-live="polite" class="mt-2.5 text-[13px] text-[var(--color-danger)] empty:hidden">
+</p>
+</div>"
+`;
+
+exports[`смена почты > в ожидании шлёт код заново и отменяет смену > отменена 1`] = `
+"<div class="mt-[18px] rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="flex flex-wrap items-baseline gap-2">
+<h3 class="m-0 text-[16px] font-semibold">Email</h3>
+<span class="text-[14px] opacity-70">reader@example.com</span>
+</div>
+<button type="button" class="lift mt-3 inline-flex rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-surface)]">Сменить почту</button>
+<p aria-live="polite" class="mt-2.5 text-[13px] text-[var(--color-danger)] empty:hidden">
+</p>
+</div>"
+`;
+
+exports[`смена почты > в ожидании шлёт код заново и отменяет смену 1`] = `
+[
+  {
+    "body": null,
+    "method": "POST",
+    "path": "/me/email/resend",
+  },
+  {
+    "body": null,
+    "method": "DELETE",
+    "path": "/me/email",
+  },
+]
+`;
+
+exports[`смена почты > в покое показывает адрес и кнопку смены на обоих языках > en, не подтверждён 1`] = `
+"<div class="mt-[18px] rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="flex flex-wrap items-baseline gap-2">
+<h3 class="m-0 text-[16px] font-semibold">Email</h3>
+<span class="text-[14px] opacity-70">reader@example.com</span>
+<span class="rounded-full bg-[var(--color-accent-2-200)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--color-accent-2-900)]">unverified</span>
+</div>
+<button type="button" class="lift mt-3 inline-flex rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-surface)]">Change email</button>
+<p aria-live="polite" class="mt-2.5 text-[13px] text-[var(--color-danger)] empty:hidden">
+</p>
+</div>"
+`;
+
+exports[`смена почты > в покое показывает адрес и кнопку смены на обоих языках > ru 1`] = `
+"<div class="mt-[18px] rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="flex flex-wrap items-baseline gap-2">
+<h3 class="m-0 text-[16px] font-semibold">Email</h3>
+<span class="text-[14px] opacity-70">reader@example.com</span>
+</div>
+<button type="button" class="lift mt-3 inline-flex rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-surface)]">Сменить почту</button>
+<p aria-live="polite" class="mt-2.5 text-[13px] text-[var(--color-danger)] empty:hidden">
+</p>
+</div>"
+`;
+
+exports[`смена почты > показывает отказ сервера и закрывает форму по «отмене» > закрыта 1`] = `
+"<div class="mt-[18px] rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="flex flex-wrap items-baseline gap-2">
+<h3 class="m-0 text-[16px] font-semibold">Email</h3>
+<span class="text-[14px] opacity-70">reader@example.com</span>
+</div>
+<button type="button" class="lift mt-3 inline-flex rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-surface)]">Сменить почту</button>
+<p aria-live="polite" class="mt-2.5 text-[13px] text-[var(--color-danger)] empty:hidden">
+</p>
+</div>"
+`;
+
+exports[`смена почты > показывает отказ сервера и закрывает форму по «отмене» > отказ 1`] = `
+"<div class="mt-[18px] rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="flex flex-wrap items-baseline gap-2">
+<h3 class="m-0 text-[16px] font-semibold">Email</h3>
+<span class="text-[14px] opacity-70">reader@example.com</span>
+</div>
+<div class="mt-3.5 flex flex-col gap-2.5">
+<label class="block max-w-[360px]">
+<span class="mb-1.5 block text-[13px] opacity-74">Новый адрес</span>
+<input autocomplete="email" class="w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-[13px] text-[15px] outline-none focus:border-[var(--color-accent)]" type="email" value="new@example.com">
+</label>
+<div class="max-w-[420px]">
+<p class="m-0 mb-2 text-[13px] leading-[1.6] opacity-70">Подтвердите, что смену затеяли вы: пришлём код на текущий адрес.</p>
+<button type="button" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-5 py-2.5 text-[14px] font-bold hover:bg-[var(--color-surface)] disabled:opacity-60">Прислать код</button>
+</div>
+<div class="mt-1 flex flex-wrap gap-2.5">
+<button type="button" disabled="" class="lift inline-flex rounded-full bg-[var(--color-accent)] px-6 py-[13px] text-[15px] font-bold text-[var(--color-on-accent)] disabled:opacity-60">Отправить код</button>
+<button type="button" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-5 py-[13px] text-[15px] font-bold hover:bg-[var(--color-surface)]">Отмена</button>
+</div>
+</div>
+<p aria-live="polite" class="mt-2.5 text-[13px] text-[var(--color-danger)] empty:hidden">нет образца для POST /me/confirm-code</p>
+</div>"
+`;
+
+exports[`смена почты > просит код на прежний адрес у любого аккаунта, даже с паролем > до кода 1`] = `
+"<div class="mt-[18px] rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="flex flex-wrap items-baseline gap-2">
+<h3 class="m-0 text-[16px] font-semibold">Email</h3>
+<span class="text-[14px] opacity-70">reader@example.com</span>
+</div>
+<div class="mt-3.5 flex flex-col gap-2.5">
+<label class="block max-w-[360px]">
+<span class="mb-1.5 block text-[13px] opacity-74">Новый адрес</span>
+<input autocomplete="email" class="w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-[13px] text-[15px] outline-none focus:border-[var(--color-accent)]" type="email" value="">
+</label>
+<div class="max-w-[420px]">
+<p class="m-0 mb-2 text-[13px] leading-[1.6] opacity-70">Подтвердите, что смену затеяли вы: пришлём код на текущий адрес.</p>
+<button type="button" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-5 py-2.5 text-[14px] font-bold hover:bg-[var(--color-surface)] disabled:opacity-60">Прислать код</button>
+</div>
+<div class="mt-1 flex flex-wrap gap-2.5">
+<button type="button" disabled="" class="lift inline-flex rounded-full bg-[var(--color-accent)] px-6 py-[13px] text-[15px] font-bold text-[var(--color-on-accent)] disabled:opacity-60">Отправить код</button>
+<button type="button" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-5 py-[13px] text-[15px] font-bold hover:bg-[var(--color-surface)]">Отмена</button>
+</div>
+</div>
+<p aria-live="polite" class="mt-2.5 text-[13px] text-[var(--color-danger)] empty:hidden">
+</p>
+</div>"
+`;
+
+exports[`смена почты > просит код на прежний адрес у любого аккаунта, даже с паролем > код отправлен 1`] = `
+"<div class="mt-[18px] rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="flex flex-wrap items-baseline gap-2">
+<h3 class="m-0 text-[16px] font-semibold">Email</h3>
+<span class="text-[14px] opacity-70">reader@example.com</span>
+</div>
+<div class="mt-3.5 flex flex-col gap-2.5">
+<label class="block max-w-[360px]">
+<span class="mb-1.5 block text-[13px] opacity-74">Новый адрес</span>
+<input autocomplete="email" class="w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-[13px] text-[15px] outline-none focus:border-[var(--color-accent)]" type="email" value="">
+</label>
+<div class="max-w-[420px]">
+<p class="m-0 mb-2 text-[13px] leading-[1.6] opacity-70">Подтвердите, что смену затеяли вы: пришлём код на текущий адрес.</p>
+<label class="block max-w-[220px]">
+<span class="mb-1.5 block text-[13px] opacity-74">Код подтверждения</span>
+<input inputmode="numeric" autocomplete="one-time-code" maxlength="16" class="w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-[13px] text-[15px] outline-none focus:border-[var(--color-accent)]" value="">
+</label>
+</div>
+<div class="mt-1 flex flex-wrap gap-2.5">
+<button type="button" disabled="" class="lift inline-flex rounded-full bg-[var(--color-accent)] px-6 py-[13px] text-[15px] font-bold text-[var(--color-on-accent)] disabled:opacity-60">Отправить код</button>
+<button type="button" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-5 py-[13px] text-[15px] font-bold hover:bg-[var(--color-surface)]">Отмена</button>
+</div>
+</div>
+<p aria-live="polite" class="mt-2.5 text-[13px] text-[var(--color-danger)] empty:hidden">
+</p>
+</div>"
+`;
+
+exports[`смена почты > просит код на прежний адрес у любого аккаунта, даже с паролем > ожидание кода 1`] = `
+"<div class="mt-[18px] rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="flex flex-wrap items-baseline gap-2">
+<h3 class="m-0 text-[16px] font-semibold">Email</h3>
+<span class="text-[14px] opacity-70">reader@example.com</span>
+</div>
+<div class="mt-3.5">
+<p class="m-0 text-[14px] leading-[1.6] opacity-80">Код отправлен на <b>new@example.com</b>. Он действует до 05.03.26, 12:30.</p>
+<div class="mt-3.5 flex flex-wrap items-end gap-2.5">
+<label class="block">
+<span class="mb-1.5 block text-[13px] opacity-74">Код из письма</span>
+<input inputmode="numeric" autocomplete="one-time-code" maxlength="16" class="w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-[13px] text-[15px] outline-none focus:border-[var(--color-accent)] w-[180px]" value="">
+</label>
+<button type="button" disabled="" class="lift inline-flex rounded-full bg-[var(--color-accent)] px-6 py-[13px] text-[15px] font-bold text-[var(--color-on-accent)] disabled:opacity-60">Подтвердить</button>
+<button type="button" class="lift inline-flex rounded-full border border-[var(--color-divider)] px-5 py-[13px] text-[14px] font-bold hover:bg-[var(--color-surface)] disabled:opacity-50">Отправить ещё раз</button>
+<button type="button" class="lift inline-flex rounded-full px-4 py-[13px] text-[14px] font-bold text-[var(--color-danger)] hover:bg-[var(--color-surface)] disabled:opacity-60">Отменить смену</button>
+</div>
+</div>
+<p aria-live="polite" class="mt-2.5 text-[13px] text-[var(--color-danger)] empty:hidden">
+</p>
+</div>"
+`;
+
+exports[`смена почты > просит код на прежний адрес у любого аккаунта, даже с паролем > сменена 1`] = `
+"<div class="mt-[18px] rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<div class="flex flex-wrap items-baseline gap-2">
+<h3 class="m-0 text-[16px] font-semibold">Email</h3>
+<span class="text-[14px] opacity-70">new@example.com</span>
+</div>
+<button type="button" class="lift mt-3 inline-flex rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold hover:bg-[var(--color-surface)]">Сменить почту</button>
+<p aria-live="polite" class="mt-2.5 text-[13px] text-[var(--color-danger)] empty:hidden">
+</p>
+</div>"
+`;
+
+exports[`смена почты > просит код на прежний адрес у любого аккаунта, даже с паролем 1`] = `
+[
+  {
+    "body": {
+      "purpose": "change_email",
+    },
+    "method": "POST",
+    "path": "/me/confirm-code",
+  },
+  {
+    "body": {
+      "code": "654321",
+      "new_email": "new@example.com",
+    },
+    "method": "POST",
+    "path": "/me/email",
+  },
+  {
+    "body": {
+      "code": "123456",
+    },
+    "method": "POST",
+    "path": "/me/email/confirm",
+  },
+]
+`;

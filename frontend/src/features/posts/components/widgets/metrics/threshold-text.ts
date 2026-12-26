@@ -1,0 +1,86 @@
+/** Подписи доски «порог, ROC и PR» на двух языках. */
+
+export const TEXT = {
+  ru: {
+    prevalence: "Доля положительных",
+    separation: "Различающая способность модели",
+    threshold: "Порог",
+    scores: "Баллы модели: где положительные, где отрицательные",
+    roc: "ROC-кривая",
+    pr: "PR-кривая",
+    positives: "положительные",
+    negatives: "отрицательные",
+    chance: "случайная модель",
+    baseline: "случайная модель = доля положительных",
+    tp: "TP",
+    fp: "FP",
+    fn: "FN",
+    tn: "TN",
+    accuracy: "Accuracy",
+    precision: "Precision",
+    recall: "Recall",
+    specificity: "Specificity",
+    f1: "F1",
+    mcc: "MCC",
+    auc: "ROC-AUC",
+    ap: "PR-AUC (AP)",
+    logloss: "Log Loss",
+    aucHint: "не зависит от порога",
+    apHint: "не зависит от порога",
+    loglossHint: "по вероятностям, не по меткам",
+    rocFigure: "ROC-кривая: доля ложных тревог по горизонтали, полнота по вертикали",
+    prFigure: "PR-кривая: полнота по горизонтали, точность по вертикали",
+    scoreFigure: "Гистограммы баллов двух классов и линия порога между ними",
+    verdictRare:
+      "Положительных меньше пяти процентов. Посмотрите на две площади: ROC-AUC почти не сдвинулся, AP упал к доле положительных. Первая метрика считает долю ложных тревог от огромного отрицательного класса и потому её не замечает; вторая считает точность и замечает сразу.",
+    verdictStrict:
+      "Порог высокий: модель говорит «да» редко и почти не ошибается, но большую часть положительных пропускает. Так настраивают, когда FP дороже FN.",
+    verdictLoose:
+      "Порог низкий: положительные почти все найдены, но вместе с ними пришла ложная тревога. Так настраивают, когда FN дороже FP.",
+    verdictBlind:
+      "Распределения баллов слиты: модель не отличает классы. Ни один порог этого не исправит — двигать его здесь бесполезно, нужна другая модель.",
+    verdictOk:
+      "Рабочая настройка: точность и полнота сопоставимы. Обратите внимание, что ROC-AUC и AP при движении порога не меняются вовсе — они описывают порядок, а не решение.",
+  },
+  en: {
+    prevalence: "Positive rate",
+    separation: "How well the model separates classes",
+    threshold: "Threshold",
+    scores: "Model scores: positives against negatives",
+    roc: "ROC curve",
+    pr: "PR curve",
+    positives: "positives",
+    negatives: "negatives",
+    chance: "random model",
+    baseline: "random model = positive rate",
+    tp: "TP",
+    fp: "FP",
+    fn: "FN",
+    tn: "TN",
+    accuracy: "Accuracy",
+    precision: "Precision",
+    recall: "Recall",
+    specificity: "Specificity",
+    f1: "F1",
+    mcc: "MCC",
+    auc: "ROC-AUC",
+    ap: "PR-AUC (AP)",
+    logloss: "Log Loss",
+    aucHint: "threshold-free",
+    apHint: "threshold-free",
+    loglossHint: "on probabilities, not labels",
+    rocFigure: "ROC curve: false positive rate across, recall up",
+    prFigure: "PR curve: recall across, precision up",
+    scoreFigure: "Score histograms of the two classes with the threshold line between them",
+    verdictRare:
+      "Positives are under five percent. Watch the two areas: ROC-AUC barely moved, AP collapsed towards the positive rate. The first normalises false alarms by a huge negative class and so misses this; the second measures precision and catches it at once.",
+    verdictStrict:
+      "High threshold: the model rarely says yes and is rarely wrong, but misses most positives. This is the setting for when FP costs more than FN.",
+    verdictLoose:
+      "Low threshold: nearly every positive is found, and false alarms came along. This is the setting for when FN costs more than FP.",
+    verdictBlind:
+      "The score distributions overlap completely: the model does not tell the classes apart. No threshold fixes that — moving it here is pointless, a different model is needed.",
+    verdictOk:
+      "A workable setting: precision and recall are comparable. Note that ROC-AUC and AP do not move with the threshold at all — they describe the ordering, not the decision.",
+  },
+} as const;

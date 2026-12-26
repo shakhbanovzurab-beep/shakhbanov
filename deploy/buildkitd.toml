@@ -1,0 +1,25 @@
+# Настройка сборщика фронтенда.
+#
+# `npm run build` пререндерит страницы, которые отдаются статикой, и ходит за
+# их данными к сервису `api` по имени. Обычная сборка этого имени не знает:
+# шаги RUN у buildkit живут в своей сети со своим резолвером, и сборка падает
+# на экспорте главной с `getaddrinfo ENOTFOUND api`.
+#
+# Сборщик поднимается один раз на машину:
+#
+#   docker buildx create --name shakh-net --driver docker-container \
+#     --driver-opt network=shakhbanov_default \
+#     --buildkitd-config deploy/buildkitd.toml --use
+#
+# После этого `docker compose build web` работает как есть. Имя сети задано в
+# docker-compose.yml явно, чтобы эта строка не зависела от имени каталога.
+
+# Шаги RUN исполняются в сетевом пространстве самого buildkitd, а он подключён
+# к сети проекта: только так сборка дотягивается до api.
+[worker.oci]
+  networkMode = "host"
+
+# Резолвер — встроенный DNS docker: он и знает имена сервисов compose.
+# Свой resolv.conf сборки buildkit иначе указывает на публичные серверы.
+[dns]
+  nameservers = ["127.0.0.11"]

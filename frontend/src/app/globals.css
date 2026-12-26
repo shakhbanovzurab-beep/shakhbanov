@@ -1,0 +1,3753 @@
+/* Дизайн-система Organic — подключена первой. Это единственный источник
+   цветов, шрифтов, радиусов, отступов и теней: hex-значений вне неё
+   в проекте нет.
+
+   Порядок импортов повторяет <helmet> прототипа: сначала styles.css,
+   затем шрифт, затем слой перекрытий.
+
+   layer(organic) обязателен. Токены Tailwind живут в @layer theme, а слои
+   всегда проигрывают правилам без слоя — незаслоённый :root дизайн-системы
+   перебивал бы их (так Unbounded уже терялся, откатываясь к Caprasimo).
+   В именованном слое порядок становится однозначным: organic → слои
+   Tailwind → перекрытия прототипа без слоя, которые бьют и то и другое.
+   Побочный эффект нужный: preflight Tailwind ложится поверх базовой
+   типографики Organic, как и было до подключения файла. */
+@import "../styles/organic.css" layer(organic);
+
+@import "tailwindcss";
+
+/* Стили KaTeX для формул в ответах Leo. */
+@import "katex/dist/katex.min.css";
+
+/* Единственное, что остаётся в @theme, — семейства шрифтов: Tailwind должен
+   знать ключи, чтобы завести утилиты font-heading и font-mono. Значения
+   подставляются переменными, объявленными ниже, поэтому дублирования нет. */
+@theme static {
+  --font-heading: var(--font-unbounded), "Caprasimo", system-ui, sans-serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Слой перекрытий прототипа — дословно из <helmet> в Shakhbanov.dc.html.
+   Прототип перекрашивает Organic в более холодную гамму и меняет шрифт
+   заголовков; по правилу «прав прототип» источником этих пяти цветов и трёх
+   теней служит он, а не README (README называет фон #f5ead8 — макет
+   рендерит #faf9f7).
+
+   Caprasimo не покрывает кириллицу, поэтому прототип ставит Unbounded
+   первой и весом 700; Caprasimo остаётся фолбэком для латиницы. */
+:root {
+  /* Отступ прилипающих боковых колонок статьи. Пока шапка на экране, они
+     стоят под ней; когда она уезжает — занимают её место. */
+  --sticky-aside-top: 78px;
+  /* Цвет текста поверх акцентной заливки. Акцент в обеих темах одинаково
+     глубокий, поэтому значение одно — токен оставлен как точка правки. */
+  --color-on-accent: #ffffff;
+  --font-heading-weight: 700;
+  --color-bg: #faf9f7;
+  --color-surface: #f1efea;
+  --color-text: #1d1c1a;
+  --color-divider: color-mix(in srgb, #1d1c1a 11%, transparent);
+  --color-neutral-100: #fbfaf8;
+  --color-neutral-200: #f1efea;
+  --color-neutral-300: #e2dfd8;
+  --shadow-sm: 0 1px 2px rgb(29 28 26 / 0.07);
+  --shadow-md: 0 4px 14px rgb(29 28 26 / 0.09);
+  --shadow-lg: 0 16px 40px rgb(29 28 26 / 0.12);
+  --color-code-bg: #f4f1ec;
+  /* Необратимое действие: удаление аккаунта в кабинете. В дизайн-системе
+     красного не было вовсе — она собрана из тёплой охры и оливы, и опасную
+     кнопку было нечем отличить от обычной. Оттенок приглушён под эту
+     палитру и даёт на светлом фоне контраст выше 4.5:1. */
+  --color-danger: #a53b28;
+  --color-on-danger: #ffffff;
+}
+
+:root[data-header-hidden] {
+  --sticky-aside-top: 20px;
+}
+
+/* Тёмная тема — значения из <helmet> прототипа. Переопределяются те же
+   переменные дизайн-системы, поэтому вся вёрстка перекрашивается без
+   дублирования классов: она обращается к ним только через var(). */
+[data-theme="dark"] {
+  --color-bg: #191817;
+  --color-surface: #232220;
+  --color-text: #f2e9da;
+  /* На тёмном фоне светлее: #a53b28 давал на #191817 контраст ниже 3:1.
+     Заливка стала светлой, поэтому текст на ней — тёмный, а не белый. */
+  --color-danger: #e2836e;
+  --color-on-danger: #191817;
+  /* Акцент тот же, что в светлой теме: светлый #f6a06b из прототипа выглядел
+     на тёмном фоне выцветшим, а белый текст на нём давал контраст 2:1. */
+  --color-accent: #c67139;
+  --color-accent-2: #aebf92;
+  /* Нумерованные оттенки в тёмной теме зеркальные: 100 — самый тёмный, 900 —
+     самый светлый. Дизайн-система задаёт шкалу только для светлой темы, и
+     светлые тона (плашки на accent-200, тексты на accent-700) всплывали на
+     тёмном фоне бледным налётом. Пары «фон 200 / текст 800» после разворота
+     читаются в обеих темах одинаково. */
+  --color-accent-100: #402310;
+  --color-accent-200: #643312;
+  --color-accent-300: #8c491a;
+  --color-accent-400: #b2622d;
+  --color-accent-500: #d67f48;
+  --color-accent-600: #f6a06b;
+  --color-accent-700: #ffc6a5;
+  --color-accent-800: #ffe1d0;
+  --color-accent-900: #fff2eb;
+  --color-accent-2-100: #272e1b;
+  --color-accent-2-200: #3d472b;
+  --color-accent-2-300: #56633f;
+  --color-accent-2-400: #728157;
+  --color-accent-2-500: #8fa073;
+  --color-accent-2-600: #aebf92;
+  --color-accent-2-700: #ccdbb2;
+  --color-accent-2-800: #e1eecc;
+  --color-accent-2-900: #f0fae1;
+  /* Нейтральная шкала — это оттенки бумаги, и в тёмной теме она обязана быть
+     объявлена так же, как в светлой. Пока её тут не было, всё, что ею
+     красится, наследовало светлые значения: плитка раздела на главной, ветка
+     комментариев, палитра команд и полоса виджета спуска рисовались светлым
+     по светлому и пропадали совсем.
+
+     Соотношение то же, что в светлой: сотка чуть в стороне от фона,
+     двухсотка совпадает с поверхностью, трёхсотка — ещё шаг от фона. */
+  --color-neutral-100: #1e1d1b;
+  --color-neutral-200: #232220;
+  --color-neutral-300: #2e2c29;
+  --color-divider: color-mix(in srgb, #f2e9da 15%, transparent);
+  --color-code-bg: #0f0e0d;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 6px 20px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 20px 50px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #191817;
+    --color-surface: #232220;
+    --color-text: #f2e9da;
+    --color-accent: #c67139;
+    --color-accent-2: #aebf92;
+    /* Нумерованные оттенки в тёмной теме зеркальные: 100 — самый тёмный, 900 —
+       самый светлый. Дизайн-система задаёт шкалу только для светлой темы, и
+       светлые тона (плашки на accent-200, тексты на accent-700) всплывали на
+       тёмном фоне бледным налётом. Пары «фон 200 / текст 800» после разворота
+       читаются в обеих темах одинаково. */
+    --color-accent-100: #402310;
+    --color-accent-200: #643312;
+    --color-accent-300: #8c491a;
+    --color-accent-400: #b2622d;
+    --color-accent-500: #d67f48;
+    --color-accent-600: #f6a06b;
+    --color-accent-700: #ffc6a5;
+    --color-accent-800: #ffe1d0;
+    --color-accent-900: #fff2eb;
+    --color-accent-2-100: #272e1b;
+    --color-accent-2-200: #3d472b;
+    --color-accent-2-300: #56633f;
+    --color-accent-2-400: #728157;
+    --color-accent-2-500: #8fa073;
+    --color-accent-2-600: #aebf92;
+    --color-accent-2-700: #ccdbb2;
+    --color-accent-2-800: #e1eecc;
+    --color-accent-2-900: #f0fae1;
+    /* Нейтральная шкала — это оттенки бумаги, и в тёмной теме она обязана быть
+     объявлена так же, как в светлой. Пока её тут не было, всё, что ею
+     красится, наследовало светлые значения: плитка раздела на главной, ветка
+     комментариев, палитра команд и полоса виджета спуска рисовались светлым
+     по светлому и пропадали совсем.
+
+     Соотношение то же, что в светлой: сотка чуть в стороне от фона,
+     двухсотка совпадает с поверхностью, трёхсотка — ещё шаг от фона. */
+  --color-neutral-100: #1e1d1b;
+  --color-neutral-200: #232220;
+  /* Опасное действие — удаление аккаунта. На тёмном фоне заливка светлее:
+     #a53b28 давал на #191817 контраст ниже 3:1, поэтому текст на ней тёмный,
+     а не белый. Значения те же, что у палитры переключателя: здесь их не было
+     вовсе, и у читателя с системной тёмной темой кнопка удаления оставалась
+     тёмно-красной на тёмном — то есть почти невидимой. */
+  --color-danger: #e2836e;
+  --color-on-danger: #191817;
+  --color-neutral-300: #2e2c29;
+  --color-divider: color-mix(in srgb, #f2e9da 15%, transparent);
+    --color-code-bg: #0f0e0d;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
+    --shadow-md: 0 6px 20px rgb(0 0 0 / 0.45);
+    --shadow-lg: 0 20px 50px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+}
+
+/* Палитра подсветки кода — отдельная под-палитра, следует за темой. */
+:root {
+  --code-text: #2b2825;
+  --code-keyword: #a2521f;
+  --code-string: #4d6033;
+  --code-number: #8a5a12;
+  --code-title: #2b2825;
+  --code-comment: #7d766c;
+  --code-variable: #3a3630;
+  --code-meta: #5d6b45;
+  --code-border: rgb(0 0 0 / 0.07);
+  --code-gutter: rgb(0 0 0 / 0.1);
+}
+
+[data-theme="dark"] {
+  --code-text: #ece5da;
+  --code-keyword: #f6a06b;
+  --code-string: #b8cc96;
+  --code-number: #e9c58f;
+  --code-title: #f5e2ca;
+  --code-comment: #958c80;
+  --code-variable: #ddd4c6;
+  --code-meta: #a9bb8f;
+  --code-border: rgb(255 255 255 / 0.09);
+  --code-gutter: rgb(255 255 255 / 0.12);
+}
+
+/* Базовая типографика идёт в @layer base — тем же слоем, что preflight
+   Tailwind, но позже него. Без слоя эти правила оказались бы сильнее любых
+   утилит (незаслоённое всегда бьёт слои) и молча съедали бы tracking,
+   line-height и font-size, выставленные на конкретном заголовке. */
+@layer base {
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    /* Смена темы — плавная, как в прототипе. */
+    transition:
+      background 0.4s ease,
+      color 0.4s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Знак нарисован чёрным по прозрачному фону: в тёмной теме он инвертируется
+   в белый. Так делает прототип — отдельного светлого файла логотипа нет. */
+.logo-mark {
+  transition: filter 0.4s ease;
+}
+
+[data-theme="dark"] .logo-mark {
+  filter: invert(1);
+}
+
+/* Приглушение фотографий — класс из дизайн-системы. */
+.washed {
+  filter: saturate(0.6) contrast(0.85) brightness(1.1) opacity(0.94);
+}
+
+/* Корень публичной части — контекст container queries. Прототип вешает
+   container-type:inline-size на .app, и вся адаптивность считается от ширины
+   этого блока, а не окна. Фиксированные слои (палитра, панель Leo, полоса
+   прогресса) намеренно лежат снаружи: container-type делает элемент
+   содержащим блоком для position:fixed, и внутри они начали бы позиционироваться
+   относительно всей высоты документа, а не окна. */
+.app {
+  container-type: inline-size;
+  container-name: app;
+}
+
+/* Отступ вложенной ветки комментариев: 44px, на узких экранах 18px. */
+.cmt-indent {
+  margin-left: 44px;
+}
+
+@container app (max-width: 760px) {
+  .cmt-indent {
+    margin-left: 18px;
+  }
+}
+
+/* Текст комментария: 15px/1.6, последний абзац без нижнего отступа. */
+:where(.cmt-text) {
+  font-size: 16px;
+  line-height: 1.6;
+}
+:where(.cmt-text) p {
+  margin: 0 0 14px;
+}
+:where(.cmt-text) a {
+  color: var(--color-accent-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:where(.cmt-text) code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+/* Заголовки и списки — как в поле редактора (`.rich-field`): что читатель
+   видел, пока писал, то и публикуется. Сервер опускает заголовки на ступень
+   (`#` → h2, у страницы свой h1), поэтому размеры сдвинуты так же. */
+:where(.cmt-text) :where(h2, h3, h4) {
+  margin: 0.4em 0 0.2em;
+  line-height: 1.25;
+  font-weight: 700;
+}
+:where(.cmt-text) h2 {
+  font-size: 19px;
+}
+:where(.cmt-text) h3 {
+  font-size: 17px;
+}
+:where(.cmt-text) h4 {
+  font-size: 15px;
+}
+:where(.cmt-text) :where(ul, ol) {
+  margin: 0 0 14px;
+  padding-left: 1.4em;
+}
+:where(.cmt-text) ul {
+  list-style: disc;
+}
+:where(.cmt-text) ol {
+  list-style: decimal;
+}
+:where(.cmt-text) blockquote {
+  margin: 0 0 14px;
+  padding-left: 12px;
+  border-left: 2px solid var(--color-divider);
+  opacity: 0.85;
+}
+
+/* Админка: своя ширина колонки и своя лента разделов на узких экранах.
+   Здесь обычные media queries, а не container queries: у админки нет
+   контейнерного корня — она занимает окно целиком. */
+.adm-main {
+  min-width: 900px;
+}
+
+.row-h {
+  transition: background 0.18s ease;
+}
+
+.row-h:hover {
+  background: var(--color-surface);
+}
+
+@media (max-width: 980px) {
+  .adm {
+    flex-direction: column;
+  }
+
+  .adm-aside {
+    z-index: 40;
+    width: 100% !important;
+    height: auto !important;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-divider);
+    padding: 10px 14px;
+    background: var(--color-bg);
+  }
+
+  .adm-brand {
+    flex: none;
+  }
+
+  .adm-nav {
+    min-width: 0;
+    flex: 1;
+    flex-direction: row;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .adm-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .adm-nav > a {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .adm-user,
+  .adm-toggle {
+    display: none !important;
+  }
+
+  .adm-main {
+    min-width: 0;
+  }
+
+  .adm-head {
+    position: static;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 16px;
+    backdrop-filter: none;
+  }
+
+  .adm-head h1 {
+    font-size: 19px;
+  }
+
+  .adm-pad {
+    padding: 18px 16px 70px;
+  }
+
+  /* Второстепенные колонки таблиц уходят, значения — подстрокой. */
+  .col-hide {
+    display: none !important;
+  }
+
+  /* Колонки редактора складываются друг под друга. */
+  .ed-grid,
+  .leo-grid,
+  .rec-grid,
+  .g2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ed-pane {
+    min-height: 340px !important;
+  }
+}
+
+/* Контейнер сайта: 1320px, поля 20px на мобильном и 40px на десктопе. */
+.shell {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 900px) {
+  .shell {
+    padding-inline: 40px;
+  }
+}
+
+/* Анимации прототипа: быстрые, только transform и opacity. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -500px 0;
+  }
+  100% {
+    background-position: 500px 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Leo: покачивание морды и моргание глаз при наведении. */
+@keyframes leo-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes leo-dot {
+  0%,
+  80%,
+  100% {
+    transform: scaleY(1);
+  }
+  88% {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes sel-pop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+.leo-fab {
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.4, 0.5, 1),
+    box-shadow 0.3s ease,
+    gap 0.3s ease;
+}
+
+.leo-fab:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.leo-fab:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.leo-face {
+  animation: leo-bob 3.4s ease-in-out infinite;
+}
+
+.leo-fab:hover .leo-eyes span,
+[data-leo-face]:hover .leo-eyes span {
+  animation: leo-dot 1.6s ease-in-out infinite;
+}
+
+/* Мысль Leo в шапке: новая проявляется, а не возникает рывком. */
+@keyframes leo-mood {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.leo-mood {
+  animation: leo-mood 0.45s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leo-mood {
+    animation: none;
+  }
+}
+
+/* Выносная формула в прокручиваемой рамке.
+
+   Формула не переносится: KaTeX верстает её одной строкой, и длинное
+   выражение оказывается шире пузыря сообщения. Рамка забирает переполнение
+   себе — вместо того чтобы уехать за край панели, формула прокручивается.
+
+   Центрируется она через margin:auto у флекс-элемента, а не выравниванием
+   текста: при прокрутке justify-content и text-align:center уводят левый
+   край формулы в отрицательные координаты, куда прокрутка не достаёт. */
+.leo-math {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.leo-math > .katex-display {
+  /* flex:none — иначе флекс сжимал бы формулу вместо того, чтобы отдать её
+     переполнение прокрутке. */
+  flex: none;
+  margin: 0 auto;
+}
+
+/* Кнопки шапки Leo, которые нужны только на одном классе экранов. */
+.leo-narrow-only {
+  display: none;
+}
+
+/* Leo на телефоне — во весь экран, как отдельное приложение переписки.
+
+   Медиазапрос, а не `@container app`: панель лежит снаружи `.app` (см.
+   выше, почему), и контейнерный запрос до неё не доходит. Прежнее правило
+   было написано именно так и не срабатывало никогда — на телефоне открывалась
+   настольная карточка 400×620. Порог тот же, 760px: `.app` во всю ширину окна,
+   и ширина контейнера равна ширине окна.
+
+   Высота — из `visualViewport` (`useVisualViewport`), а не из `100dvh`:
+   клавиатура не сжимает окно, а наезжает на него, и поле ввода уходило бы под
+   неё. `100dvh` остаётся запасным значением до первого замера. */
+@media (max-width: 760px) {
+  .leo-wrap {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .fab-label {
+    display: none;
+  }
+
+  /* Под открытой панелью кнопке делать нечего: её не видно, а закрывает
+     крестик в шапке. */
+  .leo-wrap:has(.leo-panel) .leo-fab {
+    display: none;
+  }
+
+  .leo-panel {
+    position: fixed;
+    /* Сдвиг — через top, а не transform: transform занят анимацией
+       появления `.fu`, и её fill-mode both перебил бы его навсегда. */
+    top: var(--leo-vt, 0px);
+    left: 0;
+    width: 100% !important;
+    height: var(--leo-vh, 100dvh) !important;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    /* Высота меняется вслед за клавиатурой, и анимировать её — значит
+       отставать от неё. */
+    transition: none;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Меньше 16px — и Safari приближает страницу при фокусе на поле, после
+     чего панель «во весь экран» оказывается шире экрана. */
+  .leo-panel textarea {
+    font-size: 16px;
+  }
+
+  /* Палец — не курсор: 30px мало для попадания, берём 40px. */
+  .leo-hbtn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .leo-wide-only {
+    display: none;
+  }
+
+  .leo-narrow-only {
+    display: grid;
+  }
+}
+
+/* Пока переписка на весь экран, страница под ней не прокручивается: иначе
+   прокрутка, дошедшая до края ленты, уезжает в статью под панелью. */
+@media (max-width: 760px) {
+  html:has(.leo-panel) {
+    overflow: hidden;
+  }
+}
+
+/* Пока плашка о cookie на экране, плавающие кнопки уходят — но только на
+   узком экране.
+
+   Там нижний край один на всех: плашка занимает его во всю ширину, кнопка Leo
+   стоит в правом углу, кнопка «наверх» — в левом. Раньше плашку поднимали над
+   ними, и она висела посреди экрана, закрывая содержимое. Опущенная к краю,
+   она проходит ровно там, где стоят обе кнопки, а спорить за один угол двум
+   слоям нельзя. Уступает временное: плашка закрывается одним касанием и
+   больше не возвращается, а кнопки возвращаются вместе с её уходом.
+
+   `:has` на body, а не соседний селектор: порядок этих трёх слоёв в разметке
+   ничего не значит, и завязываться на него не стоит. */
+@media (max-width: 767px) {
+  body:has(.cookie-notice) .leo-wrap,
+  body:has(.cookie-notice) .scroll-top {
+    display: none;
+  }
+}
+
+/* То же и с панелью проигрывателя, по той же причине.
+
+   На узком экране она занимает нижний край во всю ширину, и кнопка Leo
+   вставала ровно поверх её правого конца — под ней оказывались «вести текст» и
+   «закрыть». Хуже всего было то, что панель после этого нечем было убрать:
+   слой, закрывающий собственную кнопку закрытия, читается как поломка.
+
+   Уступает снова не панель: она живёт только пока читатель слушает и уходит
+   по его же кнопке, а кнопки возвращаются вместе с ней. */
+@media (max-width: 767px) {
+  body:has(.aud-player) .leo-wrap,
+  body:has(.aud-player) .scroll-top {
+    display: none;
+  }
+}
+
+.fu {
+  animation: fade-up 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.lift {
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.lift:hover {
+  transform: translateY(-4px);
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    color-mix(in srgb, var(--color-text) 6%, var(--color-surface)) 50%,
+    var(--color-surface) 75%
+  );
+  background-size: 500px 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Типографика тела статьи — значения из прототипа, не из README:
+   при расхождении источник истины макет. :where даёт нулевую специфичность,
+   поэтому любое правило на конкретном элементе перебьёт эти.
+
+   Интерфейсные блоки внутри статьи (карточка товара) помечаются классом
+   .art-plain: заголовки, абзацы, списки и ссылки в них типографику текста
+   не наследуют. Правила лежат вне слоёв Tailwind и перебивали бы утилиты. */
+:where(.art-body) {
+  font-size: 20px;
+  line-height: 1.72;
+}
+:where(.art-body) h2 {
+  margin: 52px 0 18px;
+  font-family: var(--font-heading);
+  font-size: 34px;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  scroll-margin-top: 120px;
+}
+:where(.art-body) h3:not(:where(.art-plain *)) {
+  margin: 38px 0 14px;
+  font-family: var(--font-heading);
+  font-size: 25px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  scroll-margin-top: 120px;
+}
+:where(.art-body) p:not(:where(.art-plain *)) {
+  margin: 0 0 24px;
+}
+/* Лид — первый абзац текста: крупнее и плотнее остальных, как в прототипе. */
+:where(.art-body) > :first-child > p:first-child,
+:where(.art-body) > p:first-child {
+  font-size: 22px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+/* Акцент и подчёркивание — только ссылкам внутри самого текста. Реакции,
+   комментарии и «Читать дальше» лежат в той же колонке, но это навигация,
+   и в прототипе она выглядит как обычные элементы интерфейса. */
+:where(.art-body) :where(p, li, td, th, blockquote) a:not(:where(.art-plain *)) {
+  color: var(--color-accent-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:where(.art-body) ul:not(:where(.art-plain *)),
+:where(.art-body) ol:not(:where(.art-plain *)) {
+  margin: 0 0 28px;
+  padding-left: 22px;
+  list-style: revert;
+}
+:where(.art-body) li:not(:where(.art-plain *)) {
+  margin-bottom: 10px;
+}
+:where(.art-body) li:not(:where(.art-plain *)):last-child {
+  margin-bottom: 0;
+}
+/* Список задач — проверочный чек-лист в конце инструкций. Маркер списка здесь
+   лишний: его роль играет сам флажок, поэтому уходят и точка, и отступ под неё. */
+:where(.art-body) ul.contains-task-list {
+  padding-left: 0;
+  list-style: none;
+}
+:where(.art-body) li.task-list-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+:where(.art-body) input.task-list-item-checkbox {
+  flex: none;
+  /* Прижат к первой строке, а не к середине пункта: половина строк чек-листа
+     переносится на вторую строку, и флажок, выровненный по центру, уплывал бы
+     от начала текста. */
+  margin-top: 0.32em;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+:where(.art-body) blockquote {
+  margin: 40px 0;
+  padding: 28px 32px;
+  border-radius: 24px;
+  background: var(--color-surface);
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+:where(.art-body) pre:not(:where(.art-runnable *)) {
+  margin: 32px 0;
+  padding: 24px;
+  overflow: auto;
+  border-radius: 20px;
+  border: 1px solid var(--code-border);
+  background: var(--color-code-bg);
+  color: var(--code-text);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.65;
+}
+:where(.art-body) code:not(:where(.art-runnable *)) {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+/* Технические имена — пилюлей. В тексте они и так набраны третьей гарнитурой:
+   рядом с наборным шрифтом абзаца и заголовочным шрифтом врезки моноширинный
+   кусок выглядел просто сменой шрифта посреди фразы. Пилюля превращает его в
+   отдельный объект — это читается как «имя файла», а не как сбой набора.
+
+   Фон и рамка берутся подмешиванием цвета текста, а не готовым токеном
+   подложки: во врезке подложка совпадала с фоном самой пилюли, и вся заливка
+   пропадала. Подмешивание темнит то, на чём пилюля лежит, поэтому она видна
+   и на странице, и во врезке, и в обеих темах. */
+:where(.art-body) :not(pre) > code:not(:where(.art-runnable *)) {
+  padding: 0.12em 0.5em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 11%, transparent);
+  /* Длинные пути не должны распирать колонку на узком экране. */
+  overflow-wrap: anywhere;
+}
+/* Во врезке кегль крупный и заголовочный: моноширинный кусок в 0.86em рядом с
+   ним выглядит вставкой из другого материала. */
+:where(.art-body) blockquote :not(pre) > code {
+  font-size: 0.72em;
+}
+/* Ни рамки, ни скругления: в статьях половина иллюстраций — снимки
+   интерфейса, и любой радиус срезает им углы вместе с содержимым (у Airflow
+   в левом верхнем углу логотип, у остальных — края боковин). Картинка
+   показывается как есть. */
+:where(.art-body) img {
+  max-width: 100%;
+  height: auto;
+}
+:where(.art-body) .art-scroll {
+  margin: 0 0 32px;
+  overflow-x: auto;
+}
+:where(.art-body) table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+:where(.art-body) th {
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--color-divider);
+  font-family: var(--font-heading);
+  font-weight: 400;
+  text-align: left;
+}
+:where(.art-body) td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-divider);
+  text-align: left;
+}
+
+/* Мобильные метрики прототипа: тело 17px/1.7, H2 26px, код 12px, цитата 19px.
+   Считаются от ширины .app, а не окна, — как container queries в макете. */
+@container app (max-width: 760px) {
+  :where(.art-body) {
+    font-size: 18px;
+    line-height: 1.7;
+  }
+  :where(.art-body) h2 {
+    font-size: 26px;
+  }
+  :where(.art-body) h3:not(:where(.art-plain *)) {
+    font-size: 21px;
+  }
+  :where(.art-body) pre:not(:where(.art-runnable *)) {
+    font-size: 13px;
+  }
+  :where(.art-body) blockquote {
+    padding: 20px;
+    font-size: 20px;
+  }
+}
+
+/* Подсветка кода. Классы Pygments сопоставлены палитре из дизайн-пакета,
+   поэтому код перекрашивается вместе с темой. Номера строк рисует счётчик —
+   так они не попадают в буфер при копировании. */
+:where(.art-body) pre.codeblk {
+  counter-reset: line;
+  position: relative;
+  /* Отступ слева даёт сама колонка номеров: она участвует в потоке строки,
+     иначе при горизонтальной прокрутке длинной строки номера уезжают вместе
+     с кодом — они позиционировались абсолютно внутри прокручиваемого <pre>. */
+  padding-left: 0;
+}
+
+:where(.art-body) pre.codeblk .cl {
+  display: block;
+  counter-increment: line;
+}
+
+/* Пустая строка держит высоту генерируемым пробелом, а не текстовым узлом:
+   в буфер при копировании такой пробел не попадает. */
+:where(.art-body) pre.codeblk .cl:empty::after {
+  content: "\00a0";
+}
+
+:where(.art-body) pre.codeblk .cl::before {
+  content: counter(line);
+  /* sticky, а не absolute: номер остаётся у левого края видимой области,
+     пока длинная строка уезжает вбок. Фон закрывает проезжающий под ним код. */
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  display: inline-block;
+  width: 3.4rem;
+  padding-right: 0.8rem;
+  margin-right: 0.9rem;
+  border-right: 1px solid var(--code-gutter);
+  background: var(--color-code-bg);
+  text-align: right;
+  /* Приглушение — цветом, а не opacity: прозрачность распространилась бы и
+     на фон, и уезжающий код просвечивал бы сквозь номера. */
+  color: color-mix(in srgb, var(--code-text) 50%, transparent);
+  user-select: none;
+}
+
+/* Блок кода целиком: рамку, фон и отступ от текста несёт figure, а <pre>
+   внутри становится прозрачным — иначе рамка рисовалась бы дважды. */
+:where(.art-body) figure.codeblk-fig {
+  margin: 32px 0;
+  overflow: hidden;
+  border: 1px solid var(--code-border);
+  border-radius: 20px;
+  background: var(--color-code-bg);
+}
+
+:where(.art-body) figure.codeblk-fig > pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding-top: 12px;
+}
+
+/* Шапка блока: слева язык, справа кнопка копирования. */
+:where(.art-body) .codeblk-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 0 24px;
+}
+
+/* Кнопки прижаты вправо отступом, а не space-between: между языком и
+   счётчиком скрытых строк разрыва быть не должно. */
+:where(.art-body) .codeblk-tools {
+  margin-left: auto;
+}
+
+:where(.art-body) .codeblk-hidden {
+  display: none;
+  font-size: 14px;
+  opacity: 0.55;
+}
+
+/* Счётчик занимает всю свободную ширину шапки и центрируется в ней: язык
+   слева и пара кнопок справа примерно равны, так что середина текста
+   совпадает с серединой блока. */
+:where(.art-body) .codeblk-fig[data-collapsed] .codeblk-hidden {
+  display: block;
+  flex: 1;
+  text-align: center;
+}
+
+:where(.art-body) .codeblk-lang {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+:where(.art-body) .codeblk-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+:where(.art-body) .codeblk-fold,
+:where(.art-body) .codeblk-copy {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
+  color: var(--code-text);
+  opacity: 0.5;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    background 0.2s ease;
+}
+
+:where(.art-body) .codeblk-fold svg,
+:where(.art-body) .codeblk-copy svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Свёрнутый блок: код скрыт, а стрелки на кнопке расходятся — показывают,
+   что нажатие вернёт содержимое. */
+:where(.art-body) .codeblk-icon-unfold,
+:where(.art-body) .codeblk-fig[data-collapsed] .codeblk-icon-fold {
+  display: none;
+}
+
+:where(.art-body) .codeblk-fig[data-collapsed] .codeblk-icon-unfold {
+  display: block;
+}
+
+:where(.art-body) .codeblk-fig[data-collapsed] > pre {
+  display: none;
+}
+
+:where(.art-body) .codeblk-fig[data-collapsed] .codeblk-head {
+  padding-bottom: 12px;
+}
+
+/* Подтверждение — подмена иконки на галочку: подпись рядом с кнопкой мешала
+   бы коду и требовала места, которого в узкой колонке нет. */
+:where(.art-body) .codeblk-icon-done,
+:where(.art-body) .codeblk-copy[data-copied] .codeblk-icon-copy {
+  display: none;
+}
+
+:where(.art-body) .codeblk-copy[data-copied] .codeblk-icon-done {
+  display: block;
+  color: var(--color-accent-2-700);
+  animation: codeblk-copied 1.6s ease forwards;
+}
+
+:where(.art-body) .codeblk-fold:hover,
+:where(.art-body) .codeblk-copy:hover {
+  background: color-mix(in srgb, var(--code-text) 9%, transparent);
+  opacity: 1;
+}
+
+:where(.art-body) .codeblk-copy[data-copied] {
+  opacity: 1;
+}
+
+@keyframes codeblk-copied {
+  0%,
+  76% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Токены Pygments: ключевые слова, строки, числа, имена, комментарии.
+   Палитру делят код в статьях и блоки кода в панели Leo: подсветку и там,
+   и там считает Pygments на сервере, классы одни и те же. */
+:where(.art-body, .leo-code, .lab-code) .k,
+:where(.art-body, .leo-code, .lab-code) .kn,
+:where(.art-body, .leo-code, .lab-code) .kd,
+:where(.art-body, .leo-code, .lab-code) .kc,
+:where(.art-body, .leo-code, .lab-code) .kt,
+:where(.art-body, .leo-code, .lab-code) .ow,
+:where(.art-body, .leo-code, .lab-code) .bp {
+  color: var(--code-keyword);
+}
+:where(.art-body, .leo-code, .lab-code) .s,
+:where(.art-body, .leo-code, .lab-code) .s1,
+:where(.art-body, .leo-code, .lab-code) .s2,
+:where(.art-body, .leo-code, .lab-code) .sb,
+:where(.art-body, .leo-code, .lab-code) .sd,
+:where(.art-body, .leo-code, .lab-code) .se,
+:where(.art-body, .leo-code, .lab-code) .sr {
+  color: var(--code-string);
+}
+:where(.art-body, .leo-code, .lab-code) .m,
+:where(.art-body, .leo-code, .lab-code) .mi,
+:where(.art-body, .leo-code, .lab-code) .mf,
+:where(.art-body, .leo-code, .lab-code) .il,
+:where(.art-body, .leo-code, .lab-code) .na {
+  color: var(--code-number);
+}
+:where(.art-body, .leo-code, .lab-code) .nf,
+:where(.art-body, .leo-code, .lab-code) .nc,
+:where(.art-body, .leo-code, .lab-code) .nn {
+  color: var(--code-title);
+  font-weight: 700;
+}
+:where(.art-body, .leo-code, .lab-code) .c,
+:where(.art-body, .leo-code, .lab-code) .c1,
+:where(.art-body, .leo-code, .lab-code) .cm,
+:where(.art-body, .leo-code, .lab-code) .cs {
+  color: var(--code-comment);
+  font-style: italic;
+}
+:where(.art-body, .leo-code, .lab-code) .n,
+:where(.art-body, .leo-code, .lab-code) .nv,
+:where(.art-body, .leo-code, .lab-code) .nb {
+  color: var(--code-variable);
+}
+:where(.art-body, .leo-code, .lab-code) .nd,
+:where(.art-body, .leo-code, .lab-code) .cp {
+  color: var(--code-meta);
+}
+
+/* Палитра рисунка на странице входа.
+
+   Рисунок нарисован токенами, а не готовыми цветами: светлая тема повторяет
+   исходную гамму иллюстрации, тёмная переопределяет те же имена. Так одна
+   разметка обслуживает обе темы — и переключатель темы, и системную
+   настройку, о которой отдельный файл-картинка знать бы не смог.
+
+   Кожа героя вынесена отдельным токеном: в исходнике она была тёмной. */
+.auth-art {
+  --art-bg: #f2e6dc;
+  --art-paper: #ffffff;
+  --art-paper-2: #f7f1eb;
+  --art-shade: #e6d0be;
+  --art-outline: #e2a18d;
+  --art-outline-2: #bc8271;
+  --art-leaf: #8b865c;
+  --art-leaf-2: #776e42;
+  --art-accent: #d87355;
+  --art-warm: #efbc73;
+  --art-skin: #f3d7c1;
+  --art-ink: #363e44;
+  --art-ink-2: #40484c;
+  --art-shoe: #ffd092;
+  /* Белок глаза светлый в обеих темах: на тёмной «бумаге» глаз пропадал бы. */
+  --art-eye: #ffffff;
+}
+
+[data-theme="dark"] .auth-art {
+  --art-bg: #332e29;
+  --art-paper: #201f1d;
+  --art-paper-2: #262421;
+  --art-shade: #3a342e;
+  --art-outline: #6f4c3f;
+  --art-outline-2: #8a5f52;
+  --art-leaf: #96a06c;
+  --art-leaf-2: #7e7648;
+  --art-accent: #d87355;
+  --art-warm: #d9a35f;
+  --art-skin: #ecc9ae;
+  /* Волосы и техника: почти чёрный на тёмном фоне терялся, поэтому в тёмной
+     теме тон светлее — силуэт остаётся читаемым. */
+  --art-ink: #59636c;
+  --art-ink-2: #626c74;
+  --art-shoe: #e2b476;
+  --art-eye: #f6efe6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .auth-art {
+    --art-bg: #332e29;
+    --art-paper: #201f1d;
+    --art-paper-2: #262421;
+    --art-shade: #3a342e;
+    --art-outline: #6f4c3f;
+    --art-outline-2: #8a5f52;
+    --art-leaf: #96a06c;
+    --art-leaf-2: #7e7648;
+    --art-accent: #d87355;
+    --art-warm: #d9a35f;
+    --art-skin: #ecc9ae;
+    --art-ink: #59636c;
+    --art-ink-2: #626c74;
+    --art-shoe: #e2b476;
+    --art-eye: #f6efe6;
+  }
+}
+
+/* === Формулы в теле статьи ===============================================
+   KaTeX собирается на сервере, поэтому здесь только рамка вокруг выносной
+   формулы. Длинное выражение шире колонки текста, и без прокрутки оно
+   растягивало бы страницу — та же беда, что у широких таблиц. */
+:where(.art-body) .art-math {
+  display: flex;
+  margin: 22px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+:where(.art-body) .art-math > .katex-display {
+  /* flex:none — иначе флекс сжимает формулу вместо того, чтобы отдать
+     переполнение прокрутке. */
+  flex: none;
+  margin: 0 auto;
+  padding: 0 2px;
+}
+
+/* === Интерактивные блоки =================================================
+   Общая оболочка для виджетов статьи. Цвета берутся из токенов темы: в
+   прежнем блоге каждый виджет вёз собственную палитру и собственный разбор
+   тёмного режима, и они расходились с сайтом при каждой правке дизайна. */
+:where(.art-body) .gdw {
+  margin: 32px 0;
+  padding: 0;
+  border: 1px solid var(--color-divider);
+  border-radius: 20px;
+  background: var(--color-surface);
+}
+
+:where(.art-body) .gdw-plot {
+  padding: 14px 14px 0;
+}
+
+:where(.art-body) .gdw svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-divider);
+  border-radius: 12px;
+  background: var(--color-bg);
+}
+
+:where(.art-body) .gdw-grid line {
+  stroke: var(--color-divider);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .gdw-axes line {
+  stroke: color-mix(in srgb, var(--color-text) 34%, transparent);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .gdw-axes text {
+  fill: color-mix(in srgb, var(--color-text) 55%, transparent);
+  font-size: 13px;
+}
+
+:where(.art-body) .gdw-curve {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Отвес до оси: показывает, какому значению параметра отвечает точка. */
+:where(.art-body) .gdw-drop {
+  stroke: var(--color-accent);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Касательная — тот самый градиент, по знаку которого точка выбирает шаг. */
+:where(.art-body) .gdw-tangent {
+  stroke: var(--color-accent-2-600);
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .gdw-point {
+  fill: var(--color-accent);
+  stroke: var(--color-bg);
+  stroke-width: 2;
+}
+
+:where(.art-body) .gdw-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 14px;
+}
+
+:where(.art-body) .gdw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+:where(.art-body) .gdw-field label {
+  font-size: 14px;
+  opacity: 0.72;
+}
+
+:where(.art-body) .gdw-field label strong {
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+}
+
+:where(.art-body) .gdw select {
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-divider);
+  border-radius: 12px;
+  background: var(--color-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+}
+
+:where(.art-body) .gdw input[type="range"] {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-neutral-300);
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+:where(.art-body) .gdw-run {
+  min-height: 48px;
+  border: 1px solid var(--color-text);
+  border-radius: 12px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+:where(.art-body) .gdw-run:hover {
+  opacity: 0.85;
+}
+
+:where(.art-body) .gdw select:disabled,
+:where(.art-body) .gdw input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:where(.art-body) .gdw-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding: 14px;
+  border-top: 1px solid var(--color-divider);
+  font-size: 14px;
+  opacity: 0.72;
+}
+
+:where(.art-body) .gdw-info strong {
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+}
+
+@media (min-width: 640px) {
+  :where(.art-body) .gdw-controls {
+    padding: 20px;
+  }
+
+  :where(.art-body) .gdw-info {
+    justify-content: space-around;
+    padding: 16px 20px;
+  }
+}
+
+/* Локальные минимумы — те самые «ямы», о которых говорит текст статьи: спуск
+   садится в ближайшую, а не в самую глубокую. */
+:where(.art-body) .gdw-pit {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text) 45%, transparent);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+/* След точки. У дна шаги мельчают, и сгущение кружков показывает замедление
+   нагляднее любой подписи. */
+:where(.art-body) .gdw-trail {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  opacity: 0.5;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .gdw-trail-dot {
+  fill: var(--color-accent);
+  opacity: 0.45;
+}
+
+:where(.art-body) .gdw-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+:where(.art-body) .gdw-run {
+  flex: 1 1 180px;
+}
+
+:where(.art-body) .gdw-secondary {
+  flex: 1 1 100px;
+  min-height: 48px;
+  border: 1px solid var(--color-divider);
+  border-radius: 12px;
+  background: var(--color-bg);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+:where(.art-body) .gdw-secondary:hover:not(:disabled) {
+  opacity: 0.75;
+}
+
+:where(.art-body) .gdw-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Чем кончился спуск — это вывод опыта, а не служебное сообщение, поэтому
+   строка занимает место постоянно, а не всплывает поверх графика. */
+:where(.art-body) .gdw-outcome {
+  margin: 0;
+  padding: 12px 14px;
+  border-top: 1px solid var(--color-divider);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+:where(.art-body) .gdw-outcome[data-outcome="settled"] {
+  color: var(--color-accent-2-600);
+}
+
+:where(.art-body) .gdw-outcome[data-outcome="diverged"] {
+  color: var(--color-accent);
+}
+
+@media (min-width: 640px) {
+  :where(.art-body) .gdw-outcome {
+    padding: 14px 20px;
+  }
+}
+
+/* --- Поле комментария с живым форматированием ---
+   Редактируемая область не умеет показывать подсказку сама, поэтому пустое
+   поле рисует её псевдоэлементом. Заголовки и списки внутри поля выглядят
+   так же, как будут выглядеть в опубликованном комментарии, — иначе живое
+   форматирование не имело бы смысла. */
+.rich-field:empty::before {
+  content: attr(data-placeholder);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.rich-field {
+  max-height: 320px;
+  overflow-y: auto;
+  word-break: break-word;
+}
+
+.rich-field :where(h1, h2, h3) {
+  margin: 0.4em 0 0.2em;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.rich-field :where(h1) {
+  font-size: 19px;
+}
+
+.rich-field :where(h2) {
+  font-size: 17px;
+}
+
+.rich-field :where(h3) {
+  font-size: 15px;
+}
+
+.rich-field :where(ul, ol) {
+  margin: 0.3em 0;
+  padding-left: 1.4em;
+}
+
+.rich-field :where(ul) {
+  list-style: disc;
+}
+
+.rich-field :where(ol) {
+  list-style: decimal;
+}
+
+.rich-field :where(a) {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.rich-field :where(code) {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--color-surface);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9em;
+}
+
+/* Интерактивная лаборатория.
+
+   Редактор — два наложенных слоя: подсвеченный <pre> и прозрачная <textarea>
+   над ним. Метрики обоих обязаны совпадать до пикселя, иначе каретка уезжает
+   от текста, а колонка номеров — от строк.
+
+   Правила заданы через `.lab-editor` и потому весомее типографики статьи:
+   блок задания стоит внутри `.art-body`, а там `pre` получает свои отступы и
+   рамку, а вложенный `code` — кегль 0.86em. И то и другое ломало совпадение
+   слоёв, поэтому здесь переопределено всё, что задаёт статья, — включая
+   `code`, до которого селектор `.lab-code` в одиночку не дотягивался.
+
+   Классы Pygments у .lab-code те же, что у кода в статьях: палитра берётся
+   из темы сайта, и код в редакторе выглядит ровно как в материале. */
+.lab-editor .lab-code,
+.lab-editor .lab-code code,
+.lab-editor .lab-input,
+.lab-editor .lab-gutter {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: var(--lab-line);
+  letter-spacing: normal;
+  tab-size: 4;
+}
+
+/* Отступы держит один набор правил на оба слоя: развести их значит развести
+   текст с кареткой. Слева отступ даёт колонка номеров. */
+.lab-editor .lab-code,
+.lab-editor .lab-input {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: var(--lab-pad) 16px var(--lab-pad) 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow: visible;
+}
+
+/* Высоту полотна задаёт подсвеченный слой, и только он.
+
+   Раньше её задавал тот из слоёв, кто выше, а высоту поля ввода считает
+   браузер — сам, по числу строк в `rows`, и делает это по-разному. В Chrome
+   выходит ровно `rows` строк, в Safari больше, и разница копится на каждой:
+   под сотней строк вставленного кода набиралась пустая страница ниже
+   последней. Теперь поле вынуто из потока и растянуто по ячейке, а ячейку
+   меряет `<pre>`: в нём ровно столько строк, сколько их в коде, — редактор
+   дописывает недостающие пустыми. Внизу остаётся ровно столько места, сколько
+   занимает текст, и вычислять высоту никому не приходится. */
+.lab-editor .lab-input {
+  position: absolute;
+  inset: 0;
+}
+
+.lab-editor .lab-code {
+  color: var(--code-text);
+  pointer-events: none;
+}
+
+.lab-editor .lab-code code {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Текст прозрачный: видно нижний слой, а каретка и выделение — свои. */
+.lab-editor .lab-input {
+  color: transparent;
+  caret-color: var(--color-accent);
+  resize: none;
+  outline: none;
+}
+
+.lab-editor .lab-input::selection {
+  background: color-mix(in srgb, var(--color-accent) 28%, transparent);
+}
+
+.lab-editor .lab-gutter {
+  padding: 12px 10px 12px 14px;
+  color: color-mix(in srgb, var(--code-text) 45%, transparent);
+  border-right: 1px solid var(--code-gutter);
+  background: var(--color-code-bg);
+  text-align: right;
+  user-select: none;
+}
+
+.lab-editor {
+  /* Межстрочный интервал и отступ объявлены один раз: слои обязаны совпадать
+     до пикселя, и разойтись эти два числа не должны. */
+  --lab-line: 1.7;
+  --lab-pad: 12px;
+  background: var(--color-code-bg);
+  overflow: auto;
+}
+
+/* Вывод и таблицы результата делят типографику с редактором: это один и тот
+   же поток работы, и разнобой в кегле читается как разные инструменты. */
+.lab-out {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* Полоска доли выполненных проверок. Ширину задаёт inline-стиль — значение
+   считается в компоненте и в CSS попасть не может. */
+.lab-score {
+  transition: width 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-score {
+    transition: none;
+  }
+}
+
+/* Собственная типографика блока.
+
+   Блоки стоят в теле статьи, а `.art-body` задаёт своим потомкам кегль 20px и
+   межстрочный 1.72 — размер, рассчитанный на чтение прозы. Всё, чему в блоке
+   не задан размер явно, наследовало его и выглядело вдвое крупнее соседних
+   подписей. Блок — интерфейс, а не проза, поэтому он объявляет свой масштаб. */
+.lab-block {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+/* Вертикальные отступы абзацев и списков внутри блока обнуляются.
+
+   `.art-body` даёт своему `p` нижний отступ в 24 пункта — ритм прозы. Внутри
+   блока это ломало выравнивание: у флексовой строки центрируется внешняя
+   рамка элемента, и строка состояния с невидимым отступом снизу вставала на
+   двенадцать пунктов выше кнопок рядом. Расстояния в блоке задаёт раскладка,
+   а не поля элементов. Ячейка заметки объявляет свои отступы сама и стоит в
+   файле ниже, поэтому её этот сброс не касается.
+
+   Обнуляются только поля сверху и снизу. Сокращение `margin: 0` било и по
+   боковым — вместе с ними пропадало `margin-left: auto`, которым строка
+   состояния прижимается к правому краю панели: она уезжала обратно к
+   кнопкам. Утилиты Tailwind живут в слое и правилу без слоя проигрывают,
+   поэтому такой сброс их молча отменяет. */
+.lab-block :where(p, ul, ol, li, figure, blockquote, pre, table, h1, h2, h3, h4) {
+  margin-block: 0;
+}
+
+/* Оформление кода и таблиц из статьи внутри блока не действует.
+
+   `.art-body pre` — это рамка, скругление в двадцать пунктов, своя заливка и
+   отступ в двадцать четыре: оформление врезки в тексте. Панель вывода и
+   редактор — не врезки, у них своя оболочка, и чужое скругление делало из
+   результата ячейки коробку, не похожую ни на что рядом.
+
+   Отступ здесь задан значением, а не обнулён: утилиты Tailwind лежат в слое и
+   правилу без слоя проигрывают, поэтому `px-4` на панели вывода всё равно не
+   применился бы — от неё осталась бы либо чужая двадцатичетвёрка, либо ноль.
+   Свои отступы объявляют ячейка заметки и редактор: их правила стоят ниже и
+   специфичнее. */
+.lab-block :where(pre) {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: auto;
+}
+
+
+/* Текстовая ячейка ноутбука: markdown как в Colab.
+
+   Собственные правила нужны по той же причине, что и у редактора, — внутри
+   статьи заголовки и списки уже размечены под её ритм, а ячейка ноутбука
+   должна выглядеть заметкой, а не разделом материала. */
+.lab-md {
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.lab-md :where(h1, h2, h3, h4) {
+  margin: 0.6em 0 0.35em;
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight, 700);
+  line-height: 1.2;
+}
+
+.lab-md :where(h1) {
+  font-size: 24px;
+}
+.lab-md :where(h2) {
+  font-size: 20px;
+}
+.lab-md :where(h3) {
+  font-size: 17px;
+}
+.lab-md :where(h4) {
+  font-size: 15px;
+}
+
+.lab-md :where(p) {
+  margin: 0.5em 0;
+}
+
+.lab-md :where(ul, ol) {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+
+.lab-md :where(ul) {
+  list-style: disc;
+}
+.lab-md :where(ol) {
+  list-style: decimal;
+}
+
+.lab-md :where(li) {
+  margin: 0.15em 0;
+}
+
+/* Цитата в заметке — это цитата в заметке, а не выносная в статье: шрифт,
+   кегль и фон переопределяются целиком, иначе она приходит из `.art-body`
+   заголовочным начертанием в 24 пункта на плашке. */
+.lab-md :where(blockquote) {
+  margin: 0.6em 0;
+  padding: 0.1em 0 0.1em 0.9em;
+  border: 0;
+  border-left: 3px solid var(--color-divider);
+  border-radius: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  opacity: 0.8;
+}
+
+.lab-md :where(hr) {
+  margin: 1em 0;
+  border: 0;
+  border-top: 1px solid var(--color-divider);
+}
+
+.lab-md :where(pre) {
+  margin: 0.6em 0;
+  padding: 12px 14px;
+  overflow: auto;
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  background: var(--color-code-bg);
+  color: var(--code-text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.lab-md :where(pre) code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+.lab-md :where(table) {
+  margin: 0.6em 0;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.lab-md :where(th, td) {
+  padding: 5px 10px;
+  border: 1px solid var(--color-divider);
+  text-align: left;
+}
+
+.lab-md :where(th) {
+  font-weight: 700;
+  background: color-mix(in srgb, var(--color-surface) 60%, transparent);
+}
+
+.lab-md :where(a) {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lab-md :where(img) {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+/* === Урок «Понятие вектора» ================================================
+   Своих цветов и своих гарнитур здесь нет: и то и другое берётся из токенов
+   темы. Свобода потрачена на композицию.
+
+   Блок урока — не карточка со скруглением и тенью, а кадр на просмотровом
+   столе аниматора: слева перфорация, сверху кадровое окно с рисунком, снизу
+   экспозиционный лист. Экспозиционный лист — настоящий инструмент этой
+   профессии: разлинованная таблица, где на каждый кадр приходится строка со
+   значениями. Приборная панель блока устроена так же, поэтому подписи стоят
+   слева, числа прижаты вправо и набраны табличными цифрами: колонка цифр
+   должна читаться колонкой, иначе таблица перестаёт быть таблицей.
+
+   Перфорация нарисована градиентом, а не картинкой: семь блоков подряд
+   собираются ею в один предмет, и это единственное украшение, которое здесь
+   позволено. */
+
+:where(.art-body) .sw {
+  --sw-rhythm: 28px;
+  --sw-gate: color-mix(in srgb, var(--color-text) 4%, var(--color-bg));
+  --sw-hole: color-mix(in srgb, var(--color-text) 13%, var(--color-surface));
+
+  display: grid;
+  gap: 0;
+  margin: 34px 0;
+  padding-left: 26px;
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+  border-radius: 4px;
+  background: var(--color-surface);
+
+  /* Перфорация: две колонки скруглённых прямоугольников вдоль левого края.
+     Шаг совпадает с ритмом строк экспозиционного листа. */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 9px,
+    var(--sw-hole) 9px,
+    var(--sw-hole) 19px,
+    transparent 19px,
+    transparent 28px
+  );
+  background-repeat: no-repeat;
+  background-size: 9px 100%;
+  background-position: 9px 0;
+}
+
+/* --- Кадровое окно ------------------------------------------------------- */
+:where(.art-body) .sw-board {
+  padding: 14px 14px 0;
+}
+
+:where(.art-body) .sw-board svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-divider);
+  border-radius: 2px;
+  background: var(--sw-gate);
+}
+
+:where(.art-body) .sw-board-small {
+  padding: 0;
+}
+
+/* Перетаскивание пальцем не должно прокручивать страницу под ним. */
+:where(.art-body) .sw-board-live {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+:where(.art-body) .sw-grid line {
+  stroke: var(--color-divider);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .sw-axes line {
+  stroke: color-mix(in srgb, var(--color-text) 38%, transparent);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .sw-axes text {
+  fill: color-mix(in srgb, var(--color-text) 52%, transparent);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.art-body) .sw-axes .sw-axis-name {
+  fill: color-mix(in srgb, var(--color-text) 70%, transparent);
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* --- Стрелки и самолётик -------------------------------------------------- */
+:where(.art-body) .sw-arrow line {
+  stroke: currentcolor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .sw-arrow polygon {
+  fill: currentcolor;
+}
+
+:where(.art-body) .sw-arrow-ghosted line {
+  stroke-dasharray: 7 5;
+}
+
+:where(.art-body) .sw-arrow-dot {
+  fill: currentcolor;
+}
+
+:where(.art-body) .sw-arrow-label {
+  fill: currentcolor;
+  font-size: 15px;
+  font-style: italic;
+}
+
+:where(.art-body) .sw-craft-body {
+  fill: currentcolor;
+}
+
+/* Вторая половина фигуры — сгиб бумаги. Он темнее заливки, и только благодаря
+   ему у самолётика читается верх и низ, а значит и поворот. */
+:where(.art-body) .sw-craft-fold {
+  fill: color-mix(in srgb, var(--color-text) 45%, transparent);
+}
+
+:where(.art-body) .sw-craft-label {
+  fill: color-mix(in srgb, var(--color-text) 70%, transparent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* --- Роли цвета ----------------------------------------------------------- */
+:where(.art-body) .sw-ink {
+  color: var(--color-text);
+}
+
+:where(.art-body) .sw-accent {
+  color: var(--color-accent);
+}
+
+:where(.art-body) .sw-good {
+  color: var(--color-accent-2-500);
+}
+
+:where(.art-body) .sw-bad {
+  color: var(--color-danger);
+}
+
+:where(.art-body) .sw-dim {
+  color: color-mix(in srgb, var(--color-text) 40%, transparent);
+}
+
+:where(.art-body) .sw-ghost {
+  color: color-mix(in srgb, var(--color-text) 20%, transparent);
+}
+
+/* --- Экспозиционный лист --------------------------------------------------- */
+:where(.art-body) .sw-bar {
+  display: grid;
+  gap: 12px;
+  padding: 16px 14px;
+}
+
+:where(.art-body) .sw-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+/* Строка листа: подпись слева, значение справа, между ними волосяная линейка.
+   Числа табличные — колонка цифр обязана оставаться колонкой. */
+:where(.art-body) .sw-readout {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: var(--sw-rhythm);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-divider);
+  font-size: 15px;
+}
+
+:where(.art-body) .sw-readout > span {
+  color: color-mix(in srgb, var(--color-text) 66%, transparent);
+}
+
+:where(.art-body) .sw-readout > b {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+}
+
+:where(.art-body) .sw-readout-key > b {
+  color: var(--color-accent);
+  font-size: 17px;
+}
+
+/* --- Счётчики ------------------------------------------------------------- */
+:where(.art-body) .sw-stepper {
+  display: grid;
+  gap: 4px;
+}
+
+:where(.art-body) .sw-stepper-name {
+  color: color-mix(in srgb, var(--color-text) 66%, transparent);
+  font-size: 14px;
+}
+
+:where(.art-body) .sw-stepper-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+:where(.art-body) .sw-stepper-value {
+  min-width: 2.4ch;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: center;
+}
+
+:where(.art-body) .sw-round {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-divider);
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+:where(.art-body) .sw-round:hover:not(:disabled) {
+  border-color: var(--color-accent);
+}
+
+:where(.art-body) .sw-round:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --- Кнопки --------------------------------------------------------------- */
+:where(.art-body) .sw-btn {
+  padding: 9px 16px;
+  border: 1px solid var(--color-divider);
+  border-radius: 3px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+:where(.art-body) .sw-btn:hover:not(:disabled) {
+  border-color: var(--color-accent);
+}
+
+:where(.art-body) .sw-btn-solid {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+:where(.art-body) .sw-btn-solid:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-accent) 86%, var(--color-text));
+}
+
+:where(.art-body) .sw-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* --- Реплики -------------------------------------------------------------- */
+:where(.art-body) .sw-said,
+:where(.art-body) .sw-sticker {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+:where(.art-body) .sw-said-who,
+:where(.art-body) .sw-sticker-who {
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:where(.art-body) .sw-sticker {
+  padding: 10px 12px;
+  border-left: 3px solid var(--color-accent-2-400);
+  background: color-mix(in srgb, var(--color-accent-2-500) 9%, transparent);
+}
+
+/* --- Разбор --------------------------------------------------------------- */
+:where(.art-body) .sw-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--color-divider);
+  border-radius: 0 3px 3px 0;
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+:where(.art-body) .sw-note-good {
+  border-left-color: var(--color-accent-2-500);
+  background: color-mix(in srgb, var(--color-accent-2-500) 11%, transparent);
+}
+
+:where(.art-body) .sw-note-bad {
+  border-left-color: var(--color-danger);
+  background: color-mix(in srgb, var(--color-danger) 9%, transparent);
+}
+
+:where(.art-body) .sw-whys {
+  display: grid;
+  gap: 8px;
+}
+
+/* --- Задания -------------------------------------------------------------- */
+:where(.art-body) .sw-ask {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+:where(.art-body) .sw-opts,
+:where(.art-body) .sw-claims {
+  display: grid;
+  gap: 8px;
+}
+
+:where(.art-body) .sw-opt,
+:where(.art-body) .sw-claim {
+  padding: 12px 14px;
+  border: 1px solid var(--color-divider);
+  border-radius: 3px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+:where(.art-body) .sw-opt:hover:not(:disabled),
+:where(.art-body) .sw-claim:hover:not(:disabled) {
+  border-color: var(--color-accent);
+}
+
+:where(.art-body) .sw-opt-on {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 11%, transparent);
+}
+
+:where(.art-body) .sw-opt-right,
+:where(.art-body) .sw-claim-bad {
+  border-color: var(--color-accent-2-500);
+  background: color-mix(in srgb, var(--color-accent-2-500) 13%, transparent);
+}
+
+:where(.art-body) .sw-opt-wrong,
+:where(.art-body) .sw-claim-miss {
+  border-color: var(--color-danger);
+  background: color-mix(in srgb, var(--color-danger) 10%, transparent);
+}
+
+:where(.art-body) .sw-opt:disabled,
+:where(.art-body) .sw-claim:disabled {
+  cursor: default;
+}
+
+/* --- Числовой ответ -------------------------------------------------------- */
+:where(.art-body) .sw-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+:where(.art-body) .sw-slot {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+
+:where(.art-body) .sw-slot > span {
+  color: color-mix(in srgb, var(--color-text) 66%, transparent);
+}
+
+:where(.art-body) .sw-input {
+  width: 6.5ch;
+  padding: 8px 10px;
+  border: 1px solid var(--color-divider);
+  border-radius: 3px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+:where(.art-body) .sw-input:focus-visible {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+/* --- Полоска пройденного ----------------------------------------------------
+   Деления вырезаны маской, а не набраны узлами: у деления нет собственной
+   личности, кроме порядкового номера, и список из них держался бы на ключах
+   по индексу — то есть на единственном, что здесь и меняется. */
+:where(.art-body) .sw-track {
+  --sw-track-step: calc(100% / var(--sw-track-steps, 1));
+
+  max-width: 230px;
+  height: 4px;
+  background-color: var(--color-divider);
+  background-image: linear-gradient(
+    to right,
+    var(--color-accent) 0 calc(var(--sw-track-done, 0) * 100%),
+    transparent calc(var(--sw-track-done, 0) * 100%)
+  );
+
+  /* currentcolor означает здесь «непрозрачно»: в маске важна только альфа,
+     а собственного цвета в проекте вне дизайн-системы не заводят. */
+  mask-image: repeating-linear-gradient(
+    to right,
+    currentcolor 0,
+    currentcolor calc(var(--sw-track-step) - 4px),
+    transparent calc(var(--sw-track-step) - 4px),
+    transparent var(--sw-track-step)
+  );
+}
+
+/* --- Два кадра рядом и три вида --------------------------------------------- */
+:where(.art-body) .sw-pair,
+:where(.art-body) .sw-views {
+  display: grid;
+  gap: 10px;
+  padding: 14px 14px 0;
+}
+
+:where(.art-body) .sw-pair .sw-board,
+:where(.art-body) .sw-views .sw-board {
+  padding: 0;
+}
+
+:where(.art-body) .sw-pane {
+  display: grid;
+  gap: 6px;
+}
+
+:where(.art-body) .sw-pane-name {
+  color: color-mix(in srgb, var(--color-text) 66%, transparent);
+  font-size: 14px;
+}
+
+@media (width >= 620px) {
+  :where(.art-body) .sw-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  :where(.art-body) .sw-views {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --- Монтажный лист: карточки и корзины ------------------------------------- */
+:where(.art-body) .sw-ref {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  max-width: 190px;
+}
+
+:where(.art-body) .sw-ref-name,
+:where(.art-body) .sw-bin-name {
+  color: color-mix(in srgb, var(--color-text) 66%, transparent);
+  font-size: 14px;
+}
+
+:where(.art-body) .sw-ref .sw-board {
+  width: 100%;
+}
+
+:where(.art-body) .sw-tray,
+:where(.art-body) .sw-bin {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-height: 120px;
+  padding: 10px;
+  border: 1px dashed var(--color-divider);
+  border-radius: 3px;
+}
+
+:where(.art-body) .sw-bins {
+  display: grid;
+  gap: 10px;
+}
+
+:where(.art-body) .sw-bin-same {
+  border-color: color-mix(in srgb, var(--color-accent-2-500) 55%, transparent);
+}
+
+:where(.art-body) .sw-bin-other {
+  border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+
+:where(.art-body) .sw-bin-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:where(.art-body) .sw-card {
+  display: grid;
+  gap: 4px;
+  width: 128px;
+  padding: 6px;
+  border: 1px solid var(--color-divider);
+  border-radius: 3px;
+  background: var(--color-bg);
+  cursor: grab;
+  touch-action: none;
+}
+
+:where(.art-body) .sw-card-held {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+  cursor: grabbing;
+}
+
+:where(.art-body) .sw-card-good {
+  border-color: var(--color-accent-2-500);
+}
+
+:where(.art-body) .sw-card-bad {
+  border-color: var(--color-danger);
+}
+
+:where(.art-body) .sw-card-acts {
+  display: flex;
+  gap: 4px;
+}
+
+:where(.art-body) .sw-chip {
+  flex: 1;
+  padding: 4px 2px;
+  border: 1px solid var(--color-divider);
+  border-radius: 2px;
+  background: transparent;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+:where(.art-body) .sw-chip-on {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: var(--color-text);
+}
+
+:where(.art-body) .sw-card-why {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+@media (width >= 620px) {
+  :where(.art-body) .sw-bins {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* --- Обозначение вектора ----------------------------------------------------- */
+/* Черта над буквами — часть записи, а не выделение: AB и вектор AB значат
+   разное, и на этом различии стоит половина урока. */
+:where(.art-body) .sw-vec {
+  padding-top: 1px;
+  border-top: 1px solid currentcolor;
+  font-style: italic;
+}
+
+/* --- Доступность -------------------------------------------------------------- */
+:where(.art-body) .sw :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.art-body) .sw * {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* --- Озвучка статьи ---------------------------------------------------------
+   Подсветка звучащей фразы и полоса проигрывателя.
+
+   Пометки `data-s` стоят в разметке каждой статьи, озвучена она или нет: это
+   структурный указатель текста, а не часть проигрывателя. Поэтому по
+   умолчанию у них нет ни одного объявления — ни фона, ни отступов, ни
+   курсора: невидимый span не должен ни на пиксель менять набор текста. Всё
+   ниже включается только вместе с сеансом прослушивания. */
+
+/* Звучащая фраза.
+
+   Заливка полупрозрачная и без горизонтальных отступов. Прозрачная — чтобы
+   подсветка не зависела от подложки: под цитатой фон другой, и непрозрачный
+   цвет пришлось бы подбирать под каждый блок со своим фоном. Без отступов —
+   потому что погасить их можно только отрицательными полями, а тогда соседние
+   пометки перекрываются и прозрачная заливка в месте нахлёста красится
+   дважды: на границах курсива встают тёмные вертикальные палочки.
+
+   Цвет — второй акцент, оливковый: первый, охряный, занят ссылками, и
+   подсвеченная им фраза читалась бы как ссылка. */
+.art-body .aud-now {
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+  background: color-mix(in srgb, var(--color-accent-2) 42%, transparent);
+  transition: background-color 220ms ease;
+}
+
+/* Скругляются только внешние углы фразы.
+
+   Фраза с выделением внутри разложена на несколько пометок: «Он писал
+   <em>много</em> и быстро» — три пометки с одним номером. Скруглить каждую
+   значило бы поставить на стыках защемления вместо мягких краёв. Бэкенд
+   помечает место каждой пометки внутри фразы, и скругление достаётся первой
+   слева и последней справа; у цельной фразы пометки места нет вовсе — она и
+   начало, и конец.
+
+   `box-decoration-break` здесь не переопределяется, то есть остаётся `slice`:
+   у фразы, перенесённой на другую строку, скругление должно достаться началу
+   первой строки и концу последней, а не каждой строке по отдельности. Именно
+   это `slice` и делает — он считает разорванный перенос одной коробкой. */
+.art-body [data-s] {
+  border-radius: 6px;
+}
+
+.art-body [data-s][data-s-part="open"] {
+  border-radius: 6px 0 0 6px;
+}
+
+.art-body [data-s][data-s-part="mid"] {
+  border-radius: 0;
+}
+
+.art-body [data-s][data-s-part="close"] {
+  border-radius: 0 6px 6px 0;
+}
+
+/* Пока идёт прослушивание, по любой фразе можно щёлкнуть. Курсор и слабая
+   подложка на наведении — единственное, чем об этом сообщается: подчёркивать
+   полтысячи фраз значило бы сделать текст нечитаемым. */
+.art-body.aud-live [data-s] {
+  cursor: pointer;
+}
+
+/* Подсветка под курсором — только там, где курсор есть. На сенсорном экране
+   наведение подделывается касанием и остаётся висеть после него: читатель
+   ткнул в фразу, перемотка сработала, а фраза так и осталась подкрашенной —
+   рядом с настоящей подсветкой звучащей это читается как вторая. */
+@media (hover: hover) and (pointer: fine) {
+  .art-body.aud-live [data-s]:hover {
+    background: color-mix(in srgb, var(--color-accent-2) 20%, transparent);
+  }
+}
+
+/* Отступа снизу под панель здесь нет намеренно. Панель плавает над страницей,
+   и запас пришлось бы добавлять по нажатию — то есть двигать вёрстку уже
+   после того, как читатель на неё смотрит. Необходимости в этом нет: текст к
+   звучащей фразе подводится по центру экрана, а ниже статьи всегда лежат
+   автор, похожее и комментарии — перекрыть панель может подвал, но не текст. */
+
+@media (prefers-reduced-motion: reduce) {
+  .art-body .aud-now {
+    transition: none;
+  }
+}
+
+/* Ползунок перемотки — он же полоса прогресса.
+
+   Один элемент вместо «полоса плюс ползунок поверх»: `input[type=range]` сам
+   даёт роль, клавиатуру и озвучивание значения, а заливка рисуется из
+   свойства `--played`, которое движок пишет в каждом кадре. Два элемента
+   разъезжались бы на кадр при каждой перемотке. */
+.aud-track {
+  --played: 0%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.aud-track:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.aud-track::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--color-accent) var(--played),
+    color-mix(in srgb, var(--color-text) 14%, transparent) var(--played)
+  );
+}
+
+.aud-track::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--color-accent) var(--played),
+    color-mix(in srgb, var(--color-text) 14%, transparent) var(--played)
+  );
+}
+
+.aud-track::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -4px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.aud-track::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Панель встаёт по колонке текста статьи, а не по центру окна.
+
+   Левый край и ширину меряет движок у самого элемента статьи и кладёт в эти
+   свойства: повторять в CSS сетку из трёх колонок с отступами значило бы
+   завести вторую правду о вёрстке, которая разъедется при первой же правке
+   макета. Запасные значения работают там, где текста нет вовсе. */
+.aud-card {
+  width: var(--aud-width, min(680px, calc(100vw - 32px)));
+  margin-left: var(--aud-left, max(16px, calc((100vw - 680px) / 2)));
+}
+
+.aud-spin {
+  animation: spin 900ms linear infinite;
+}
+
+/* --- Доски статьи о метриках -------------------------------------------- */
+/* Четыре блока делят одну рамку: сцена, ручки, табло значений, вывод строкой.
+   Разметка у них разная — матрица, графики, облако точек, список выдачи, —
+   а сетка и отступы общие: читатель переходит от блока к блоку и не должен
+   каждый раз заново искать, где тут числа. */
+
+:where(.art-body) .mtb {
+  margin: 32px 0;
+  padding: 0;
+  border: 1px solid var(--color-divider);
+  border-radius: 20px;
+  background: var(--color-surface);
+}
+
+:where(.art-body) .mtb-stage {
+  padding: 16px 14px 0;
+}
+
+:where(.art-body) .mtb-plot {
+  margin: 0 0 12px;
+}
+
+:where(.art-body) .mtb-plot figcaption {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+:where(.art-body) .mtb svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-divider);
+  border-radius: 12px;
+  background: var(--color-bg);
+}
+
+/* Две квадратные кривые рядом на широком экране и друг под другом на узком:
+   сравнивать ROC и PR нужно взглядом, а не прокруткой. */
+:where(.art-body) .mtb-curves {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+
+:where(.art-body) .mtb-grid line {
+  stroke: var(--color-divider);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .mtb-axis {
+  stroke: color-mix(in srgb, var(--color-text) 34%, transparent);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .mtb-tick,
+:where(.art-body) .mtb svg text {
+  fill: color-mix(in srgb, var(--color-text) 58%, transparent);
+  font-size: 12px;
+}
+
+:where(.art-body) .mtb-curve {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Диагональ ROC и горизонталь PR — обе показывают случайную модель. Пунктир
+   один и тот же намеренно: это одна и та же точка отсчёта. */
+:where(.art-body) .mtb-chance {
+  stroke: color-mix(in srgb, var(--color-text) 40%, transparent);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 5;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .mtb-dot {
+  fill: var(--color-accent-2-600);
+  stroke: var(--color-bg);
+  stroke-width: 2;
+}
+
+:where(.art-body) .mtb-bar-positive {
+  fill: color-mix(in srgb, var(--color-accent) 70%, transparent);
+}
+
+:where(.art-body) .mtb-bar-negative {
+  fill: color-mix(in srgb, var(--color-text) 26%, transparent);
+}
+
+:where(.art-body) .mtb-threshold {
+  stroke: var(--color-accent-2-600);
+  stroke-width: 2.4;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .mtb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  opacity: 0.72;
+}
+
+:where(.art-body) .mtb-key::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+:where(.art-body) .mtb-key-positive::before {
+  background: color-mix(in srgb, var(--color-accent) 70%, transparent);
+}
+
+:where(.art-body) .mtb-key-negative::before {
+  background: color-mix(in srgb, var(--color-text) 26%, transparent);
+}
+
+:where(.art-body) .mtb-fit {
+  stroke: var(--color-accent);
+  stroke-width: 2.6;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Отрезок от наблюдения до прямой — это и есть ошибка, которую метрика
+   сворачивает в одно число. Рисуется тонким: их двенадцать. */
+:where(.art-body) .mtb-residual {
+  stroke: color-mix(in srgb, var(--color-text) 40%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .mtb-point {
+  fill: color-mix(in srgb, var(--color-text) 62%, transparent);
+}
+
+:where(.art-body) .mtb-point[data-spoiled] {
+  fill: var(--color-danger);
+}
+
+/* --- Матрица ошибок ----------------------------------------------------- */
+
+:where(.art-body) .mtb-matrix {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+:where(.art-body) .mtb-matrix th {
+  padding: 6px 8px;
+  font-weight: 500;
+  text-align: left;
+  opacity: 0.72;
+}
+
+:where(.art-body) .mtb-box {
+  padding: 4px;
+}
+
+:where(.art-body) .mtb-box label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  opacity: 0.66;
+}
+
+:where(.art-body) .mtb-box input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--color-divider);
+  border-radius: 10px;
+  background: var(--color-bg);
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Верные клетки и ошибочные подкрашены по-разному: читатель должен видеть
+   диагональ, не перечитывая подписи. */
+:where(.art-body) .mtb-box[data-kind="tp"] input,
+:where(.art-body) .mtb-box[data-kind="tn"] input {
+  border-color: color-mix(in srgb, var(--color-accent-2-600) 60%, transparent);
+}
+
+:where(.art-body) .mtb-box[data-kind="fp"] input,
+:where(.art-body) .mtb-box[data-kind="fn"] input {
+  border-color: color-mix(in srgb, var(--color-danger) 45%, transparent);
+}
+
+/* --- Выдача поиска ------------------------------------------------------ */
+
+:where(.art-body) .mtb-serp {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.art-body) .mtb-serp li {
+  display: grid;
+  grid-template-columns: 24px 1fr auto auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--color-divider);
+  font-size: 14px;
+}
+
+/* Всё, что ниже порога K, метрики не видят — и читатель тоже не должен
+   принимать это за часть оценки. */
+:where(.art-body) .mtb-serp li[data-cut] {
+  opacity: 0.4;
+}
+
+:where(.art-body) .mtb-serp-rank {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+
+:where(.art-body) .mtb-serp-title {
+  min-width: 0;
+}
+
+:where(.art-body) .mtb-serp-grade,
+:where(.art-body) .mtb-serp-gain {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--color-neutral-300);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.art-body) .mtb-serp li[data-grade="0"] .mtb-serp-grade {
+  opacity: 0.45;
+}
+
+:where(.art-body) .mtb-serp li[data-grade="3"] .mtb-serp-grade {
+  background: color-mix(in srgb, var(--color-accent-2-600) 45%, transparent);
+}
+
+:where(.art-body) .mtb-serp-move {
+  display: flex;
+  gap: 4px;
+}
+
+:where(.art-body) .mtb-serp-move button {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  background: var(--color-bg);
+  color: inherit;
+  cursor: pointer;
+  line-height: 1;
+}
+
+:where(.art-body) .mtb-serp-move button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* --- Ручки -------------------------------------------------------------- */
+
+:where(.art-body) .mtb-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 14px;
+}
+
+:where(.art-body) .mtb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+:where(.art-body) .mtb-field label {
+  font-size: 14px;
+  opacity: 0.72;
+}
+
+:where(.art-body) .mtb-field label strong {
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+}
+
+:where(.art-body) .mtb-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-accent);
+}
+
+:where(.art-body) .mtb-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+:where(.art-body) .mtb-presets-label {
+  font-size: 14px;
+  opacity: 0.72;
+}
+
+:where(.art-body) .mtb-presets button {
+  padding: 6px 12px;
+  border: 1px solid var(--color-divider);
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+:where(.art-body) .mtb-presets button[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+}
+
+/* --- Табло -------------------------------------------------------------- */
+
+:where(.art-body) .mtb-readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-divider);
+}
+
+:where(.art-body) .mtb-cell {
+  padding: 10px 12px;
+  background: var(--color-surface);
+}
+
+:where(.art-body) .mtb-cell dt {
+  font-size: 12px;
+  opacity: 0.66;
+}
+
+:where(.art-body) .mtb-cell dd {
+  margin: 2px 0 0;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.art-body) .mtb-cell[data-tone="lead"] dd {
+  color: var(--color-accent);
+}
+
+:where(.art-body) .mtb-cell[data-tone="warn"] dd {
+  color: var(--color-danger);
+}
+
+:where(.art-body) .mtb-hint {
+  margin: 3px 0 0;
+  font-size: 11px;
+  line-height: 1.35;
+  opacity: 0.55;
+}
+
+:where(.art-body) .mtb-verdict {
+  padding: 14px;
+  border-top: 1px solid var(--color-divider);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+:where(.art-body) .mtb-verdict[data-tone="warn"] {
+  border-left: 3px solid var(--color-danger);
+}
+
+:where(.art-body) .mtb-verdict[data-tone="good"] {
+  border-left: 3px solid var(--color-accent-2-600);
+}
+
+@media (min-width: 640px) {
+  :where(.art-body) .mtb-stage {
+    padding: 20px 20px 0;
+  }
+
+  :where(.art-body) .mtb-controls {
+    padding: 20px;
+  }
+
+  :where(.art-body) .mtb-curves {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  :where(.art-body) .mtb-verdict {
+    padding: 16px 20px;
+  }
+}
+
+/* --- Блок кода с запуском ------------------------------------------------ */
+/* Рисует его тот же компонент, что и блоки кода Leo. Своей вёрстки здесь нет,
+   есть только то, чем статья от чата отличается. */
+
+:where(.art-body) .art-runnable {
+  margin: 32px 0;
+}
+
+/* Высота кода в статье не ограничена. Потолок в 230px — свойство чата, где
+   блок живёт в пузыре реплики и не должен его распирать; в статье он обрезал
+   разбор на десятой строке, и остальное приходилось доскроливать в окошке
+   высотой в ладонь. */
+.art-runnable .codeblk {
+  max-height: none;
+}
+
+/* --- Доски о ближайших соседях ------------------------------------------ */
+/* Рамка, ручки и табло — общие с досками о метриках (`.mtb-*`). Своё здесь
+   только то, чего у тех не было: облако точек с классами, отрезки до соседей
+   и заливка границы решения. */
+
+/* Класс задаёт цвет, а не форму: точка остаётся точкой, и различать классы
+   по размеру пришлось бы тем, кто не различает цвета. Поэтому у соседей
+   вдобавок появляется обводка — признак, видимый независимо от цвета. */
+:where(.art-body) .knn-point[data-label="0"] {
+  fill: var(--color-accent);
+}
+
+:where(.art-body) .knn-point[data-label="1"] {
+  fill: var(--color-accent-2-600);
+}
+
+:where(.art-body) .knn-point[data-near] {
+  stroke: var(--color-text);
+  stroke-width: 2;
+}
+
+/* Отрезок до соседа — это и есть расстояние, которое считает алгоритм.
+   Пунктиром: сплошные линии на два десятка точек читаются как фигура. */
+:where(.art-body) .knn-link {
+  stroke: color-mix(in srgb, var(--color-text) 45%, transparent);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .knn-query {
+  fill: var(--color-danger);
+  stroke: var(--color-bg);
+  stroke-width: 2.5;
+}
+
+/* Заливка границы: прозрачность низкая намеренно — это фон, по которому
+   читают форму области, а не самостоятельная фигура. */
+:where(.art-body) .knn-cell {
+  stroke: none;
+}
+
+:where(.art-body) .knn-cell[data-label="0"] {
+  fill: color-mix(in srgb, var(--color-accent) 16%, transparent);
+}
+
+:where(.art-body) .knn-cell[data-label="1"] {
+  fill: color-mix(in srgb, var(--color-accent-2-600) 18%, transparent);
+}
+
+:where(.art-body) .knn-key-0::before {
+  background: var(--color-accent);
+}
+
+:where(.art-body) .knn-key-1::before {
+  background: var(--color-accent-2-600);
+}
+
+/* --- Пояснения к частям формулы ----------------------------------------- */
+/* Автор помечает кусок TeX как `\htmlData{note=…}`, KaTeX отдаёт его элементом
+   с `data-note`, а показывает пояснение `MathNotes`.
+
+   Плашка живёт в конце `<body>` и позиционируется фиксированно — иначе её
+   съедает обрезка. Выносная формула лежит в прокручиваемом блоке
+   (`overflow-x: auto` вынуждает вторую ось быть hidden), и всё, что всплывает
+   над строкой, срезается по его краю; внутри же KaTeX хватает собственных
+   позиционированных элементов, поэтому привязать плашку к самому блоку тоже
+   не выходит. Фиксированная позиция не зависит ни от того, ни от другого. */
+
+:where(.art-body) [data-note] {
+  cursor: help;
+  /* Подчёркивание точками — единственный намёк, что здесь что-то есть.
+     Цвет берётся у самого символа, чтобы не спорить с раскраской формулы. */
+  border-bottom: 1px dotted currentcolor;
+  outline-offset: 3px;
+}
+
+.math-note {
+  position: fixed;
+  z-index: 40;
+  max-width: min(340px, calc(100vw - 32px));
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.45;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.math-note[data-shown] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .math-note {
+    transition: none;
+  }
+}
+
+/* --- Цвета частей формулы ------------------------------------------------ */
+/* Автор помечает кусок TeX классом, а цвет живёт здесь, в теме. Вбитый в TeX
+   шестнадцатеричный цвет не пережил бы тёмную тему: KaTeX подставляет его в
+   `style`, и переменные оттуда не достать.
+
+   Ролей ровно четыре, и внутри одной статьи они держатся до конца; от статьи
+   к статье значение меняется. У ближайших соседей это «что классифицируем,
+   кто соседи, чем меряем, какие метки»; у градиентного спуска — «параметры,
+   градиент, скорость обучения, потери». Пятая роль сделала бы формулу
+   пёстрой, а не понятной, и четыре цвета на всю тему — потолок, за которым
+   читатель перестаёт их различать. */
+
+:where(.art-body) .f-query {
+  color: var(--color-danger);
+}
+
+:where(.art-body) .f-near {
+  color: var(--color-accent);
+}
+
+:where(.art-body) .f-dist {
+  color: var(--color-accent-2-600);
+}
+
+:where(.art-body) .f-label {
+  color: color-mix(in srgb, var(--color-text) 62%, var(--color-accent));
+}
+
+/* Цвет наследуется дочерними узлами KaTeX: они ставят свой `color` в style
+   только там, где цвет задан через TeX. */
+:where(.art-body) [class*="f-"] .mord,
+:where(.art-body) [class*="f-"] .mbin,
+:where(.art-body) [class*="f-"] .mrel {
+  color: inherit;
+}
+
+/* --- Перетаскиваемая точка ---------------------------------------------- */
+/* Элементом управления служит сам холст, а не точка на нём: так у него одна
+   роль и один фокус, а щелчок в любое место сразу ставит туда точку. Рука
+   вместо стрелки — единственный намёк, что здесь вообще что-то тянут. */
+
+:where(.art-body) svg[tabindex] {
+  cursor: grab;
+  touch-action: none;
+}
+
+:where(.art-body) svg[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* Фокус на холсте подсвечивает точку, а не обводит весь прямоугольник:
+   рамка вокруг графика ничего не сообщает о том, чем здесь управляют. */
+:where(.art-body) svg[tabindex]:focus-visible {
+  outline: none;
+}
+
+:where(.art-body) svg[tabindex]:focus-visible .knn-query {
+  stroke: var(--color-accent-2-600);
+  stroke-width: 4;
+}
+
+/* --- Карта соседей во всю ширину ---------------------------------------- */
+/* Белая подложка и рамка вокруг холста отнимали у карты по два десятка
+   пикселей с каждой стороны и ничего не сообщали: заливка границы сама по
+   себе очерчена и в рамке не нуждается. Карта выходит за подушку сцены и
+   упирается в края блока, наследуя его скругление сверху. */
+
+:where(.art-body) .knn-map {
+  margin: -16px -14px 0;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+}
+
+:where(.art-body) .knn-map svg {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Подпись под картой отбивается заметнее обычного: карта доходит до краёв
+   блока, и без отбивки легенда читается как её продолжение. */
+:where(.art-body) .knn-map + .mtb-legend {
+  margin-top: 16px;
+}
+
+@media (min-width: 640px) {
+  :where(.art-body) .knn-map {
+    margin: -20px -20px 0;
+  }
+}
+
+/* Граница известного на доске регрессии: правее неё выборки нет, и всё, что
+   модель там говорит, — повтор последнего, что она видела. */
+:where(.art-body) .knn-edge {
+  stroke: color-mix(in srgb, var(--color-danger) 55%, transparent);
+  stroke-width: 1.6;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+}
+
+/* --- Карты ландшафта потерь ---------------------------------------------- */
+/* Три доски статьи о градиентном спуске рисуют одно поле: линии уровня по
+   двум параметрам модели. Рамка, ручки и табло у них общие с досками о
+   метриках (`.mtb-*`), своё здесь только само поле и то, что по нему ездит.
+
+   Правила шага различаются и цветом, и штрихом одновременно. Палитра сайта
+   тёплая, охра и олива стоят близко, и четыре кривые одним только цветом
+   различались бы плохо — а читателю, не различающему цвета, не различались
+   бы вовсе. */
+
+:where(.art-body) .gd-ring path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text) 26%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .gd-frame rect {
+  fill: none;
+  stroke: var(--color-divider);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .gd-axis-label text {
+  fill: color-mix(in srgb, var(--color-text) 66%, transparent);
+  font-size: 13px;
+}
+
+:where(.art-body) .gd-tick text {
+  fill: color-mix(in srgb, var(--color-text) 52%, transparent);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Дно чаши — перекрестие, а не просто точка: точек на карте хватает, и цель
+   должна отличаться от них формой, а не оттенком. */
+:where(.art-body) .gd-bottom circle {
+  fill: none;
+  stroke: var(--color-accent-2-600);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .gd-bottom line {
+  stroke: var(--color-accent-2-600);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .gd-trail {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Стрелка вверх по склону сплошная, шаг — пунктиром той же длины штриха:
+   это одна и та же прямая, пройденная в разные стороны. */
+:where(.art-body) .gd-uphill line {
+  stroke: var(--color-danger);
+  stroke-width: 2.4;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .gd-uphill polygon {
+  fill: var(--color-danger);
+}
+
+:where(.art-body) .gd-step line {
+  stroke: var(--color-accent-2-600);
+  stroke-width: 2.4;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .gd-step polygon {
+  fill: var(--color-accent-2-600);
+}
+
+:where(.art-body) .gd-key-up::before {
+  background: var(--color-danger);
+}
+
+:where(.art-body) .gd-key-step::before {
+  background: var(--color-accent-2-600);
+}
+
+:where(.art-body) .gd-start {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text) 45%, transparent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .gd-here {
+  fill: var(--color-accent);
+  stroke: var(--color-bg);
+  stroke-width: 2.5;
+}
+
+:where(.art-body) svg[tabindex]:focus-visible .gd-here {
+  stroke: var(--color-accent-2-600);
+  stroke-width: 4;
+}
+
+/* Забег правил шага: цвет плюс штрих. Имена режимов батча (`full`, `mini`,
+   `sgd`) делят разметку с именами правил намеренно — на второй доске то же
+   поле и та же легенда, и заводить для неё вторую палитру значило бы, что
+   одинаковые на вид линии означают разное. */
+:where(.art-body) .gd-race {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .gd-race[data-method="plain"],
+:where(.art-body) .gd-race[data-method="full"] {
+  stroke: color-mix(in srgb, var(--color-text) 62%, transparent);
+}
+
+:where(.art-body) .gd-race[data-method="momentum"],
+:where(.art-body) .gd-race[data-method="mini"] {
+  stroke: var(--color-accent);
+  stroke-dasharray: 7 4;
+}
+
+:where(.art-body) .gd-race[data-method="nesterov"],
+:where(.art-body) .gd-race[data-method="sgd"] {
+  stroke: var(--color-accent-2-600);
+  stroke-dasharray: 2 3;
+}
+
+:where(.art-body) .gd-race[data-method="adam"] {
+  stroke: var(--color-danger);
+  stroke-dasharray: 11 3 2 3;
+}
+
+:where(.art-body) .gd-racer {
+  stroke: var(--color-bg);
+  stroke-width: 2;
+}
+
+:where(.art-body) .gd-racer[data-method="plain"],
+:where(.art-body) .gd-racer[data-method="full"] {
+  fill: color-mix(in srgb, var(--color-text) 62%, transparent);
+}
+
+:where(.art-body) .gd-racer[data-method="momentum"],
+:where(.art-body) .gd-racer[data-method="mini"] {
+  fill: var(--color-accent);
+}
+
+:where(.art-body) .gd-racer[data-method="nesterov"],
+:where(.art-body) .gd-racer[data-method="sgd"] {
+  fill: var(--color-accent-2-600);
+}
+
+:where(.art-body) .gd-racer[data-method="adam"] {
+  fill: var(--color-danger);
+}
+
+:where(.art-body) .gd-key[data-method="plain"]::before,
+:where(.art-body) .gd-key[data-method="full"]::before {
+  background: color-mix(in srgb, var(--color-text) 62%, transparent);
+}
+
+:where(.art-body) .gd-key[data-method="momentum"]::before,
+:where(.art-body) .gd-key[data-method="mini"]::before {
+  background: var(--color-accent);
+}
+
+:where(.art-body) .gd-key[data-method="nesterov"]::before,
+:where(.art-body) .gd-key[data-method="sgd"]::before {
+  background: var(--color-accent-2-600);
+}
+
+:where(.art-body) .gd-key[data-method="adam"]::before {
+  background: var(--color-danger);
+}
+
+/* Карта во всю ширину блока — по тем же причинам, что и карта соседей:
+   линии уровня сами по себе очерчены и в рамке не нуждаются, а двадцать
+   пикселей подложки с каждой стороны у квадратного холста заметны. */
+:where(.art-body) .gd-map {
+  margin: -16px -14px 0;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+}
+
+:where(.art-body) .gd-map svg {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+:where(.art-body) .gd-map + .mtb-legend {
+  margin-top: 16px;
+}
+
+@media (min-width: 640px) {
+  :where(.art-body) .gd-map {
+    margin: -20px -20px 0;
+  }
+}
+
+/* Ряд кнопок доски: те же на вид, что заготовки, но без подписи слева. */
+:where(.art-body) .gd-buttons {
+  gap: 8px;
+}
+
+/* Подпись к карте живёт снаружи неё, а не внутри `<figcaption>`.
+   Карта выходит за подушку сцены отрицательными полями, и подпись уезжала бы
+   вместе с ней — левый край текста срезало границей блока. */
+:where(.art-body) .mtb-caption {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+/* Карта, за ней подпись следующей картинки: без отбивки вторая подпись
+   читается как продолжение первой. */
+:where(.art-body) .gd-map + .mtb-caption {
+  margin-top: 18px;
+}
+
+/* --- Доски о линейной регрессии ------------------------------------------ */
+/* Рамка, ручки и табло общие с досками о метриках (`.mtb-*`). Своё здесь
+   только то, чего у тех не было: квадраты остатков, две прямые под разными
+   функциями потерь и облако оценок коэффициентов. */
+
+/* Квадрат остатка — это буквально квадрат со стороной в длину промаха, и
+   площадь у него та самая, которую метод уменьшает. Заливка слабая: их
+   двенадцать, они перекрываются, и насыщенный цвет превратил бы график в
+   сплошное пятно. Обводка при этом нужна — по ней видно, где чей. */
+:where(.art-body) .lr-square {
+  fill: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  stroke: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .lr-residual {
+  stroke: color-mix(in srgb, var(--color-text) 45%, transparent);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .lr-line {
+  stroke: var(--color-accent);
+  stroke-width: 2.6;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Две прямые по одним и тем же точкам различаются и цветом, и штрихом:
+   палитра тёплая, и одного цвета для надёжного различения мало. */
+:where(.art-body) .lr-line[data-loss="squares"] {
+  stroke: var(--color-accent);
+}
+
+:where(.art-body) .lr-line[data-loss="absolute"] {
+  stroke: var(--color-accent-2-600);
+  stroke-dasharray: 8 5;
+}
+
+:where(.art-body) .lr-key-squares::before {
+  background: var(--color-accent);
+}
+
+:where(.art-body) .lr-key-absolute::before {
+  background: var(--color-accent-2-600);
+}
+
+:where(.art-body) .lr-point {
+  fill: color-mix(in srgb, var(--color-text) 62%, transparent);
+  stroke: var(--color-bg);
+  stroke-width: 1.5;
+}
+
+/* Точка, которую тянет читатель. Крупнее прочих и в цвете опасности: по ней
+   и видно, что одно наблюдение способно увести всю прямую. */
+:where(.art-body) .lr-loose {
+  fill: var(--color-danger);
+  stroke: var(--color-bg);
+  stroke-width: 2.5;
+}
+
+:where(.art-body) svg[tabindex]:focus-visible .lr-loose {
+  stroke: var(--color-accent-2-600);
+  stroke-width: 4;
+}
+
+/* Квартет Анскомба: четыре квадратных панели, по две в ряд на широком экране. */
+@media (min-width: 560px) {
+  :where(.art-body) .lr-quartet {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Облако оценок коэффициентов. Точек шестьдесят, и они обязаны читаться как
+   облако, а не как набор фигур, — отсюда мелкий радиус и прозрачность. */
+:where(.art-body) .lr-draw {
+  fill: color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+:where(.art-body) .lr-truth circle {
+  fill: none;
+  stroke: var(--color-accent-2-600);
+  stroke-width: 2.4;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .lr-truth line {
+  stroke: var(--color-accent-2-600);
+  stroke-width: 2.4;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Прямая постоянной суммы коэффициентов: вдоль неё данные почти не различают
+   решения, и именно вдоль неё вытягивается облако. */
+:where(.art-body) .lr-sum {
+  stroke: var(--color-danger);
+  stroke-width: 1.6;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .lr-key-draw::before {
+  background: color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+:where(.art-body) .lr-key-truth::before {
+  background: var(--color-accent-2-600);
+}
+
+:where(.art-body) .lr-key-sum::before {
+  background: var(--color-danger);
+}
+
+/* --- Доски, перенесённые с прежней площадки ------------------------------ */
+/* Шесть интерактивных блоков старой статьи о линейной регрессии переписаны
+   родными досками. Классы ниже — то, чего не было у прежних четырёх. */
+
+/* Прогноз для новой квартиры: два отрезка до точки на прямой. Пунктиром,
+   потому что это не данные и не модель, а заданный вопрос. */
+:where(.art-body) .lr-ask line {
+  stroke: var(--color-accent-2-600);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .lr-ask circle {
+  fill: var(--color-accent-2-600);
+  stroke: var(--color-bg);
+  stroke-width: 2;
+}
+
+/* За краем данных ответ формально есть, а оснований под ним нет — и цвет
+   у него поэтому тот же, каким размечено всё остальное сомнительное. */
+:where(.art-body) .lr-ask[data-outside] line {
+  stroke: var(--color-danger);
+}
+
+:where(.art-body) .lr-ask[data-outside] circle {
+  fill: var(--color-danger);
+}
+
+/* Поле, куда щелчком ставят точки. Прицел вместо стрелки — единственный
+   намёк на то, что по холсту вообще можно щёлкать. */
+:where(.art-body) .lr-canvas {
+  cursor: crosshair;
+}
+
+/* Окружность до преобразования и то, во что она превратилась. */
+:where(.art-body) .lr-circle {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text) 34%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .lr-ellipse {
+  fill: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Растяжение — единственное действие, которое искажает форму, и цвет у него
+   свой: по нему и видно, где в разложении живёт обусловленность. */
+:where(.art-body) .lr-ellipse[data-stage="2"] {
+  fill: color-mix(in srgb, var(--color-danger) 10%, transparent);
+  stroke: var(--color-danger);
+}
+
+:where(.art-body) .lr-ellipse[data-stage="1"],
+:where(.art-body) .lr-ellipse[data-stage="3"] {
+  fill: color-mix(in srgb, var(--color-accent-2-600) 12%, transparent);
+  stroke: var(--color-accent-2-600);
+}
+
+/* Две группы квартир: с балконом и без. Цвет плюс штрих у прямых — палитра
+   тёплая, и одного цвета для надёжного различения мало. */
+:where(.art-body) .lr-point[data-group="1"] {
+  fill: var(--color-accent-2-600);
+}
+
+:where(.art-body) .lr-line[data-group="1"] {
+  stroke: var(--color-accent-2-600);
+  stroke-dasharray: 8 5;
+}
+
+:where(.art-body) .lr-key-no::before {
+  background: color-mix(in srgb, var(--color-text) 62%, transparent);
+}
+
+:where(.art-body) .lr-key-yes::before {
+  background: var(--color-accent-2-600);
+}
+
+/* Прицел на поле точек: он же — то, чем доску проходят без мыши. */
+:where(.art-body) .lr-cursor line {
+  stroke: color-mix(in srgb, var(--color-text) 45%, transparent);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+:where(.art-body) .lr-canvas:focus-visible .lr-cursor line {
+  stroke: var(--color-accent-2-600);
+  stroke-width: 2.4;
+}
+
+/* Окно входа (features/auth/components/AuthDialog.tsx).
+
+   Сам dialog — прозрачный слой во весь экран, окно центрируется внутри него.
+   Так клик мимо окна попадает в кнопку-подложку, а не в пустоту, и окно
+   прокручивается целиком на низком экране, не вылезая за края.
+
+   Сервер отдаёт окно открытым, но не модальным: без скрипта у него нет
+   ::backdrop, и затемнение рисует сам слой. После загрузки окно
+   переоткрывается модально, и затемнение берёт на себя ::backdrop. */
+.auth-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  overflow-y: auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overscroll-behavior: contain;
+}
+
+.auth-dialog:not([open]) {
+  display: none;
+}
+
+.auth-dialog:not(:modal),
+.auth-dialog::backdrop {
+  background: color-mix(in srgb, #1d1c1a 52%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+/* Страница под модальным окном не прокручивается. */
+:root:has(.auth-dialog:modal) {
+  overflow: hidden;
+}
+
+.auth-dialog:modal .auth-panel {
+  animation: auth-rise 0.42s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.auth-dialog::backdrop {
+  animation: auth-fade 0.3s ease both;
+}
+
+/* Смена шага: новый экран проявляется на месте прежнего, без сдвига окна. */
+.auth-step {
+  animation: auth-fade 0.28s ease both;
+}
+
+@keyframes auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes auth-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

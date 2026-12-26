@@ -1,0 +1,96 @@
+/** Словарь интерфейса, раздел: настройки и отписка от дайджеста. */
+
+export const ru = {
+  settingsTab: "Настройки",
+  setDigest: "Дайджест на почту",
+  setDigestHint: "Одно письмо в неделю",
+  setReplies: "Уведомления об ответах",
+  setRepliesHint: "Ответы, оценки ваших реплик и реакции на ваши материалы",
+  setSystemTheme: "Тема как в системе",
+  setSystemThemeHint: "Переключается автоматически ночью",
+  setFeed: "Персональная лента",
+  setFeedHint: "Рекомендации по вашим прочтениям",
+
+  // --- Настройки ---
+  settingsLead:
+    "Как сайт ведёт себя лично с вами: оформление, письма, рекомендации и приватность.",
+  groupInterface: "Интерфейс",
+  groupNotifications: "Уведомления",
+  groupContent: "Контент",
+  groupPrivacy: "Приватность",
+  setTheme: "Тема",
+  setThemeHint: "Светлая, тёмная или как в системе",
+  themeLight: "Светлая",
+  themeDark: "Тёмная",
+  themeSystem: "Как в системе",
+  setLanguage: "Язык",
+  setLanguageHint: "На нём приходят письма и открывается сайт",
+  setTimezone: "Часовой пояс",
+  setTimezoneHint: "По нему считается время писем",
+  setDigestWhen: "Когда присылать дайджест",
+  setDigestWhenHint: "День и час по вашему поясу",
+  setDigestDay: "День недели",
+  setDigestHour: "Час",
+  weekdays: "Понедельник,Вторник,Среда,Четверг,Пятница,Суббота,Воскресенье",
+  setReplyEmails: "Письма об ответах",
+  setReplyEmailsHint: "То же, но на почту",
+  setFeedExplain:
+    "Мы смотрим, что вы читали и дочитывали, что сохранили и на что реагировали. Выключите — и лента станет общей: популярное и свежее. Собранное останется, но перестанет использоваться.",
+  setProfilePublic: "Публичный профиль",
+  setProfilePublicHint: "Имя и «о себе» видны на странице автора",
+  settingsFailed: "Не удалось сохранить настройку",
+
+  // --- Отписка от дайджеста ---
+  unsubTitle: "Отписка от дайджеста",
+  unsubWorking: "Отписываем…",
+  unsubDone: "Готово: еженедельное письмо больше не придёт. Остальные письма — подтверждение адреса, вход, ответы на комментарии — приходят по-прежнему и настраиваются в кабинете.",
+  unsubFailed: "Ссылка не сработала. Выключить дайджест можно в настройках кабинета.",
+  unsubSettings: "Настройки писем",
+} as const;
+
+export const en: Record<keyof typeof ru, string> = {
+  settingsTab: "Settings",
+  setDigest: "Email digest",
+  setDigestHint: "One letter a week",
+  setReplies: "Reply notifications",
+  setRepliesHint: "Replies, likes on your comments and reactions to your posts",
+  setSystemTheme: "Follow system theme",
+  setSystemThemeHint: "Switches automatically at night",
+  setFeed: "Personal feed",
+  setFeedHint: "Recommendations based on your reading",
+
+  // --- Settings ---
+  settingsLead: "How the site behaves with you: looks, letters, recommendations and privacy.",
+  groupInterface: "Interface",
+  groupNotifications: "Notifications",
+  groupContent: "Content",
+  groupPrivacy: "Privacy",
+  setTheme: "Theme",
+  setThemeHint: "Light, dark or follow the system",
+  themeLight: "Light",
+  themeDark: "Dark",
+  themeSystem: "System",
+  setLanguage: "Language",
+  setLanguageHint: "Letters and the site come in this language",
+  setTimezone: "Time zone",
+  setTimezoneHint: "Letter times are counted in it",
+  setDigestWhen: "When to send the digest",
+  setDigestWhenHint: "Day and hour in your own time zone",
+  setDigestDay: "Day of the week",
+  setDigestHour: "Hour",
+  weekdays: "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday",
+  setReplyEmails: "Reply emails",
+  setReplyEmailsHint: "The same, but to your inbox",
+  setFeedExplain:
+    "We look at what you read and finished, what you saved and reacted to. Turn it off and the feed becomes the common one: popular and fresh. What is collected stays, but stops being used.",
+  setProfilePublic: "Public profile",
+  setProfilePublicHint: "Your name and «about» show on the author page",
+  settingsFailed: "Could not save the setting",
+
+  // --- Digest unsubscribe ---
+  unsubTitle: "Digest unsubscribe",
+  unsubWorking: "Unsubscribing…",
+  unsubDone: "Done: the weekly letter will not arrive again. Other letters — address confirmation, sign-in, replies to your comments — still come and are configured in your account.",
+  unsubFailed: "The link did not work. You can turn the digest off in your account settings.",
+  unsubSettings: "Letter settings",
+};

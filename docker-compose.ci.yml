@@ -1,0 +1,61 @@
+# Наложение для CI: тот же стек, но на голом HTTP и под адресом localhost.
+#
+# Отдельный файл, а не ветка в основном compose: боевая конфигурация не должна
+# знать про CI, а CI обязан поднимать ровно тот же стек, включая Caddy. Без
+# прокси в пути запроса контракты проверяют маршруты, которых снаружи нет —
+# именно так продовый robots.txt год пролежал перехваченным.
+services:
+  caddy:
+    volumes:
+      - ./deploy/Caddyfile.ci:/etc/caddy/Caddyfile:ro
+      - ./deploy/caddy-site.conf:/etc/caddy/site.conf:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  web:
+    build:
+      args:
+        # Адрес попадает в canonical и hreflang на этапе сборки. Оставить здесь
+        # боевой домен — значит проверять контракт «canonical == адрес запроса»
+        # против заведомо чужого адреса.
+        NEXT_PUBLIC_SITE_URL: http://localhost
+    environment:
+      NEXT_PUBLIC_SITE_URL: http://localhost
+
+  api:
+    environment:
+      # Карта сайта и robots.txt печатают абсолютные адреса: они обязаны
+      # совпадать с тем хостом, по которому их спрашивают.
+      SITE_URL: http://localhost
+      # Явно, а не по умолчанию: контракт CI проверяет, что нерабочий хост
+      # закрыт целиком, и это должно быть видно в конфигурации, а не выведено
+      # из значения по умолчанию.
+      ALLOW_INDEXING: "false"
+      # Ключ задан нарочно: гейт G-01 проверяет, что нерабочий хост не
+      # отдаёт файл ключа даже тогда, когда ключ в окружении есть. Значение
+      # учебное и нигде больше не используется.
+      INDEXNOW_KEY: ci-indexnow-check-key
+      # Пороги ослаблены: контрактные проверки идут пачкой из одного адреса и
+      # упёрлись бы в боевой лимит, ничего при этом не проверив. Сам механизм
+      # ограничения частоты проверяется тестами против настоящего Redis.
+      RATE_LIMIT_GLOBAL_PER_MINUTE: "100000"
+      RATE_LIMIT_SEARCH_PER_MINUTE: "100000"
+      RATE_LIMIT_WRITE_PER_MINUTE: "100000"
+      RATE_LIMIT_EVENTS_PER_MINUTE: "100000"
+      RATE_LIMIT_LEO_PER_MINUTE: "100000"
+
+  # Наблюдаемость и копии в CI не поднимаются: они не участвуют в контрактах,
+  # а образы стоят минут сборки. Профиль оставляет их выключенными по
+  # умолчанию и включаемыми там, где нужно.
+  prometheus:
+    profiles: [monitoring]
+  alertmanager:
+    profiles: [monitoring]
+  blackbox:
+    profiles: [monitoring]
+  node-exporter:
+    profiles: [monitoring]
+  postgres-exporter:
+    profiles: [monitoring]
+  backup:
+    profiles: [backup]

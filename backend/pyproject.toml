@@ -1,0 +1,254 @@
+[project]
+name = "shakhbanov-api"
+version = "0.1.0"
+description = "AI-first блог shakhbanov.org: API, RecSys и агент Leo"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]",
+    "pydantic",
+    "pydantic-settings",
+    "sqlalchemy[asyncio]",
+    "asyncpg",
+    "alembic",
+    "redis",
+    "nats-py",
+    "taskiq",
+    "taskiq-redis",
+    "taskiq-nats",
+    "taskiq-fastapi",
+    "qdrant-client",
+    "httpx",
+    "structlog",
+    "pyjwt",
+    "pwdlib[argon2]",
+    "aioboto3",
+    "python-slugify",
+    "markdown-it-py[linkify,plugins]",
+    "numpy",
+    # Обмен датафреймами с песочницей. API готовит поток Arrow, песочница его
+    # читает: числа и даты доезжают типами, а не строками из JSON.
+    "pyarrow",
+    "onnxruntime",
+    "opentelemetry-sdk",
+    "opentelemetry-exporter-otlp",
+    "opentelemetry-instrumentation-fastapi",
+    "opentelemetry-instrumentation-sqlalchemy",
+    "opentelemetry-instrumentation-redis",
+    "opentelemetry-instrumentation-httpx",
+    "user-agents",
+    "pygments>=2.21.0",
+    "aiosmtplib>=5.1.2",
+    "mdit-py-plugins>=0.6.1",
+    "markdownify>=1.2.3",
+    "beautifulsoup4>=4.15.0",
+    "defusedxml>=0.7.1",
+    "prometheus-client",
+    "nh3",
+    "langgraph>=1.2.11",
+    "langgraph-checkpoint-postgres>=3.1.2",
+    "psycopg[binary,pool]>=3.3.5",
+    "pyotp>=2.10.0",
+    "segno>=1.6.6",
+    "cryptography>=50.0.1",
+    "pyyaml>=6.0.3",
+    "lameenc>=1.8.4",
+    "feedparser>=6.0.14",
+    "trafilatura>=2.2.0",
+]
+
+[project.optional-dependencies]
+ml = ["torch", "scikit-learn", "onnxscript"]
+# Библиотеки учебного ядра Python. Набор объявлен здесь и нигде больше:
+# читатель должен знать, что ему доступно, а исполнитель — не тащить в образ
+# API ни pandas, ни matplotlib.
+lab = [
+    "numpy",
+    "pandas",
+    # Приём датафреймов из API: тот же поток Arrow, что готовит `%%sql`.
+    "pyarrow",
+    "matplotlib",
+    # Индикатор прогресса. Ставится в образ, а не читателем: цикл с
+    # `tqdm` — первое, что пишут в ноутбуке, и он должен работать сразу.
+    "tqdm",
+    # Интерактивные графики. Рисуют себя сами и приезжают разметкой:
+    # перерисовывать plotly своими руками значило бы писать второй plotly.
+    "plotly",
+    "bokeh",
+    # Виджеты. Живут не картинкой, а моделью: значение ползунка едет в ядро,
+    # ответ ядра возвращается в браузер, и без обеих сторон это просто
+    # неподвижная разметка.
+    "ipywidgets",
+    # Машинное обучение. Статьи про метрики, регрессию и кластеризацию
+    # считают их сначала из определения, а потом сверяют со sklearn — и без
+    # него у половины блоков кнопка запуска упирается в ModuleNotFoundError.
+    # Тянет за собой scipy: вместе около ста двадцати мегабайт образа и
+    # заметно меньше на память, потому что импортируются они по требованию,
+    # а не при старте ядра, как numpy с pandas.
+    "scikit-learn",
+]
+# PySpark ставится отдельно от учебного набора и только в свой образ. Он
+# тянет за собой JVM и триста мегабайт колеса: платить этим за каждую
+# песочницу с Python значило бы вдвое уменьшить их число на той же машине.
+# PyArrow — не украшение: без него `toPandas()` идёт построчно через py4j и
+# ворчит об этом предупреждением в каждой ячейке.
+spark = ["pyspark", "pyarrow"]
+# Клиент Docker нужен одному брокеру: он единственный, кто поднимает и
+# убирает песочницы. Ни API, ни сама песочница его не видят.
+broker = ["docker"]
+
+[dependency-groups]
+dev = [
+    "mypy",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "ruff",
+    "bandit",
+    "radon",
+    "vulture",
+    "types-python-slugify",
+    "testcontainers[postgres,redis]>=4.15.0",
+    "defusedxml>=0.7.1",
+    "types-defusedxml>=0.7.0.20260504",
+    "types-pygments>=2.21.0.20260819",
+    "types-beautifulsoup4>=4.12.0.20250516",
+    "pyyaml",
+    "types-pyyaml>=6.0.12.20260906",
+]
+
+[tool.fastapi]
+entrypoint = "app.main:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/app"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/app/py.typed" = "app/py.typed"
+
+# На сервере нет GPU: CUDA-сборка torch добавила бы к образу воркера
+# около трёх гигабайт зависимостей, которые никогда не будут задействованы.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["app"]
+plugins = ["pydantic.mypy"]
+warn_unreachable = true
+disallow_any_explicit = false
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = [
+    "qdrant_client.*",
+    "taskiq_nats.*",
+    "user_agents.*",
+    "aioboto3.*",
+    "onnxruntime.*",
+    # Привязка к LAME: колесо собрано из C и разметки типов не кладёт. Нужен
+    # одному модулю — кодировщику дорожки озвучки.
+    "lameenc.*",
+    # asyncpg приезжает без py.typed: SQLAlchemy обращается к нему сама, а
+    # лаборатория — напрямую, и типы приходится брать на веру.
+    "asyncpg.*",
+    # pandas ставится только в образ песочницы; тянуть pandas-stubs в
+    # проверку типов всего приложения ради одного import — лишнее.
+    "pandas.*",
+    # pyarrow приезжает без py.typed: колёса собраны из C++, и разметки типов
+    # у них нет ни в одном из релизов.
+    "pyarrow.*",
+    # Клиент Docker есть только в образе брокера и приезжает без py.typed.
+    "docker.*",
+    # feedparser py.typed не кладёт, а stubs для него нет ни официальных, ни
+    # в typeshed: разбор лент обёрнут своим слоем, и типы дальше него не идут.
+    "feedparser.*",
+    # PySpark ставится только в свой образ песочницы: тянуть JVM и триста
+    # мегабайт колеса в проверку типов ради одного импорта незачем.
+    "pyspark.*",
+    # Виджеты и канал к ним живут в образе песочницы: ядро обращается к ним
+    # только там, а без них работает по-прежнему.
+    "ipywidgets.*",
+    "comm.*",
+    "IPython.*",
+    # Plotly живёт в образе песочницы и py.typed не кладёт. Обновление колеса
+    # меняет это молча: проверка типов всего приложения падала на нетронутом
+    # файле после очередной пересборки окружения.
+    "plotly.*",
+    # Соседи ядра песочницы. Ядро запускается файлом, а не пакетом, и видит
+    # их по каталогу — пакетов с такими именами для проверки типов нет.
+    "charts",
+    "datastore",
+    "spark",
+]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "D",       # docstring-стиль: у нас русские докстринги по необходимости
+    "ANN401",  # Any в **kwargs допускаем точечно
+    "COM812",  # конфликтует с форматтером
+    "ISC001",  # конфликтует с форматтером
+    "TC001", "TC002", "TC003",  # типы в TYPE_CHECKING ломают Depends/SQLAlchemy
+    "RUF001", "RUF002", "RUF003",  # кириллица в строках и комментариях — норма
+    "EM101", "EM102", "TRY003",  # сообщения об ошибках пишем на месте
+    "FBT001", "FBT002",  # булевы флаги в схемах допустимы
+    "CPY001",  # копирайт-шапки в файлах не нужны
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+    "S101", "S105", "S106", "PLR2004", "ANN201", "ARG001", "SLF001",
+    "PLR0913", "PLR0917", "TRY301",
+]
+# Таблицы демо-контента длинные по природе (они живут в seed_content.py), а
+# random в seed.py генерирует правдоподобные счётчики, а не секреты.
+"src/app/seed.py" = ["S311"]
+"src/app/seed_content.py" = ["E501"]
+"src/app/migrations/env.py" = ["INP001", "ANN201"]
+# Файлы ревизий генерирует Alembic — стилевые правила к ним неприменимы.
+"src/app/migrations/versions/*" = ["ALL"]
+
+[tool.ruff.lint.pylint]
+# Позиционных аргументов держим не больше пяти — это реальный риск для чтения.
+# Именованные ограничиваем мягче: сервисные методы и эндпоинты их используют.
+max-args = 9
+max-positional-args = 5
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q --strict-markers"
+# Синтетика масштаба кладёт в БД десятки тысяч строк и идёт минуты. Метка
+# нужна, чтобы её можно было отделить при локальном прогоне; в CI она
+# выполняется наравне с остальными — без неё шардинг карты не доказан.
+markers = ["slow: синтетика масштаба (десятки тысяч материалов)"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+
+[tool.vulture]
+min_confidence = 80
+paths = ["src"]

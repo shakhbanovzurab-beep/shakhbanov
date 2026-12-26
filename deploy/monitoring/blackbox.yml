@@ -1,0 +1,9 @@
+# Проба готовности снаружи — тем же способом, каким её видит мир.
+modules:
+  http_2xx:
+    prober: http
+    timeout: 10s
+    http:
+      valid_status_codes: [200]
+      preferred_ip_protocol: ip4
+      fail_if_not_ssl: false

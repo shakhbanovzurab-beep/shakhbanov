@@ -1,0 +1,236 @@
+# Проверки, которые обязаны пройти до слияния.
+#
+# Раньше их не было вовсе: ни один дефект из forensic-аудита не был виден
+# автоматике. Четыре критические находки из пяти нельзя поймать юнит-тестом —
+# они живут в том, что доезжает до сети, а не в том, что возвращает функция.
+# Поэтому здесь три уровня: гейты качества по коду, контракты по HTTP и
+# проверки того, что попадает в поставку, — размер бандла, секреты и
+# уязвимости зависимостей.
+#
+# Миграции отдельным job не выносятся: pytest поднимает настоящий PostgreSQL
+# через testcontainers и прогоняет цепочку целиком — накат, откат до нуля,
+# повторный накат и сверку получившейся схемы с метаданными моделей.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Ни одному job не нужна запись: токен читает репозиторий и ничего больше.
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Синхронизация зависимостей
+        working-directory: backend
+        # Библиотеки учебного ядра нужны тестам: без них проверка
+        # исполнителя Python молча пропускалась бы, и ворота его не сторожили.
+        # torch из набора `ml` нужен проверке типов: без него mypy не находит
+        # модули рекомендательной модели и выдаёт двенадцать ошибок на
+        # нетронутом коде.
+        run: uv sync --frozen --extra lab --extra ml
+      # Критерии приёмки заданы в CLAUDE.md и не смягчаются здесь.
+      - name: Длина файлов (до 300 строк кода)
+        run: python3 deploy/scripts/line_limits.py check backend
+      - name: python-doctor (требуется 100/100)
+        working-directory: backend
+        # Порог задан явно: без него инструмент пропускает всё, что выше 50,
+        # и шаг с обещанием «100/100» в названии зеленел бы на 60.
+        run: uv run python-doctor --min-score 100
+      - name: mypy (strict, ноль ошибок)
+        working-directory: backend
+        run: uv run mypy src
+      # Тесты поднимают настоящие Postgres и Redis через testcontainers.
+      - name: pytest
+        working-directory: backend
+        run: uv run pytest -q
+      # Заголовки материалов проверяются тем же кодом, что их публикует:
+      # отсутствующее поле, английский адрес транслитерацией русского
+      # заголовка или правка текста под прежней датой не должны доезжать до
+      # выкатки. Базы шагу не нужно — он читает файлы.
+      - name: Материалы блога
+        working-directory: backend
+        run: uv run python -m app.features.posts.publish_md --check --all ../content/posts
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Установка зависимостей
+        working-directory: frontend
+        run: npm ci
+      - name: Длина файлов (до 200 строк кода)
+        run: python3 deploy/scripts/line_limits.py check frontend
+      - name: Типы
+        working-directory: frontend
+        run: npm run typecheck
+      - name: Линт
+        working-directory: frontend
+        run: npm run lint
+      - name: Тесты
+        working-directory: frontend
+        run: npm test
+      # Критерий приёмки задан в CLAUDE.md: строго 100/100.
+      - name: react-doctor (требуется 100/100)
+        working-directory: frontend
+        run: |
+          score=$(npx react-doctor --yes --score)
+          echo "react-doctor: $score/100"
+          [ "$score" = "100" ] || { npx react-doctor --yes --verbose; exit 1; }
+      # Сборка обращается к API за данными для пререндера: главная и лента
+      # объявлены статическими, и собрать их, не сходив за данными, нельзя.
+      # Без адреса шаг падал на первой же странице с ECONNREFUSED на
+      # 127.0.0.1:8000 — то есть был красным независимо от изменений.
+      # Запросы к работающему стенду здесь только на чтение и их единицы.
+      - name: Сборка
+        working-directory: frontend
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://shakhbanov.org
+          API_INTERNAL_URL: ${{ vars.API_INTERNAL_URL || 'https://test.shakhbanov.org' }}
+      # Размер бандла не ломает ни один тест: страница просто становится
+      # медленнее. Один статический импорт KaTeX в общем макете стоил
+      # 82 килобайта на каждой странице — этот шаг ловит такое до слияния.
+      - name: Бюджет размера
+        working-directory: frontend
+        run: npm run budget
+
+  # Уязвимости и секреты. Проверка идёт по манифестам и истории, а не по
+  # поднятому стеку: находки этого класса попадают в поставку молча и
+  # обнаруживаются, когда ими уже воспользовались.
+  supply-chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Полная история нужна сканеру секретов: коммит, где ключ добавили,
+          # и коммит, где его убрали, — разные, а утечкой остаётся первый.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Уязвимости npm
+        working-directory: frontend
+        run: npm audit --audit-level=high
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Уязвимости Python
+        working-directory: backend
+        run: |
+          uv sync --frozen
+          uvx pip-audit --strict --disable-pip -r <(uv export --frozen --no-dev --no-emit-project)
+
+      - name: Секреты в истории
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
+
+      # Образ проверяется тем же сканером, что и хост: уязвимость базового
+      # слоя не видна ни одному менеджеру пакетов приложения.
+      - name: Сборка образа API
+        run: docker build -t shk-api:ci backend
+      - name: Уязвимости образа
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: shk-api:ci
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+
+  seo-contracts:
+    # Контракты проверяются по HTTP против поднятого стека: класс дефектов,
+    # ради которого этот job существует, юнит-тестам не виден. Продовый
+    # robots.txt существовал в коде, был покрыт тестом и перехватывался прокси.
+    #
+    # Стек поднимается целиком, включая web и caddy, и запрос идёт через прокси
+    # на :80. Предыдущая редакция стучалась в http://localhost:8000 — порт,
+    # который не опубликован ни у одного сервиса, — и проверяла страницы,
+    # которых FastAPI не отдаёт. Job существовал и не выполнялся.
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Поднять данные и API
+        run: |
+          cp .env.example .env
+          docker compose -f docker-compose.yml -f docker-compose.ci.yml \
+            up -d --build postgres redis api
+          timeout 180 sh -c 'until docker compose exec -T api python -c \
+            "import urllib.request;urllib.request.urlopen(\"http://127.0.0.1:8000/health\")" \
+            2>/dev/null; do sleep 3; done'
+          docker compose exec -T api alembic upgrade head
+
+      # Фронтенд собирается после API: страницы, которые можно отдать статикой,
+      # обращаются за данными на этапе сборки.
+      - name: Поднять фронтенд и прокси
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.ci.yml \
+            up -d --build web caddy
+
+      - name: Дождаться прокси
+        run: |
+          timeout 180 sh -c 'until [ "$(curl -s -o /dev/null -w %{http_code} \
+            http://localhost/health)" = "200" ]; do sleep 3; done'
+
+      # Наполнение: без единого материала контракты типов страниц молча
+      # пропускаются — карта сайта пуста, и находить в ней нечего.
+      - name: Демонстрационные данные
+        run: docker compose exec -T api python -m app.seed
+
+      - name: Контракты SEO
+        run: python3 seo-tests/check_seo.py http://localhost --indexnow-key ci-indexnow-check-key
+
+      # Сквозные сценарии против того же стека: заголовки, порядок переходов и
+      # работа страницы после гидратации. Ни то, ни другое, ни третье не видно
+      # ни юнит-тесту, ни отрисованному HTML.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Установка браузера
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Сквозные сценарии
+        working-directory: frontend
+        run: npx playwright test --project=chromium
+        env:
+          E2E_BASE_URL: http://localhost
+
+      # Тот же набор, что гоняет выкатка. Проверять развёрнутый стек сценарием,
+      # который до этого никогда не выполнялся, — значит узнать о его ошибках
+      # в момент, когда откатываться уже некуда.
+      - name: Дымовые проверки
+        run: deploy/scripts/smoke.sh
+        env:
+          SMOKE_BASE: http://localhost
+
+      - name: Логи стека при провале
+        if: failure()
+        run: docker compose -f docker-compose.yml -f docker-compose.ci.yml logs --tail=200

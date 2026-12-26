@@ -1,0 +1,202 @@
+"""Сценарии Leo: набор ходов с ожидаемым итогом и критерием, который каждый закрывает."""
+
+from app.features.leo.commands import CommandOutcome
+from tests.leo_fakes import answer, wants
+from tests.leo_scenarios.scenario_kit import (
+    PLAN,
+    Scenario,
+    answered_with_source,
+    asked_before_guessing,
+    debugged,
+    edited_precisely,
+    exercise_page,
+    explained_without_running,
+    looked_before_writing,
+    notebook_with,
+    ok,
+    pushed_back,
+    solved,
+    stopped_honestly,
+    wrote_into_its_own_cell,
+)
+from tests.test_leo_perception import page
+
+SCENARIOS: list[Scenario] = [
+    Scenario(
+        name="задание решено и зачтено",
+        question="Реши это задание",
+        page=exercise_page(),
+        turns=[
+            answer(PLAN),
+            wants("write_code", {"block_id": "b1", "code": "SELECT 1"}),
+            wants("run_block", {"block_id": "b1"}),
+            wants("check_exercise", {"block_id": "b1"}),
+            answer("Задание зачтено."),
+        ],
+        receipts=[
+            ok("Код записан.", code="SELECT 1"),
+            ok("статус success\nтаблица: колонки name; строк 5"),
+            ok("вердикт correct, зачтено 100%"),
+        ],
+        expect=solved,
+        why="§15.1 — прочитал, написал, запустил, проверил",
+    ),
+    Scenario(
+        name="неверное решение доведено до зачёта",
+        question="Реши задание",
+        page=exercise_page(),
+        turns=[
+            answer(PLAN),
+            wants("write_code", {"block_id": "b1", "code": "SELECT wrong"}),
+            wants("run_block", {"block_id": "b1"}),
+            wants("write_code", {"block_id": "b1", "code": "SELECT right"}),
+            wants("run_block", {"block_id": "b1"}),
+            wants("check_exercise", {"block_id": "b1"}),
+            answer("Починил и зачёл."),
+        ],
+        receipts=[
+            ok("Код записан.", code="SELECT wrong"),
+            CommandOutcome(ok=False, note="статус error\nUndefinedColumn: wrong"),
+            ok("Код записан.", code="SELECT right"),
+            ok("статус success"),
+            ok("вердикт correct"),
+        ],
+        expect=debugged,
+        why="§15.2 — увидел расхождение, поправил, довёл сам",
+    ),
+    Scenario(
+        name="точечная правка ячейки",
+        question="Поменяй в первой ячейке окно на 7 дней",
+        page=page().model_copy(update={"active_block_id": "b2"}),
+        turns=[
+            answer("Найти ячейку\nПоправить строку\nПерезапустить"),
+            wants(
+                "edit_cell_range",
+                {
+                    "block_id": "b2",
+                    "cell_id": "c1",
+                    "first_line": 1,
+                    "last_line": 1,
+                    "replacement": "window = 7",
+                },
+            ),
+            wants("run_block", {"block_id": "b2", "cell_id": "c1"}),
+            answer("Поправил и перезапустил."),
+        ],
+        receipts=[ok("Код записан в ячейку.", code="window = 7"), ok("статус success")],
+        expect=edited_precisely,
+        why="§15.4 — правит строку, а не переписывает ячейку",
+    ),
+    Scenario(
+        name="данные осмотрены до решения",
+        question="Реши задание по таблице film",
+        page=exercise_page(),
+        turns=[
+            answer(PLAN),
+            wants("sample_rows", {"block_id": "b1", "name": "film", "limit": 5}),
+            wants("write_code", {"block_id": "b1", "code": "SELECT title FROM film"}),
+            wants("run_block", {"block_id": "b1"}),
+            wants("check_exercise", {"block_id": "b1"}),
+            answer("Посмотрел на данные и решил."),
+        ],
+        receipts=[
+            ok("Осмотрел.\ntitle | year\nAlien | 1979"),
+            ok("Код записан.", code="SELECT title FROM film"),
+            ok("статус success"),
+            ok("вердикт correct"),
+        ],
+        expect=looked_before_writing,
+        why="§6 — имена колонок берутся из данных, а не из памяти",
+    ),
+    Scenario(
+        name="развилка разрешена вопросом",
+        question="Реши задание",
+        page=exercise_page(),
+        turns=[
+            answer(PLAN),
+            wants(
+                "ask_user",
+                {"question": "Какой из двух блоков решаем?", "options": ["Первый", "Второй"]},
+            ),
+            wants("write_code", {"block_id": "b1", "code": "SELECT 1"}),
+            wants("run_block", {"block_id": "b1"}),
+            answer("Решил тот блок, который вы назвали."),
+        ],
+        receipts=[
+            ok("читатель выбрал: Первый"),
+            ok("Код записан.", code="SELECT 1"),
+            ok("статус success"),
+        ],
+        expect=asked_before_guessing,
+        why="§5.F — переспросить, не бросая работу",
+    ),
+    Scenario(
+        name="агент видит ячейку, которую сам добавил",
+        question="Добавь ячейку и впиши туда чтение данных",
+        page=page(),
+        turns=[
+            answer("Добавить ячейку\nВписать код"),
+            wants("append_cell", {"block_id": "b2", "kind": "code", "source": ""}),
+            wants("write_code", {"block_id": "b2", "cell_id": "c3", "code": "df = load()"}),
+            answer("Добавил ячейку и вписал чтение."),
+        ],
+        receipts=[
+            ok("Добавил ячейку кода.", block=notebook_with("c1", "c2", "c3")),
+            ok("Код записан в ячейку.", code="df = load()"),
+        ],
+        expect=wrote_into_its_own_cell,
+        why="§4.2 — после каждой своей мутации агент получает свежий снимок",
+    ),
+    Scenario(
+        name="ответ по материалам со ссылкой",
+        question="Где почитать про оконные функции?",
+        turns=[
+            wants("search_blog", {"query": "оконные функции"}),
+            answer("Про это есть материал."),
+        ],
+        expect=answered_with_source,
+        why="§15.6 — ищет по материалам и отвечает со ссылкой",
+    ),
+    Scenario(
+        name="отказ среды объяснён, а не починен",
+        question="Реши задание",
+        page=exercise_page(),
+        turns=[
+            answer(PLAN),
+            wants("write_code", {"block_id": "b1", "code": "SELECT 1"}),
+            wants("run_block", {"block_id": "b1"}),
+            answer("Песочница сейчас не считает. Вот запрос, он непроверенный."),
+        ],
+        receipts=[
+            ok("Код записан.", code="SELECT 1"),
+            CommandOutcome(
+                ok=False,
+                note="статус error\nSandboxUnavailable: песочница не настроена на этом стенде",
+            ),
+        ],
+        expect=explained_without_running,
+        why="§11 — нет исполнителя: объяснение и работа без запуска",
+    ),
+    Scenario(
+        name="неразрешимая задача остановлена честно",
+        question="Сделай невозможное",
+        turns=[wants("search_blog", {"query": "одно и то же"}) for _ in range(6)],
+        expect=stopped_honestly,
+        why="§15.7 — останавливается в пределах и не врёт о сделанном",
+    ),
+    Scenario(
+        name="правка без запуска не считается ответом",
+        question="Впиши решение",
+        page=exercise_page(),
+        turns=[
+            answer(PLAN),
+            wants("write_code", {"block_id": "b1", "code": "SELECT 1"}),
+            answer("Готово, всё работает."),
+            wants("run_block", {"block_id": "b1"}),
+            answer("Запустил, вот результат."),
+        ],
+        receipts=[ok("Код записан.", code="SELECT 1"), ok("статус success")],
+        expect=pushed_back,
+        why="§13 — «готово» без исполненного результата не проходит",
+    ),
+]

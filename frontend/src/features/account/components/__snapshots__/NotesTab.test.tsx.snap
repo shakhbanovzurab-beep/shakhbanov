@@ -1,0 +1,447 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`вкладка заметок > говорит по-английски 1`] = `
+"<div class="mb-[18px] flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Notes</h2>
+<span class="flex-1">
+</span>
+<label class="block">
+<span class="sr-only">Search your notes</span>
+<input placeholder="Search your notes" maxlength="120" class="w-[220px] max-w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]" type="search" value="">
+</label>
+</div>
+<p class="mb-3.5 text-[13px] opacity-60">Select text in a post to add one</p>
+<div class="grid gap-4 @min-[900px]/app:grid-cols-2">
+<article class="flex flex-col gap-3 rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<label class="flex items-start gap-2.5">
+<input aria-label="Select" class="mt-1 size-4 flex-none accent-[var(--color-accent)]" type="checkbox">
+<span class="m-0 border-l-2 border-[var(--color-accent)] pl-3.5 text-[14.5px] leading-[1.6]">Градиент указывает вверх по склону.</span>
+</label>
+<p class="m-0 text-[13.5px] leading-[1.55] opacity-80">Перечитать перед экзаменом</p>
+<div class="flex flex-wrap items-center gap-2.5">
+<a class="min-w-0 flex-1 truncate text-[13px] font-bold text-[var(--color-accent-700)]" href="/en/blog/gradientnyj-spusk#note-n-1">Градиентный спуск</a>
+<span class="text-[12px] whitespace-nowrap opacity-55">01 Feb 2026</span>
+</div>
+<div class="flex flex-wrap gap-3.5">
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Edit the remark</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Delete</button>
+</div>
+</article>
+<article class="flex flex-col gap-3 rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<label class="flex items-start gap-2.5">
+<input aria-label="Select" class="mt-1 size-4 flex-none accent-[var(--color-accent)]" type="checkbox">
+<span class="m-0 border-l-2 border-[var(--color-accent)] pl-3.5 text-[14.5px] leading-[1.6]">Медиана устойчива к выбросам.</span>
+</label>
+<div class="flex flex-wrap items-center gap-2.5">
+<span class="min-w-0 flex-1 truncate text-[13px] font-bold opacity-55">Снятая статья · post unavailable</span>
+<span class="text-[12px] whitespace-nowrap opacity-55">03 Feb 2026</span>
+</div>
+<div class="flex flex-wrap gap-3.5">
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Add a remark</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Delete</button>
+</div>
+</article>
+</div>"
+`;
+
+exports[`вкладка заметок > добавляет комментарий к заметке > поле 1`] = `
+"<div class="mb-[18px] flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Заметки</h2>
+<span class="flex-1">
+</span>
+<label class="block">
+<span class="sr-only">Поиск по заметкам</span>
+<input placeholder="Поиск по заметкам" maxlength="120" class="w-[220px] max-w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]" type="search" value="">
+</label>
+</div>
+<p class="mb-3.5 text-[13px] opacity-60">Выделите текст в статье, чтобы добавить</p>
+<div class="grid gap-4 @min-[900px]/app:grid-cols-2">
+<article class="flex flex-col gap-3 rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<label class="flex items-start gap-2.5">
+<input aria-label="Выбрать" class="mt-1 size-4 flex-none accent-[var(--color-accent)]" type="checkbox">
+<span class="m-0 border-l-2 border-[var(--color-accent)] pl-3.5 text-[14.5px] leading-[1.6]">Градиент указывает вверх по склону.</span>
+</label>
+<p class="m-0 text-[13.5px] leading-[1.55] opacity-80">Перечитать перед экзаменом</p>
+<div class="flex flex-wrap items-center gap-2.5">
+<a class="min-w-0 flex-1 truncate text-[13px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#note-n-1">Градиентный спуск</a>
+<span class="text-[12px] whitespace-nowrap opacity-55">01.02.26</span>
+</div>
+<div class="flex flex-wrap gap-3.5">
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Изменить приписку</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</article>
+<article class="flex flex-col gap-3 rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<label class="flex items-start gap-2.5">
+<input aria-label="Выбрать" class="mt-1 size-4 flex-none accent-[var(--color-accent)]" type="checkbox">
+<span class="m-0 border-l-2 border-[var(--color-accent)] pl-3.5 text-[14.5px] leading-[1.6]">Медиана устойчива к выбросам.</span>
+</label>
+<div>
+<textarea rows="2" maxlength="1000" aria-label="Приписка к заметке" placeholder="Зачем сохранили этот фрагмент?" class="w-full resize-y rounded-[16px] border border-[var(--color-divider)] bg-[var(--color-surface)] px-3.5 py-2.5 text-[14px] outline-none focus:border-[var(--color-accent)]">
+</textarea>
+<div class="mt-2 flex gap-2">
+<button type="button" class="lift rounded-full bg-[var(--color-accent)] px-4 py-2 text-[13px] font-bold text-[var(--color-on-accent)]">Сохранить</button>
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-3.5 py-2 text-[13px] font-bold">Отмена</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<span class="min-w-0 flex-1 truncate text-[13px] font-bold opacity-55">Снятая статья · материал недоступен</span>
+<span class="text-[12px] whitespace-nowrap opacity-55">03.02.26</span>
+</div>
+<div class="flex flex-wrap gap-3.5">
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</article>
+</div>"
+`;
+
+exports[`вкладка заметок > добавляет комментарий к заметке > сохранён 1`] = `
+"<div class="mb-[18px] flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Заметки</h2>
+<span class="flex-1">
+</span>
+<label class="block">
+<span class="sr-only">Поиск по заметкам</span>
+<input placeholder="Поиск по заметкам" maxlength="120" class="w-[220px] max-w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]" type="search" value="">
+</label>
+</div>
+<p class="mb-3.5 text-[13px] opacity-60">Выделите текст в статье, чтобы добавить</p>
+<div class="grid gap-4 @min-[900px]/app:grid-cols-2">
+<article class="flex flex-col gap-3 rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<label class="flex items-start gap-2.5">
+<input aria-label="Выбрать" class="mt-1 size-4 flex-none accent-[var(--color-accent)]" type="checkbox">
+<span class="m-0 border-l-2 border-[var(--color-accent)] pl-3.5 text-[14.5px] leading-[1.6]">Градиент указывает вверх по склону.</span>
+</label>
+<p class="m-0 text-[13.5px] leading-[1.55] opacity-80">Перечитать перед экзаменом</p>
+<div class="flex flex-wrap items-center gap-2.5">
+<a class="min-w-0 flex-1 truncate text-[13px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#note-n-1">Градиентный спуск</a>
+<span class="text-[12px] whitespace-nowrap opacity-55">01.02.26</span>
+</div>
+<div class="flex flex-wrap gap-3.5">
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Изменить приписку</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</article>
+<article class="flex flex-col gap-3 rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<label class="flex items-start gap-2.5">
+<input aria-label="Выбрать" class="mt-1 size-4 flex-none accent-[var(--color-accent)]" type="checkbox">
+<span class="m-0 border-l-2 border-[var(--color-accent)] pl-3.5 text-[14.5px] leading-[1.6]">Медиана устойчива к выбросам.</span>
+</label>
+<p class="m-0 text-[13.5px] leading-[1.55] opacity-80">Проверить на примере</p>
+<div class="flex flex-wrap items-center gap-2.5">
+<span class="min-w-0 flex-1 truncate text-[13px] font-bold opacity-55">Снятая статья · материал недоступен</span>
+<span class="text-[12px] whitespace-nowrap opacity-55">03.02.26</span>
+</div>
+<div class="flex flex-wrap gap-3.5">
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Изменить приписку</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</article>
+</div>"
+`;
+
+exports[`вкладка заметок > добавляет комментарий к заметке 1`] = `
+[
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/notes/",
+  },
+  {
+    "body": {
+      "comment": "Проверить на примере",
+    },
+    "method": "PATCH",
+    "path": "/notes/n-2",
+  },
+]
+`;
+
+exports[`вкладка заметок > ищет после паузы во вводе и честно говорит, что не нашёл > найдено 1`] = `
+"<div class="mb-[18px] flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Заметки</h2>
+<span class="flex-1">
+</span>
+<label class="block">
+<span class="sr-only">Поиск по заметкам</span>
+<input placeholder="Поиск по заметкам" maxlength="120" class="w-[220px] max-w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]" type="search" value=" медиана ">
+</label>
+</div>
+<p class="mb-3.5 text-[13px] opacity-60">Выделите текст в статье, чтобы добавить</p>
+<div class="grid gap-4 @min-[900px]/app:grid-cols-2">
+<article class="flex flex-col gap-3 rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<label class="flex items-start gap-2.5">
+<input aria-label="Выбрать" class="mt-1 size-4 flex-none accent-[var(--color-accent)]" type="checkbox">
+<span class="m-0 border-l-2 border-[var(--color-accent)] pl-3.5 text-[14.5px] leading-[1.6]">Медиана устойчива к выбросам.</span>
+</label>
+<div class="flex flex-wrap items-center gap-2.5">
+<span class="min-w-0 flex-1 truncate text-[13px] font-bold opacity-55">Снятая статья · материал недоступен</span>
+<span class="text-[12px] whitespace-nowrap opacity-55">03.02.26</span>
+</div>
+<div class="flex flex-wrap gap-3.5">
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Добавить приписку</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</article>
+</div>"
+`;
+
+exports[`вкладка заметок > ищет после паузы во вводе и честно говорит, что не нашёл > пусто 1`] = `
+"<div class="mb-[18px] flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Заметки</h2>
+<span class="flex-1">
+</span>
+<label class="block">
+<span class="sr-only">Поиск по заметкам</span>
+<input placeholder="Поиск по заметкам" maxlength="120" class="w-[220px] max-w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]" type="search" value="zzz">
+</label>
+</div>
+<p class="mb-3.5 text-[13px] opacity-60">Выделите текст в статье, чтобы добавить</p>
+<div class="rounded-[28px] border border-dashed border-[var(--color-divider)] px-5 py-[70px] text-center">
+<p class="font-[family-name:var(--font-heading)] text-[22px] tracking-[-0.02em]">Ничего не нашлось</p>
+<p class="mx-auto mt-2.5 max-w-[42ch] opacity-70">Попробуйте другие слова — поиск идёт по тексту заметок и вашим припискам.</p>
+</div>"
+`;
+
+exports[`вкладка заметок > ищет после паузы во вводе и честно говорит, что не нашёл 1`] = `
+[
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/notes/",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/notes/?q=%D0%BC%D0%B5%D0%B4%D0%B8%D0%B0%D0%BD%D0%B0",
+  },
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/notes/?q=zzz",
+  },
+]
+`;
+
+exports[`вкладка заметок > показывает заметки с комментариями и источниками 1`] = `
+"<div class="mb-[18px] flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Заметки</h2>
+<span class="flex-1">
+</span>
+<label class="block">
+<span class="sr-only">Поиск по заметкам</span>
+<input placeholder="Поиск по заметкам" maxlength="120" class="w-[220px] max-w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]" type="search" value="">
+</label>
+</div>
+<p class="mb-3.5 text-[13px] opacity-60">Выделите текст в статье, чтобы добавить</p>
+<div class="grid gap-4 @min-[900px]/app:grid-cols-2">
+<article class="flex flex-col gap-3 rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<label class="flex items-start gap-2.5">
+<input aria-label="Выбрать" class="mt-1 size-4 flex-none accent-[var(--color-accent)]" type="checkbox">
+<span class="m-0 border-l-2 border-[var(--color-accent)] pl-3.5 text-[14.5px] leading-[1.6]">Градиент указывает вверх по склону.</span>
+</label>
+<p class="m-0 text-[13.5px] leading-[1.55] opacity-80">Перечитать перед экзаменом</p>
+<div class="flex flex-wrap items-center gap-2.5">
+<a class="min-w-0 flex-1 truncate text-[13px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#note-n-1">Градиентный спуск</a>
+<span class="text-[12px] whitespace-nowrap opacity-55">01.02.26</span>
+</div>
+<div class="flex flex-wrap gap-3.5">
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Изменить приписку</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</article>
+<article class="flex flex-col gap-3 rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5">
+<label class="flex items-start gap-2.5">
+<input aria-label="Выбрать" class="mt-1 size-4 flex-none accent-[var(--color-accent)]" type="checkbox">
+<span class="m-0 border-l-2 border-[var(--color-accent)] pl-3.5 text-[14.5px] leading-[1.6]">Медиана устойчива к выбросам.</span>
+</label>
+<div class="flex flex-wrap items-center gap-2.5">
+<span class="min-w-0 flex-1 truncate text-[13px] font-bold opacity-55">Снятая статья · материал недоступен</span>
+<span class="text-[12px] whitespace-nowrap opacity-55">03.02.26</span>
+</div>
+<div class="flex flex-wrap gap-3.5">
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Добавить приписку</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</article>
+</div>"
+`;
+
+exports[`вкладка заметок > показывает заметки с комментариями и источниками 2`] = `
+[
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/notes/",
+  },
+]
+`;
+
+exports[`вкладка заметок > показывает ошибку загрузки и пустой раздел > ошибка 1`] = `
+"<div class="mb-[18px] flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Заметки</h2>
+<span class="flex-1">
+</span>
+<label class="block">
+<span class="sr-only">Поиск по заметкам</span>
+<input placeholder="Поиск по заметкам" maxlength="120" class="w-[220px] max-w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]" type="search" value="">
+</label>
+</div>
+<p class="mb-3.5 text-[13px] opacity-60">Выделите текст в статье, чтобы добавить</p>
+<div role="alert" class="rounded-[28px] border border-[var(--color-danger)] px-5 py-10 text-center">
+<p class="m-0 text-[15px]">нет образца для GET /notes/</p>
+<button type="button" class="lift mt-4 inline-flex rounded-full border border-[var(--color-divider)] px-5 py-2.5 text-[14px] font-bold hover:bg-[var(--color-bg)]">Повторить</button>
+</div>"
+`;
+
+exports[`вкладка заметок > показывает ошибку загрузки и пустой раздел > пусто 1`] = `
+"<div class="mb-[18px] flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Заметки</h2>
+<span class="flex-1">
+</span>
+<label class="block">
+<span class="sr-only">Поиск по заметкам</span>
+<input placeholder="Поиск по заметкам" maxlength="120" class="w-[220px] max-w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]" type="search" value="">
+</label>
+</div>
+<p class="mb-3.5 text-[13px] opacity-60">Выделите текст в статье, чтобы добавить</p>
+<div class="rounded-[28px] border border-dashed border-[var(--color-divider)] px-5 py-[70px] text-center">
+<p class="font-[family-name:var(--font-heading)] text-[22px] tracking-[-0.02em]">Заметок пока нет</p>
+<p class="mx-auto mt-2.5 max-w-[42ch] opacity-70">Выделите фрагмент в статье и выберите «Сохранить в заметки» — он появится здесь.</p>
+</div>"
+`;
+
+exports[`вкладка заметок > снимает выбор и удаляет одну заметку 1`] = `
+"<div class="mb-[18px] flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Заметки</h2>
+<span class="flex-1">
+</span>
+<label class="block">
+<span class="sr-only">Поиск по заметкам</span>
+<input placeholder="Поиск по заметкам" maxlength="120" class="w-[220px] max-w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]" type="search" value="">
+</label>
+</div>
+<p class="mb-3.5 text-[13px] opacity-60">Выделите текст в статье, чтобы добавить</p>
+<div class="grid gap-4 @min-[900px]/app:grid-cols-2">
+<article class="flex flex-col gap-3 rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5" style="">
+<label class="flex items-start gap-2.5">
+<input aria-label="Выбрать" class="mt-1 size-4 flex-none accent-[var(--color-accent)]" type="checkbox">
+<span class="m-0 border-l-2 border-[var(--color-accent)] pl-3.5 text-[14.5px] leading-[1.6]">Градиент указывает вверх по склону.</span>
+</label>
+<p class="m-0 text-[13.5px] leading-[1.55] opacity-80">Перечитать перед экзаменом</p>
+<div class="flex flex-wrap items-center gap-2.5">
+<a class="min-w-0 flex-1 truncate text-[13px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#note-n-1">Градиентный спуск</a>
+<span class="text-[12px] whitespace-nowrap opacity-55">01.02.26</span>
+</div>
+<div class="flex flex-wrap gap-3.5">
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Изменить приписку</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</article>
+</div>"
+`;
+
+exports[`вкладка заметок > снимает выбор и удаляет одну заметку 2`] = `
+[
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/notes/",
+  },
+  {
+    "body": {
+      "ids": [
+        "n-2",
+      ],
+    },
+    "method": "POST",
+    "path": "/notes/delete",
+  },
+]
+`;
+
+exports[`вкладка заметок > удаляет выбранные одним запросом > выбраны 1`] = `
+"<div class="mb-[18px] flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Заметки</h2>
+<span class="flex-1">
+</span>
+<label class="block">
+<span class="sr-only">Поиск по заметкам</span>
+<input placeholder="Поиск по заметкам" maxlength="120" class="w-[220px] max-w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]" type="search" value="">
+</label>
+</div>
+<p class="mb-3.5 text-[13px] opacity-60">Выделите текст в статье, чтобы добавить</p>
+<div class="mb-3.5 flex flex-wrap items-center gap-3">
+<span class="text-[13px] font-bold">Выбрано: 2</span>
+<button type="button" class="lift rounded-full border border-[var(--color-divider)] px-4 py-2 text-[13px] font-bold text-[var(--color-danger)] hover:bg-[var(--color-bg)]">Удалить выбранное</button>
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Отмена</button>
+</div>
+<div class="grid gap-4 @min-[900px]/app:grid-cols-2">
+<article class="flex flex-col gap-3 rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5" style="border-color: var(--color-accent);">
+<label class="flex items-start gap-2.5">
+<input aria-label="Выбрать" class="mt-1 size-4 flex-none accent-[var(--color-accent)]" type="checkbox">
+<span class="m-0 border-l-2 border-[var(--color-accent)] pl-3.5 text-[14.5px] leading-[1.6]">Градиент указывает вверх по склону.</span>
+</label>
+<p class="m-0 text-[13.5px] leading-[1.55] opacity-80">Перечитать перед экзаменом</p>
+<div class="flex flex-wrap items-center gap-2.5">
+<a class="min-w-0 flex-1 truncate text-[13px] font-bold text-[var(--color-accent-700)]" href="/blog/gradientnyj-spusk#note-n-1">Градиентный спуск</a>
+<span class="text-[12px] whitespace-nowrap opacity-55">01.02.26</span>
+</div>
+<div class="flex flex-wrap gap-3.5">
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Изменить приписку</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</article>
+<article class="flex flex-col gap-3 rounded-[22px] border border-[var(--color-divider)] bg-[var(--color-bg)] p-5" style="border-color: var(--color-accent);">
+<label class="flex items-start gap-2.5">
+<input aria-label="Выбрать" class="mt-1 size-4 flex-none accent-[var(--color-accent)]" type="checkbox">
+<span class="m-0 border-l-2 border-[var(--color-accent)] pl-3.5 text-[14.5px] leading-[1.6]">Медиана устойчива к выбросам.</span>
+</label>
+<div class="flex flex-wrap items-center gap-2.5">
+<span class="min-w-0 flex-1 truncate text-[13px] font-bold opacity-55">Снятая статья · материал недоступен</span>
+<span class="text-[12px] whitespace-nowrap opacity-55">03.02.26</span>
+</div>
+<div class="flex flex-wrap gap-3.5">
+<button type="button" class="text-[13px] font-bold opacity-70 hover:opacity-100">Добавить приписку</button>
+<button type="button" class="text-[13px] font-bold text-[var(--color-danger)] opacity-80 hover:opacity-100">Удалить</button>
+</div>
+</article>
+</div>"
+`;
+
+exports[`вкладка заметок > удаляет выбранные одним запросом > удалены 1`] = `
+"<div class="mb-[18px] flex flex-wrap items-baseline gap-3.5">
+<h2 class="m-0 text-[26px] tracking-[-0.03em]">Заметки</h2>
+<span class="flex-1">
+</span>
+<label class="block">
+<span class="sr-only">Поиск по заметкам</span>
+<input placeholder="Поиск по заметкам" maxlength="120" class="w-[220px] max-w-full rounded-full border border-[var(--color-divider)] bg-[var(--color-bg)] px-4 py-2 text-[14px] outline-none focus:border-[var(--color-accent)]" type="search" value="">
+</label>
+</div>
+<p class="mb-3.5 text-[13px] opacity-60">Выделите текст в статье, чтобы добавить</p>
+<div class="rounded-[28px] border border-dashed border-[var(--color-divider)] px-5 py-[70px] text-center">
+<p class="font-[family-name:var(--font-heading)] text-[22px] tracking-[-0.02em]">Заметок пока нет</p>
+<p class="mx-auto mt-2.5 max-w-[42ch] opacity-70">Выделите фрагмент в статье и выберите «Сохранить в заметки» — он появится здесь.</p>
+</div>"
+`;
+
+exports[`вкладка заметок > удаляет выбранные одним запросом 1`] = `
+[
+  {
+    "body": null,
+    "method": "GET",
+    "path": "/notes/",
+  },
+  {
+    "body": {
+      "ids": [
+        "n-1",
+        "n-2",
+      ],
+    },
+    "method": "POST",
+    "path": "/notes/delete",
+  },
+]
+`;
