@@ -44,7 +44,7 @@ shakhbanov.org — персональный авторский блог. Пло�
 | Backend | import-linter | latest stable | Architecture boundary checks |
 | Frontend | React | 19.3 | UI |
 | Frontend | TypeScript | latest stable | Typing |
-| Frontend | Next.js | latest stable | Independent app: marketing site, landings, SEO and public pages (`site/`); server rendering, static generation |
+| Frontend | Next.js | latest stable | Single app (`frontend/`): public site, account and admin panel; server rendering, static generation |
 | Frontend | npm | — | Package management and scripts |
 | Data | PostgreSQL | latest supported | Source of truth |
 | Data | Qdrant | latest stable | The only vector database: semantic search and RAG |
@@ -73,6 +73,8 @@ shakhbanov.org — персональный авторский блог. Пло�
 | Infrastructure | GitHub Actions | — | CI/CD |
 | Contracts and docs | OpenAPI | 3.x | Contract between backend, frontend and clients |
 | Contracts and docs | ADR | — | Record of architectural decisions |
+
+**Целевой стек (Target):** NGINX (reverse proxy, TLS, статика), Valkey (очереди, блокировки, rate limits, кэш), Loki + Tempo + Grafana (логи, трейсы, дашборды), MCP (интеграция инструментов и внешних агентов). Текущая реализация использует Caddy, Redis и Prometheus/Alertmanager; приведение к целевому стеку — задача раздела 9.
 
 ## 7. Правила написания кода
 
@@ -170,6 +172,8 @@ uv tool install repowise                   # проверить: repowise --vers
 ## 9. Целевая архитектура (Target Architecture)
 
 Канонические артефакты: DESIGN.md, design.json, интерактивный отчёт хранится в docs/architecture
+
+- Приведение стека к целевому: NGINX (вместо Caddy), Valkey (вместо Redis), Loki/Tempo/Grafana для наблюдаемости, MCP для инструментов и внешних агентов.
 
 ## 10. Агент Leo
 
