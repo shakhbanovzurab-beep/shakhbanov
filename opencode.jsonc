@@ -1,0 +1,15 @@
+{
+  "mcp": {
+    "repowise": {
+      "type": "local",
+      "command": [
+        "repowise",
+        "mcp",
+        "/Users/abumuhammad/Documents/shakhbanov",
+        "--transport",
+        "stdio"
+      ],
+      "enabled": true
+    }
+  }
+}
